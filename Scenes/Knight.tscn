@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cfbo5636y6j32"]
 
 [ext_resource type="Texture2D" uid="uid://d1swyyvoy6tuo" path="res://Assets/sprites/Knight/Attack1.png" id="1_omj3b"]
+[ext_resource type="Script" uid="uid://sprlwvq4ityh" path="res://Scripts/knight.gd" id="1_timcb"]
 [ext_resource type="Texture2D" uid="uid://c6e13a4qlp1wn" path="res://Assets/sprites/Knight/Attack2.png" id="2_timcb"]
 [ext_resource type="Texture2D" uid="uid://dr5cvbbs6dr4e" path="res://Assets/sprites/Knight/Death.png" id="3_mgk3i"]
 [ext_resource type="Texture2D" uid="uid://cq2k1uk8gnnx5" path="res://Assets/sprites/Knight/Fall.png" id="4_j6i3u"]
@@ -434,6 +435,7 @@ animations = [{
 size = Vector2(26, 45)
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1089889799]
+script = ExtResource("1_timcb")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1984056771]
 position = Vector2(45, -39)

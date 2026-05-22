@@ -430,10 +430,18 @@ animations = [{
 "speed": 10.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_omj3b"]
+size = Vector2(26, 45)
+
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1089889799]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1984056771]
 position = Vector2(45, -39)
 sprite_frames = SubResource("SpriteFrames_pefk6")
-animation = &"Attack1"
-frame_progress = 0.56125635
+animation = &"Idle"
+autoplay = "Idle"
+frame_progress = 0.19668819
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2022069226]
+position = Vector2(50, -37.5)
+shape = SubResource("RectangleShape2D_omj3b")

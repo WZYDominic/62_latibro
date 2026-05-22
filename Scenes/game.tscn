@@ -1,3 +1,17 @@
 [gd_scene format=3 uid="uid://bdyylgv3vcuk4"]
 
+[ext_resource type="PackedScene" uid="uid://cfbo5636y6j32" path="res://Scenes/Knight.tscn" id="1_ebmjs"]
+
+[sub_resource type="TileSet" id="TileSet_ebmjs"]
+
 [node name="Game" type="Node2D" unique_id=1640052920]
+
+[node name="CharacterBody2D" parent="." unique_id=1089889799 instance=ExtResource("1_ebmjs")]
+position = Vector2(-47, 41)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=114740074]
+zoom = Vector2(2, 2)
+
+[node name="TileMap" type="TileMap" parent="." unique_id=1816026151]
+tile_set = SubResource("TileSet_ebmjs")
+format = 2

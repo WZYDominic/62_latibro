@@ -11,8 +11,13 @@ config_version=5
 [application]
 
 config/name="62_latibro"
+run/main_scene="uid://dcp11agtrj3vm"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
+
+[autoload]
+
+Persistence="*uid://1eel68p4ryb8"
 
 [physics]
 

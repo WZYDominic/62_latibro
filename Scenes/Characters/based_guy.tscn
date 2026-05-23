@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://cyg4b8d4jdy7j" path="res://Assets/Character Sprites/BasedGuy/Punch_1.png" id="4_1tt2e"]
 [ext_resource type="Texture2D" uid="uid://bvfl87kknkxxr" path="res://Assets/Character Sprites/BasedGuy/Upward Jump.png" id="5_k6bxp"]
 [ext_resource type="Texture2D" uid="uid://c1vxqfggflpvj" path="res://Assets/Character Sprites/BasedGuy/Running.png" id="5_veloh"]
+[ext_resource type="Texture2D" uid="uid://cc3fj6gt5cfy1" path="res://Assets/Character Sprites/BasedGuy/Double_Jump.png" id="6_k6bxp"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_j81jy"]
 atlas = ExtResource("4_1tt2e")
@@ -68,21 +69,13 @@ region = Rect2(151, 0, 73, 128)
 atlas = ExtResource("3_k6bxp")
 region = Rect2(0, 0, 128, 128)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_5r37w"]
-atlas = ExtResource("3_k6bxp")
-region = Rect2(128, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_mnfrd"]
-atlas = ExtResource("3_k6bxp")
-region = Rect2(256, 0, 128, 128)
+[sub_resource type="AtlasTexture" id="AtlasTexture_kmguh"]
+atlas = ExtResource("6_k6bxp")
+region = Rect2(512, 0, 128, 88)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kwmsa"]
-atlas = ExtResource("3_k6bxp")
-region = Rect2(640, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_4g5si"]
-atlas = ExtResource("3_k6bxp")
-region = Rect2(768, 0, 128, 128)
+atlas = ExtResource("6_k6bxp")
+region = Rect2(640, 0, 128, 88)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gxcxj"]
 atlas = ExtResource("5_veloh")
@@ -206,20 +199,14 @@ animations = [{
 "texture": SubResource("AtlasTexture_lqibh")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_5r37w")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_mnfrd")
+"texture": SubResource("AtlasTexture_kmguh")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_kwmsa")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_4g5si")
 }],
 "loop": false,
 "name": &"Jump",
-"speed": 7.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -276,7 +263,8 @@ script = ExtResource("1_5rpg5")
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_truvw")
 animation = &"Jump"
-autoplay = "Idle"
+frame = 2
+frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=709666942]
 position = Vector2(0, 15)

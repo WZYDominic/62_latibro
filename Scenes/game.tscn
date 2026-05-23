@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bdyylgv3vcuk4"]
 
-[ext_resource type="PackedScene" uid="uid://cfbo5636y6j32" path="res://Scenes/Knight.tscn" id="1_ebmjs"]
+[ext_resource type="PackedScene" uid="uid://cfbo5636y6j32" path="res://Scenes/Characters/Knight.tscn" id="1_ebmjs"]
 
 [sub_resource type="TileSet" id="TileSet_ebmjs"]
 

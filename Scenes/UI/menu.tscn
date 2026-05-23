@@ -1,0 +1,294 @@
+[gd_scene format=3 uid="uid://dcp11agtrj3vm"]
+
+[ext_resource type="Script" uid="uid://domhd05gjdlgp" path="res://Scripts/options.gd" id="1_158mb"]
+[ext_resource type="Script" uid="uid://dpksums6xdtki" path="res://Scripts/video.gd" id="1_cayip"]
+[ext_resource type="Script" uid="uid://craufw37wpl17" path="res://Scripts/play.gd" id="1_wbdvm"]
+[ext_resource type="Script" uid="uid://ciecnaq5t8n3t" path="res://Scripts/audio.gd" id="2_158mb"]
+[ext_resource type="Script" uid="uid://dctoccvncdo3d" path="res://Scripts/quit.gd" id="2_wwsa2"]
+[ext_resource type="PackedScene" uid="uid://buixmcurr0hsg" path="res://Scenes/UI/action_button.tscn" id="3_wwsa2"]
+[ext_resource type="Script" uid="uid://b6ninueirc6pd" path="res://Scripts/back.gd" id="4_jsrd8"]
+
+[sub_resource type="Theme" id="Theme_jsrd8"]
+default_font_size = 25
+
+[node name="Menu" type="Node2D" unique_id=1917520560]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2008131351]
+
+[node name="MainMenu" type="VBoxContainer" parent="CanvasLayer" unique_id=469939006]
+unique_name_in_owner = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -4.0
+offset_top = -16.0
+offset_right = 4.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Play" type="Button" parent="CanvasLayer/MainMenu" unique_id=752005742]
+layout_mode = 2
+text = "Play"
+script = ExtResource("1_wbdvm")
+
+[node name="Options" type="Button" parent="CanvasLayer/MainMenu" unique_id=388352815]
+layout_mode = 2
+text = "Options"
+script = ExtResource("1_158mb")
+
+[node name="Quit" type="Button" parent="CanvasLayer/MainMenu" unique_id=865804904]
+layout_mode = 2
+text = "Quit"
+script = ExtResource("2_wwsa2")
+
+[node name="Settings" type="TabContainer" parent="CanvasLayer" unique_id=1161285]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_jsrd8")
+current_tab = 1
+
+[node name="Video" type="TabBar" parent="CanvasLayer/Settings" unique_id=888853604]
+visible = false
+layout_mode = 2
+script = ExtResource("1_cayip")
+metadata/_tab_index = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Settings/Video" unique_id=1119460527]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -56.5
+offset_right = 20.0
+offset_bottom = 56.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Settings/Video/HBoxContainer" unique_id=1314197917]
+layout_mode = 2
+
+[node name="Fullscreen" type="Label" parent="CanvasLayer/Settings/Video/HBoxContainer/VBoxContainer" unique_id=2026193169]
+layout_mode = 2
+size_flags_vertical = 7
+text = "Fullscreen"
+
+[node name="Borderless" type="Label" parent="CanvasLayer/Settings/Video/HBoxContainer/VBoxContainer" unique_id=920085890]
+layout_mode = 2
+size_flags_vertical = 7
+text = "Borderless"
+
+[node name="Vsync" type="Label" parent="CanvasLayer/Settings/Video/HBoxContainer/VBoxContainer" unique_id=1240377717]
+layout_mode = 2
+size_flags_vertical = 7
+text = "Vsync"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer/Settings/Video/HBoxContainer" unique_id=1111216665]
+layout_mode = 2
+
+[node name="Fullscreen" type="CheckBox" parent="CanvasLayer/Settings/Video/HBoxContainer/VBoxContainer2" unique_id=1228072235]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 7
+
+[node name="Borderless" type="CheckBox" parent="CanvasLayer/Settings/Video/HBoxContainer/VBoxContainer2" unique_id=1090498867]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 7
+
+[node name="Vsync" type="OptionButton" parent="CanvasLayer/Settings/Video/HBoxContainer/VBoxContainer2" unique_id=2111062965]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 7
+theme_override_font_sizes/font_size = 15
+selected = 1
+item_count = 4
+popup/item_0/text = "Disable"
+popup/item_0/id = 0
+popup/item_1/text = "Enabled"
+popup/item_1/id = 1
+popup/item_2/text = "Adaptive"
+popup/item_2/id = 2
+popup/item_3/text = "Mailbox"
+popup/item_3/id = 3
+
+[node name="Back" type="Button" parent="CanvasLayer/Settings/Video" unique_id=1503582759]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -43.0
+offset_right = 66.0
+grow_vertical = 0
+text = "Back"
+script = ExtResource("4_jsrd8")
+
+[node name="Audio" type="TabBar" parent="CanvasLayer/Settings" unique_id=1543802258]
+layout_mode = 2
+script = ExtResource("2_158mb")
+metadata/_tab_index = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Settings/Audio" unique_id=1161995006]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -48.5
+offset_top = -56.5
+offset_right = 48.5
+offset_bottom = 56.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Settings/Audio/HBoxContainer" unique_id=1103413851]
+layout_mode = 2
+
+[node name="Master" type="Label" parent="CanvasLayer/Settings/Audio/HBoxContainer/VBoxContainer" unique_id=1922841283]
+layout_mode = 2
+text = "Master"
+
+[node name="Music" type="Label" parent="CanvasLayer/Settings/Audio/HBoxContainer/VBoxContainer" unique_id=1227891682]
+layout_mode = 2
+text = "Music"
+
+[node name="SFX" type="Label" parent="CanvasLayer/Settings/Audio/HBoxContainer/VBoxContainer" unique_id=1086819283]
+layout_mode = 2
+text = "SFX"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer/Settings/Audio/HBoxContainer" unique_id=668586125]
+layout_mode = 2
+
+[node name="Master" type="HSlider" parent="CanvasLayer/Settings/Audio/HBoxContainer/VBoxContainer2" unique_id=449368205]
+unique_name_in_owner = true
+clip_contents = true
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_vertical = 6
+max_value = 1.0
+step = 0.05
+
+[node name="Music" type="HSlider" parent="CanvasLayer/Settings/Audio/HBoxContainer/VBoxContainer2" unique_id=2030586584]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 6
+max_value = 1.0
+step = 0.05
+
+[node name="SFX" type="HSlider" parent="CanvasLayer/Settings/Audio/HBoxContainer/VBoxContainer2" unique_id=1963884121]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 6
+max_value = 1.0
+step = 0.05
+
+[node name="Back" type="Button" parent="CanvasLayer/Settings/Audio" unique_id=1632717138]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -43.0
+offset_right = 66.0
+grow_vertical = 0
+text = "Back"
+script = ExtResource("4_jsrd8")
+
+[node name="Controls" type="TabBar" parent="CanvasLayer/Settings" unique_id=617880021]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Settings/Controls" unique_id=1532878925]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -41.0
+offset_top = -76.0
+offset_right = 41.0
+offset_bottom = 76.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Settings/Controls/HBoxContainer" unique_id=710266564]
+layout_mode = 2
+
+[node name="Jump" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer" unique_id=54358103]
+layout_mode = 2
+size_flags_vertical = 6
+text = "Jump"
+
+[node name="Down" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer" unique_id=803488826]
+layout_mode = 2
+size_flags_vertical = 6
+text = "Down"
+
+[node name="Left" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer" unique_id=1890383203]
+layout_mode = 2
+size_flags_vertical = 6
+text = "Left"
+
+[node name="Right" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer" unique_id=701101853]
+layout_mode = 2
+size_flags_vertical = 6
+text = "Right"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer/Settings/Controls/HBoxContainer" unique_id=1392728479]
+layout_mode = 2
+
+[node name="ActionButton" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2" unique_id=1042614227 instance=ExtResource("3_wwsa2")]
+layout_mode = 2
+size_flags_vertical = 7
+action = null
+
+[node name="ActionButton2" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2" unique_id=1042691870 instance=ExtResource("3_wwsa2")]
+layout_mode = 2
+size_flags_vertical = 7
+action = "ui_down"
+
+[node name="ActionButton3" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2" unique_id=1258386143 instance=ExtResource("3_wwsa2")]
+layout_mode = 2
+size_flags_vertical = 7
+action = "ui_left"
+
+[node name="ActionButton4" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2" unique_id=1374522992 instance=ExtResource("3_wwsa2")]
+layout_mode = 2
+size_flags_vertical = 7
+action = "ui_right"
+
+[node name="Back" type="Button" parent="CanvasLayer/Settings/Controls" unique_id=1000687763]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -43.0
+offset_right = 66.0
+grow_vertical = 0
+text = "Back"
+script = ExtResource("4_jsrd8")
+
+[connection signal="pressed" from="CanvasLayer/MainMenu/Play" to="CanvasLayer/MainMenu/Play" method="_on_pressed"]
+[connection signal="pressed" from="CanvasLayer/MainMenu/Options" to="CanvasLayer/MainMenu/Options" method="_on_pressed"]
+[connection signal="pressed" from="CanvasLayer/MainMenu/Quit" to="CanvasLayer/MainMenu/Quit" method="_on_pressed"]
+[connection signal="toggled" from="CanvasLayer/Settings/Video/HBoxContainer/VBoxContainer2/Fullscreen" to="CanvasLayer/Settings/Video" method="_on_fullscreen_toggled"]
+[connection signal="toggled" from="CanvasLayer/Settings/Video/HBoxContainer/VBoxContainer2/Borderless" to="CanvasLayer/Settings/Video" method="_on_borderless_toggled"]
+[connection signal="item_selected" from="CanvasLayer/Settings/Video/HBoxContainer/VBoxContainer2/Vsync" to="CanvasLayer/Settings/Video" method="_on_vsync_item_selected"]
+[connection signal="pressed" from="CanvasLayer/Settings/Video/Back" to="CanvasLayer/Settings/Video/Back" method="_on_pressed"]
+[connection signal="value_changed" from="CanvasLayer/Settings/Audio/HBoxContainer/VBoxContainer2/Master" to="CanvasLayer/Settings/Video" method="_on_master_value_changed"]
+[connection signal="value_changed" from="CanvasLayer/Settings/Audio/HBoxContainer/VBoxContainer2/Music" to="CanvasLayer/Settings/Video" method="_on_music_value_changed"]
+[connection signal="value_changed" from="CanvasLayer/Settings/Audio/HBoxContainer/VBoxContainer2/SFX" to="CanvasLayer/Settings/Video" method="_on_sfx_value_changed"]
+[connection signal="pressed" from="CanvasLayer/Settings/Audio/Back" to="CanvasLayer/Settings/Audio/Back" method="_on_pressed"]
+[connection signal="pressed" from="CanvasLayer/Settings/Controls/Back" to="CanvasLayer/Settings/Controls/Back" method="_on_pressed"]

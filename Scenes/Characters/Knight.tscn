@@ -438,10 +438,11 @@ size = Vector2(26, 45)
 radius = 28.01785
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1089889799]
+z_index = 5
 script = ExtResource("1_timcb")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1984056771]
-position = Vector2(45, -39)
+position = Vector2(-5, -2)
 sprite_frames = SubResource("SpriteFrames_pefk6")
 animation = &"Attack1"
 autoplay = "Idle"
@@ -449,11 +450,10 @@ frame = 6
 frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2022069226]
-position = Vector2(50, -37.5)
+position = Vector2(0, -0.5)
 shape = SubResource("RectangleShape2D_omj3b")
 
 [node name="DamageAreaLight" type="Area2D" parent="." unique_id=19550479]
-position = Vector2(50, -37)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DamageAreaLight" unique_id=691855217]
 position = Vector2(8, -13)

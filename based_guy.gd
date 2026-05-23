@@ -27,7 +27,7 @@ func _physics_process(delta: float) -> void:
 	var direction := Input.get_axis("left_1", "right_1")
 	
 	toggle_flip_sprite(direction)
-	movement_animation(direction)
+	
 	
 	if !current_attack:
 		if Input.is_action_just_pressed("lightAttack_1") or Input.is_action_just_pressed("heavyAttack_1"):
@@ -43,6 +43,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 	move_and_slide()
+	movement_animation(direction)
 
 func attack_animation():
 	if current_attack:
@@ -58,18 +59,32 @@ func toggle_damage_collisions():
 		await get_tree().create_timer(wait_time).timeout
 		damage_zone_collision.disabled = true
 
+#func movement_animation(direction):
+#	# play animation
+#	if is_on_floor() and !current_attack:
+#		if Input.is_action_just_pressed("jump_1"):
+#			animated_sprite.play("Jump")
+#		else:
+#			if direction == 0:
+#				animated_sprite.play("Idle")
+#			else:
+#				animated_sprite.play("Run")
+#	elif !is_on_floor() and !current_attack:
+#		animated_sprite.play("Fall")
 func movement_animation(direction):
-	# play animation
-	if is_on_floor() and !current_attack:
-		if Input.is_action_just_pressed("jump_1"):
-			animated_sprite.play("Jump")
+	if current_attack:
+		return
+	if is_on_floor():
+		if direction == 0:
+			animated_sprite.play("Idle")
 		else:
-			if direction == 0:
-				animated_sprite.play("Idle")
-			else:
-				animated_sprite.play("Run")
-	elif !is_on_floor() and !current_attack:
-		animated_sprite.play("Fall")
+			animated_sprite.play("Run")
+	else:
+		if velocity.y < 0:
+			animated_sprite.play("Jump")
+		elif velocity.y > 0:
+			animated_sprite.play("Fall")
+
 
 func toggle_flip_sprite(direction):
 	# change sprite direction

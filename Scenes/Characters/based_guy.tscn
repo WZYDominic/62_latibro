@@ -48,13 +48,13 @@ region = Rect2(384, 0, 128, 128)
 atlas = ExtResource("3_1tt2e")
 region = Rect2(512, 0, 128, 128)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_k6bxp"]
+atlas = ExtResource("2_16w2y")
+region = Rect2(0, 2, 128, 111)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_ifm7q"]
 atlas = ExtResource("2_16w2y")
-region = Rect2(128, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_kmguh"]
-atlas = ExtResource("2_16w2y")
-region = Rect2(256, 0, 128, 128)
+region = Rect2(128, 2, 128, 111)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1tt2e"]
 atlas = ExtResource("5_k6bxp")
@@ -83,14 +83,6 @@ region = Rect2(640, 0, 128, 128)
 [sub_resource type="AtlasTexture" id="AtlasTexture_4g5si"]
 atlas = ExtResource("3_k6bxp")
 region = Rect2(768, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_dm12t"]
-atlas = ExtResource("3_k6bxp")
-region = Rect2(896, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_k2rlv"]
-atlas = ExtResource("3_k6bxp")
-region = Rect2(1024, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gxcxj"]
 atlas = ExtResource("5_veloh")
@@ -182,12 +174,17 @@ animations = [{
 "name": &"Attack2",
 "speed": 7.0
 }, {
+"frames": [],
+"loop": true,
+"name": &"AttackAir",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ifm7q")
+"texture": SubResource("AtlasTexture_k6bxp")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_kmguh")
+"texture": SubResource("AtlasTexture_ifm7q")
 }],
 "loop": true,
 "name": &"Fall",
@@ -202,7 +199,7 @@ animations = [{
 }],
 "loop": true,
 "name": &"Idle",
-"speed": 10.0
+"speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -219,16 +216,10 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_4g5si")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_dm12t")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_k2rlv")
 }],
 "loop": false,
 "name": &"Jump",
-"speed": 2.0
+"speed": 7.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -269,7 +260,7 @@ animations = [{
 }],
 "loop": true,
 "name": &"Run",
-"speed": 10.0
+"speed": 8.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_veloh"]
@@ -284,9 +275,8 @@ script = ExtResource("1_5rpg5")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1998510426]
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_truvw")
-animation = &"Idle"
+animation = &"Jump"
 autoplay = "Idle"
-frame_progress = 0.4089091
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=709666942]
 position = Vector2(0, 15)

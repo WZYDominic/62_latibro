@@ -33,6 +33,7 @@ grow_vertical = 2
 layout_mode = 2
 text = "Play"
 script = ExtResource("1_wbdvm")
+metadata/_edit_lock_ = true
 
 [node name="Options" type="Button" parent="CanvasLayer/MainMenu" unique_id=388352815]
 layout_mode = 2

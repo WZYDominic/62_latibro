@@ -444,10 +444,9 @@ script = ExtResource("1_timcb")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1984056771]
 position = Vector2(-5, -2)
 sprite_frames = SubResource("SpriteFrames_pefk6")
-animation = &"Attack1"
+animation = &"Fall"
 autoplay = "Idle"
-frame = 6
-frame_progress = 1.0
+frame_progress = 0.1430009
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2022069226]
 position = Vector2(0, -0.5)

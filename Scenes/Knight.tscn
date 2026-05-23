@@ -250,9 +250,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_p5o52")
 }],
-"loop": true,
+"loop": false,
 "name": &"Attack1",
-"speed": 11.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -276,7 +276,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_naed4")
 }],
-"loop": true,
+"loop": false,
 "name": &"Attack2",
 "speed": 10.0
 }, {
@@ -411,7 +411,7 @@ animations = [{
 }],
 "loop": true,
 "name": &"Run",
-"speed": 5.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -434,16 +434,30 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_omj3b"]
 size = Vector2(26, 45)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_timcb"]
+radius = 28.01785
+
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1089889799]
 script = ExtResource("1_timcb")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1984056771]
 position = Vector2(45, -39)
 sprite_frames = SubResource("SpriteFrames_pefk6")
-animation = &"Idle"
+animation = &"Attack1"
 autoplay = "Idle"
-frame_progress = 0.19668819
+frame = 6
+frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2022069226]
 position = Vector2(50, -37.5)
 shape = SubResource("RectangleShape2D_omj3b")
+
+[node name="DamageAreaLight" type="Area2D" parent="." unique_id=19550479]
+position = Vector2(50, -37)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageAreaLight" unique_id=691855217]
+position = Vector2(8, -13)
+shape = SubResource("CircleShape2D_timcb")
+disabled = true
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

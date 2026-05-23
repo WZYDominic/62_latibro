@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://domhd05gjdlgp" path="res://Scripts/options.gd" id="1_158mb"]
 [ext_resource type="Script" uid="uid://dpksums6xdtki" path="res://Scripts/video.gd" id="1_cayip"]
+[ext_resource type="Script" uid="uid://craufw37wpl17" path="res://Scripts/play.gd" id="1_wbdvm"]
 [ext_resource type="Script" uid="uid://ciecnaq5t8n3t" path="res://Scripts/audio.gd" id="2_158mb"]
 [ext_resource type="Script" uid="uid://dctoccvncdo3d" path="res://Scripts/quit.gd" id="2_wwsa2"]
 [ext_resource type="PackedScene" uid="uid://buixmcurr0hsg" path="res://Scenes/action_button.tscn" id="3_wwsa2"]
@@ -31,6 +32,7 @@ grow_vertical = 2
 [node name="Play" type="Button" parent="CanvasLayer/MainMenu" unique_id=752005742]
 layout_mode = 2
 text = "Play"
+script = ExtResource("1_wbdvm")
 
 [node name="Options" type="Button" parent="CanvasLayer/MainMenu" unique_id=388352815]
 layout_mode = 2
@@ -278,6 +280,7 @@ grow_vertical = 0
 text = "Back"
 script = ExtResource("4_jsrd8")
 
+[connection signal="pressed" from="CanvasLayer/MainMenu/Play" to="CanvasLayer/MainMenu/Play" method="_on_pressed"]
 [connection signal="pressed" from="CanvasLayer/MainMenu/Options" to="CanvasLayer/MainMenu/Options" method="_on_pressed"]
 [connection signal="pressed" from="CanvasLayer/MainMenu/Quit" to="CanvasLayer/MainMenu/Quit" method="_on_pressed"]
 [connection signal="toggled" from="CanvasLayer/Settings/Video/HBoxContainer/VBoxContainer2/Fullscreen" to="CanvasLayer/Settings/Video" method="_on_fullscreen_toggled"]

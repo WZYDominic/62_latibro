@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Damage" format=3 uid="uid://dtggm00m0eypf"]
+
+[ext_resource type="Script" uid="uid://bshp0wfaen843" path="res://Scripts/Damage.gd" id="1_ly1ec"]
+
+[resource]
+script = ExtResource("1_ly1ec")
+amount = 30.0
+type = "heavy"
+metadata/_custom_type_script = "uid://bshp0wfaen843"

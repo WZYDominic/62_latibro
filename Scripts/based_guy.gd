@@ -12,11 +12,15 @@ const DROP_TIME = 0.2
 
 var attack_type: String
 var current_attack: bool
+var damage_accumulate = 0.0
 @export var player_id = 1
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var damage_area_light: Area2D = $DamageAreaLight
 @onready var damage_area_heavy: Area2D = $DamageAreaHeavy
+
+@export var damage_types : Array[Damage]
+var current_damage : Damage
 
 func _ready():
 	current_attack = false
@@ -77,27 +81,17 @@ func attack_animation():
 
 func toggle_damage_collisions():
 	if attack_type == "Attack1":
-		#var damage_zone_collision = damage_area_light.get_node("CollisionShape2D")
-		#var wait_time: float
-		#wait_time = 5.0 / FPS
-		#damage_zone_collision.disabled = false
-		#await get_tree().create_timer(wait_time).timeout
-		#damage_zone_collision.disabled = true
 		var damage_zone_collision = damage_area_light.get_node("CollisionShape2D")
 		if animated_sprite.frame == 2 or animated_sprite.frame == 3:
 			damage_zone_collision.disabled = false 
+			switch_to_light()
 		else:
 			damage_zone_collision.disabled = true
 	elif attack_type == "Attack2":
-		#var damage_zone_collision = damage_area_heavy.get_node("CollisionShape2D")
-		#var wait_time: float
-		#wait_time = 5.0 / FPS
-		#damage_zone_collision.disabled = false
-		#await get_tree().create_timer(wait_time).timeout
-		#damage_zone_collision.disabled = true
 		var damage_zone_collision = damage_area_heavy.get_node("CollisionShape2D")
 		if animated_sprite.frame == 2 or animated_sprite.frame == 3:
 			damage_zone_collision.disabled = false 
+			switch_to_heavy()
 		else:
 			damage_zone_collision.disabled = true
 
@@ -115,7 +109,6 @@ func movement_animation(direction):
 		elif velocity.y > 0:
 			animated_sprite.play("Fall")
 
-
 func toggle_flip_sprite(direction):
 	# change sprite direction
 	if direction > 0:
@@ -129,3 +122,26 @@ func toggle_flip_sprite(direction):
 
 func _on_animated_sprite_2d_animation_finished() -> void:
 	current_attack = false
+
+func _on_damage_area_light_body_entered(body: Node2D) -> void:
+	if body == self:
+		return
+	if body.has_method("take_damage"):
+		body.take_damage(current_damage)
+
+func _on_damage_area_heavy_body_entered(body: Node2D) -> void:
+	if body == self:
+		return
+	if body.has_method("take_damage"):
+		body.take_damage(current_damage)
+
+
+func take_damage(damage : Damage):
+	prints(damage.amount)
+	prints(damage.type)
+	damage_accumulate += damage.amount
+
+func switch_to_light():
+	current_damage = damage_types[0]
+func switch_to_heavy():
+	current_damage = damage_types[1]

@@ -257,6 +257,8 @@ size = Vector2(10, 33.75)
 size = Vector2(14.25, 3)
 
 [node name="BasedGuy" type="CharacterBody2D" unique_id=632072217]
+collision_layer = 4
+collision_mask = 3
 script = ExtResource("1_5rpg5")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1998510426]

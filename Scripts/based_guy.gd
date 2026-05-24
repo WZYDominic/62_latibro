@@ -4,6 +4,12 @@ const SPEED = 200.0
 const JUMP_VELOCITY = -350.0
 const FPS = 7.0
 
+# Main stage for world is Layer 1 
+# Platform Elements are Layer 2
+# Characters are on Layer 3
+const PLATFORM_LAYER = 2
+const DROP_TIME = 0.2
+
 var attack_type: String
 var current_attack: bool
 @export var player_id = 1
@@ -24,13 +30,15 @@ func _physics_process(delta: float) -> void:
 	# Handle jump.
 	if Input.is_action_just_pressed("jump_" + str(player_id)) and is_on_floor():
 		velocity.y = JUMP_VELOCITY
+		
+	# Drop throguh Platforms
+	if Input.is_action_just_pressed("down_" + str(player_id)) and is_on_floor():
+		_drop_through_platform()
 
 	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
 	var direction := Input.get_axis("left_" + str(player_id), "right_" + str(player_id))
 	
 	toggle_flip_sprite(direction)
-	
 	
 	if !current_attack:
 		if Input.is_action_just_pressed("lightAttack_" + str(player_id)) or Input.is_action_just_pressed("heavyAttack_" + str(player_id)):
@@ -47,6 +55,12 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 	move_and_slide()
 	movement_animation(direction)
+
+func _drop_through_platform():
+	# temporarily remove platform layer from collision mask
+	set_collision_mask_value(PLATFORM_LAYER, false)
+	await get_tree().create_timer(DROP_TIME).timeout
+	set_collision_mask_value(PLATFORM_LAYER, true)
 
 func attack_animation():
 	if current_attack:

@@ -162,6 +162,7 @@ texture = ExtResource("2_2jc5b")
 
 [sub_resource type="TileSet" id="TileSet_1umlf"]
 physics_layer_0/collision_layer = 1
+physics_layer_0/collision_mask = 0
 sources/0 = SubResource("TileSetAtlasSource_x7fwn")
 
 [node name="Map01" type="Node2D" unique_id=661672396]
@@ -231,3 +232,4 @@ limit_bottom = 300
 position_smoothing_enabled = true
 script = ExtResource("6_l18p2")
 maxZoom = 3.0
+minZoom = 1.5

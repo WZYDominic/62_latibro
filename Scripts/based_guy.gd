@@ -6,12 +6,15 @@ const FPS = 7.0
 
 var attack_type: String
 var current_attack: bool
+@export var player_id = 1
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var damage_area_light: Area2D = $DamageAreaLight
 
 func _ready():
 	current_attack = false
+	# for camera tracking
+	add_to_group("Players")
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -19,22 +22,22 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 
 	# Handle jump.
-	if Input.is_action_just_pressed("jump_1") and is_on_floor():
+	if Input.is_action_just_pressed("jump_" + str(player_id)) and is_on_floor():
 		velocity.y = JUMP_VELOCITY
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
-	var direction := Input.get_axis("left_1", "right_1")
+	var direction := Input.get_axis("left_" + str(player_id), "right_" + str(player_id))
 	
 	toggle_flip_sprite(direction)
 	
 	
 	if !current_attack:
-		if Input.is_action_just_pressed("lightAttack_1") or Input.is_action_just_pressed("heavyAttack_1"):
+		if Input.is_action_just_pressed("lightAttack_" + str(player_id)) or Input.is_action_just_pressed("heavyAttack_" + str(player_id)):
 			current_attack = true
-			if Input.is_action_just_pressed("lightAttack_1"):
+			if Input.is_action_just_pressed("lightAttack_" + str(player_id)):
 				attack_type = "Attack1"
-			elif Input.is_action_just_pressed("heavyAttack_1"):
+			elif Input.is_action_just_pressed("heavyAttack_" + str(player_id)):
 				attack_type = "Attack2"
 			attack_animation()
 	

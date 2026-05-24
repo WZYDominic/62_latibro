@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c8pn3wd4x36y8"]
 
-[ext_resource type="Script" uid="uid://bxhhesu33mf26" path="res://based_guy.gd" id="1_5rpg5"]
+[ext_resource type="Script" uid="uid://bxhhesu33mf26" path="res://Scripts/based_guy.gd" id="1_5rpg5"]
 [ext_resource type="Texture2D" uid="uid://cax1xpdycqitb" path="res://Assets/Character Sprites/BasedGuy/Descending_Ladder.png" id="2_16w2y"]
 [ext_resource type="Texture2D" uid="uid://dgb05h1fpx07l" path="res://Assets/Character Sprites/BasedGuy/Kick.png" id="3_1tt2e"]
 [ext_resource type="Texture2D" uid="uid://bgamgpta6yiuv" path="res://Assets/Character Sprites/BasedGuy/Jumping.png" id="3_k6bxp"]

@@ -16,29 +16,37 @@ var current_attack: bool
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var damage_area_light: Area2D = $DamageAreaLight
+@onready var damage_area_heavy: Area2D = $DamageAreaHeavy
 
 func _ready():
 	current_attack = false
 	# for camera tracking
 	add_to_group("Players")
+	
+	#for attacking animation
+	animated_sprite.frame_changed.connect(toggle_damage_collisions)
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-
+		
+	# lock variable to prevent other action during heavy attacks
+	var is_heavy_attacking = current_attack and attack_type == "Attack2"
+	
 	# Handle jump.
-	if Input.is_action_just_pressed("jump_" + str(player_id)) and is_on_floor():
+	if Input.is_action_just_pressed("jump_" + str(player_id)) and is_on_floor() and !is_heavy_attacking:
 		velocity.y = JUMP_VELOCITY
 		
 	# Drop throguh Platforms
-	if Input.is_action_just_pressed("down_" + str(player_id)) and is_on_floor():
+	if Input.is_action_just_pressed("down_" + str(player_id)) and is_on_floor() and !is_heavy_attacking:
 		_drop_through_platform()
 
 	# Get the input direction and handle the movement/deceleration.
-	var direction := Input.get_axis("left_" + str(player_id), "right_" + str(player_id))
-	
-	toggle_flip_sprite(direction)
+	var direction := 0.0
+	if !is_heavy_attacking:
+		direction = Input.get_axis("left_" + str(player_id), "right_" + str(player_id))
+		toggle_flip_sprite(direction)
 	
 	if !current_attack:
 		if Input.is_action_just_pressed("lightAttack_" + str(player_id)) or Input.is_action_just_pressed("heavyAttack_" + str(player_id)):
@@ -69,25 +77,30 @@ func attack_animation():
 
 func toggle_damage_collisions():
 	if attack_type == "Attack1":
+		#var damage_zone_collision = damage_area_light.get_node("CollisionShape2D")
+		#var wait_time: float
+		#wait_time = 5.0 / FPS
+		#damage_zone_collision.disabled = false
+		#await get_tree().create_timer(wait_time).timeout
+		#damage_zone_collision.disabled = true
 		var damage_zone_collision = damage_area_light.get_node("CollisionShape2D")
-		var wait_time: float
-		wait_time = 5.0 / FPS
-		damage_zone_collision.disabled = false
-		await get_tree().create_timer(wait_time).timeout
-		damage_zone_collision.disabled = true
+		if animated_sprite.frame == 2 or animated_sprite.frame == 3:
+			damage_zone_collision.disabled = false 
+		else:
+			damage_zone_collision.disabled = true
+	elif attack_type == "Attack2":
+		#var damage_zone_collision = damage_area_heavy.get_node("CollisionShape2D")
+		#var wait_time: float
+		#wait_time = 5.0 / FPS
+		#damage_zone_collision.disabled = false
+		#await get_tree().create_timer(wait_time).timeout
+		#damage_zone_collision.disabled = true
+		var damage_zone_collision = damage_area_heavy.get_node("CollisionShape2D")
+		if animated_sprite.frame == 2 or animated_sprite.frame == 3:
+			damage_zone_collision.disabled = false 
+		else:
+			damage_zone_collision.disabled = true
 
-#func movement_animation(direction):
-#	# play animation
-#	if is_on_floor() and !current_attack:
-#		if Input.is_action_just_pressed("jump_1"):
-#			animated_sprite.play("Jump")
-#		else:
-#			if direction == 0:
-#				animated_sprite.play("Idle")
-#			else:
-#				animated_sprite.play("Run")
-#	elif !is_on_floor() and !current_attack:
-#		animated_sprite.play("Fall")
 func movement_animation(direction):
 	if current_attack:
 		return
@@ -108,9 +121,11 @@ func toggle_flip_sprite(direction):
 	if direction > 0:
 		animated_sprite.flip_h = false
 		damage_area_light.scale.x = 1
+		damage_area_heavy.scale.x = 1
 	elif direction < 0:
 		animated_sprite.flip_h = true
 		damage_area_light.scale.x = -1
+		damage_area_heavy.scale.x = -1
 
 func _on_animated_sprite_2d_animation_finished() -> void:
 	current_attack = false

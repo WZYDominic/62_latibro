@@ -217,7 +217,7 @@ layer_0/tile_data = PackedInt32Array(-131083, 0, 8, -131076, 262144, 8, -196604,
 [node name="Players" type="Node" parent="." unique_id=480804050]
 
 [node name="BasedGuy" parent="Players" unique_id=1650102872 instance=ExtResource("5_pdu3b")]
-position = Vector2(-101, -86)
+position = Vector2(-113, -89)
 
 [node name="BasedGuy2" parent="Players" unique_id=632072217 instance=ExtResource("5_pdu3b")]
 position = Vector2(51, -83)

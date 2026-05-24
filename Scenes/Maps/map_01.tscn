@@ -187,6 +187,7 @@ z_index = -5
 [node name="BackgroundParallax" type="Parallax2D" parent="Backgrounds" unique_id=344328616]
 texture_filter = 1
 scroll_scale = Vector2(0.1, 0.1)
+scroll_offset = Vector2(-77, -114)
 screen_offset = Vector2(3, -20)
 
 [node name="BackgroundSprite" type="Sprite2D" parent="Backgrounds/BackgroundParallax" unique_id=2012959060]
@@ -222,12 +223,11 @@ position = Vector2(51, -83)
 player_id = 2
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=821357876]
-position = Vector2(-110, -50)
 zoom = Vector2(2, 2)
 limit_left = -500
-limit_top = -336
-limit_right = 435
-limit_bottom = 214
+limit_top = -300
+limit_right = 500
+limit_bottom = 300
 position_smoothing_enabled = true
 script = ExtResource("6_l18p2")
 maxZoom = 3.0

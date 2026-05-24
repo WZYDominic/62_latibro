@@ -1,5 +1,6 @@
 extends Camera2D
 
+#Default Values ; Inspector takes priority
 @export var maxZoom = 5.0
 @export var minZoom = 1
 
@@ -21,10 +22,12 @@ func _calculate_position():
 	
 	return sumPosition / players.size()
 
+# Change Zoom Speed
 func _calculate_zoom():
 	var maxDistance = _get_max_player_distance()
 	
-	var zoomLevel = clamp(maxZoom - (maxDistance / 150), minZoom, maxZoom)
+	#Higher number -> Zooms out slower; Lower number -> Zooms out faster
+	var zoomLevel = clamp(maxZoom - (maxDistance / 300), minZoom, maxZoom)
 	
 	return Vector2(zoomLevel, zoomLevel)
 

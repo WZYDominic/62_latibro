@@ -13,6 +13,8 @@ const DROP_TIME = 0.2
 var attack_type: String
 var current_attack: bool
 var damage_accumulate = 0.0
+var is_hurt: bool = false
+
 @export var player_id = 1
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
@@ -39,20 +41,20 @@ func _physics_process(delta: float) -> void:
 	var is_heavy_attacking = current_attack and attack_type == "Attack2"
 	
 	# Handle jump.
-	if Input.is_action_just_pressed("jump_" + str(player_id)) and is_on_floor() and !is_heavy_attacking:
+	if Input.is_action_just_pressed("jump_" + str(player_id)) and is_on_floor() and !is_heavy_attacking and !is_hurt:
 		velocity.y = JUMP_VELOCITY
 		
 	# Drop throguh Platforms
-	if Input.is_action_just_pressed("down_" + str(player_id)) and is_on_floor() and !is_heavy_attacking:
+	if Input.is_action_just_pressed("down_" + str(player_id)) and is_on_floor() and !is_heavy_attacking and !is_hurt:
 		_drop_through_platform()
 
 	# Get the input direction and handle the movement/deceleration.
 	var direction := 0.0
-	if !is_heavy_attacking:
+	if !is_heavy_attacking and !is_hurt:
 		direction = Input.get_axis("left_" + str(player_id), "right_" + str(player_id))
 		toggle_flip_sprite(direction)
 	
-	if !current_attack:
+	if !current_attack and !is_hurt:
 		if Input.is_action_just_pressed("lightAttack_" + str(player_id)) or Input.is_action_just_pressed("heavyAttack_" + str(player_id)):
 			current_attack = true
 			if Input.is_action_just_pressed("lightAttack_" + str(player_id)):
@@ -98,6 +100,9 @@ func toggle_damage_collisions():
 func movement_animation(direction):
 	if current_attack:
 		return
+	if is_hurt:
+		animated_sprite.play("Idle")
+	
 	if is_on_floor():
 		if direction == 0:
 			animated_sprite.play("Idle")
@@ -140,6 +145,14 @@ func take_damage(damage : Damage):
 	prints(damage.amount)
 	prints(damage.type)
 	damage_accumulate += damage.amount
+	is_hurt = true
+	animated_sprite.modulate = Color(1,0,0)
+	damage_area_light.get_node("CollisionShape2D").set_deferred("disabled", true)
+	damage_area_heavy.get_node("CollisionShape2D").set_deferred("disabled", true)
+	
+	await get_tree().create_timer(damage.stunTime).timeout
+	is_hurt = false
+	animated_sprite.modulate = Color(1,1,1)
 
 func switch_to_light():
 	current_damage = damage_types[0]

@@ -1,6 +1,6 @@
 extends Camera2D
 
-#Default Values ; Inspector takes priority
+# Sets Default Values ; Can be fine tuned in Inspector
 @export var maxZoom = 5.0
 @export var minZoom = 1
 

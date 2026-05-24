@@ -2,7 +2,7 @@ extends Camera2D
 
 # Sets Default Values ; Can be fine tuned in Inspector
 @export var maxZoom = 5.0
-@export var minZoom = 1
+@export var minZoom = 1.0
 
 func _process(_delta: float) -> void:
 	_refresh_camera()

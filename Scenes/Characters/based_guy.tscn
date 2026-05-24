@@ -254,7 +254,7 @@ animations = [{
 size = Vector2(10, 33.75)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_16w2y"]
-size = Vector2(15, 3)
+size = Vector2(14.25, 3)
 
 [node name="BasedGuy" type="CharacterBody2D" unique_id=632072217]
 script = ExtResource("1_5rpg5")
@@ -262,8 +262,10 @@ script = ExtResource("1_5rpg5")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1998510426]
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_truvw")
-animation = &"Run"
+animation = &"Attack1"
 autoplay = "Idle"
+frame = 2
+frame_progress = 0.96737
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=709666942]
 position = Vector2(0, 15)
@@ -272,7 +274,7 @@ shape = SubResource("RectangleShape2D_veloh")
 [node name="DamageAreaLight" type="Area2D" parent="." unique_id=1262799283]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DamageAreaLight" unique_id=1972618243]
-position = Vector2(7, 9)
+position = Vector2(10.875, 6.5)
 shape = SubResource("RectangleShape2D_16w2y")
 disabled = true
 

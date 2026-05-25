@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_hw8w1")
-amount = 10.0
-stunTime = 0.25
+amount = 3.0
+stunTime = 0.4
 type = "lightAir"
 metadata/_custom_type_script = "uid://bshp0wfaen843"

@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_qaliw")
-amount = 25.0
-stunTime = 0.5
+amount = 8.0
+stunTime = 0.67
 type = "heavyAir"
 metadata/_custom_type_script = "uid://bshp0wfaen843"

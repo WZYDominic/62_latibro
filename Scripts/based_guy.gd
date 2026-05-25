@@ -3,6 +3,7 @@ extends CharacterBody2D
 const SPEED = 200.0
 const JUMP_VELOCITY = -350.0
 const FPS = 7.0
+var jump_count = 0
 
 # Main stage for world is Layer 1 
 # Platform Elements are Layer 2
@@ -47,8 +48,14 @@ func _physics_process(delta: float) -> void:
 	if !is_hurt:
 		# Handle jump.
 		if !is_heavy_attacking:
+			if Input.is_action_just_pressed("jump_" + str(player_id)) and jump_count == 1:
+				velocity.y = JUMP_VELOCITY
+				jump_count = 2
 			if Input.is_action_just_pressed("jump_" + str(player_id)) and is_on_floor():
 				velocity.y = JUMP_VELOCITY
+				jump_count = 1
+			if !Input.is_action_just_pressed("jump_" + str(player_id)) and is_on_floor():
+				jump_count = 0
 		
 			# Drop throguh Platforms
 			if Input.is_action_just_pressed("down_" + str(player_id)) and is_on_floor():

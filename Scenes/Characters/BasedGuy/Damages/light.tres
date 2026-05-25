@@ -4,6 +4,6 @@
 
 [resource]
 script = ExtResource("1_iap6y")
-amount = 10.0
-stunTime = 0.25
+amount = 3.0
+stunTime = 0.4
 metadata/_custom_type_script = "uid://bshp0wfaen843"

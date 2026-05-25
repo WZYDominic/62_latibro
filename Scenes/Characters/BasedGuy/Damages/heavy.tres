@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_ly1ec")
-amount = 30.0
-stunTime = 0.5
+amount = 8.0
+stunTime = 0.67
 type = "heavy"
 metadata/_custom_type_script = "uid://bshp0wfaen843"

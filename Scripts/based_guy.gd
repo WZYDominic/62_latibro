@@ -104,6 +104,8 @@ func attack_animation():
 		toggle_damage_collisions()
 
 func toggle_damage_collisions():
+	if !current_attack:
+		return
 	if attack_type == "lightNeutral":
 		var damage_zone_collision = hit_boxl_neutral.get_node("CollisionShape2D")
 		if animated_sprite.frame == 2 or animated_sprite.frame == 3:

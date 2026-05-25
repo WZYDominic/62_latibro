@@ -3,7 +3,14 @@ extends CharacterBody2D
 const SPEED = 200.0
 const JUMP_VELOCITY = -350.0
 const FPS = 7.0
+
+# Double Jump
 var jump_count = 0
+
+# Dashing
+var DASH_SPEED = 2.5
+var is_dashing = false
+var DASH_TIME = 0.2
 
 # Main stage for world is Layer 1 
 # Platform Elements are Layer 2
@@ -45,6 +52,7 @@ func _physics_process(delta: float) -> void:
 	# lock variable to prevent other action during heavy attacks
 	var is_heavy_attacking = current_attack and attack_type == "heavyNeutral"
 	var direction := 0.0
+	
 	if !is_hurt:
 		# Handle jump.
 		if !is_heavy_attacking:
@@ -64,7 +72,12 @@ func _physics_process(delta: float) -> void:
 			# Get the input direction and handle the movement/deceleration.
 			direction = Input.get_axis("left_" + str(player_id), "right_" + str(player_id))
 			toggle_flip_sprite(direction)
-	
+			
+			# Handle Dashing
+			if Input.is_action_just_pressed("dash_" + str(player_id)):
+				if !is_dashing and direction:
+					start_dash()
+			
 		if !current_attack:
 			if Input.is_action_just_pressed("lightAttack_" + str(player_id)) or Input.is_action_just_pressed("heavyAttack_" + str(player_id)):
 				current_attack = true
@@ -84,7 +97,10 @@ func _physics_process(delta: float) -> void:
 	#	velocity.x = move_toward(velocity.x, 0, SPEED)
 	if !is_hurt:
 		if direction:
-			velocity.x = direction * SPEED
+			if is_dashing:
+				velocity.x = direction * SPEED * DASH_SPEED
+			else:
+				velocity.x = direction * SPEED
 		else:
 			# Normal stopping friction
 			velocity.x = move_toward(velocity.x, 0, SPEED)
@@ -105,6 +121,14 @@ func _drop_through_platform():
 	set_collision_mask_value(PLATFORM_LAYER, false)
 	await get_tree().create_timer(DROP_TIME).timeout
 	set_collision_mask_value(PLATFORM_LAYER, true)
+
+func start_dash():
+	is_dashing = true
+	await get_tree().create_timer(DASH_TIME).timeout
+	stop_dash()
+
+func stop_dash():
+	is_dashing = false
 
 func attack_animation():
 	if current_attack:

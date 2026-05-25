@@ -4,4 +4,4 @@ class_name Damage
 
 @export var amount : float
 @export var stunTime : float
-@export_enum("light", "heavy") var type : String = "light"
+@export_enum("light", "heavy", "lightAir", "heavyAir") var type : String = "light"

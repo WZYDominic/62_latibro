@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Damage" format=3 uid="uid://dmd736jywuogg"]
+
+[ext_resource type="Script" uid="uid://bshp0wfaen843" path="res://Scripts/Damage.gd" id="1_qaliw"]
+
+[resource]
+script = ExtResource("1_qaliw")
+amount = 25.0
+stunTime = 0.5
+type = "heavyAir"
+metadata/_custom_type_script = "uid://bshp0wfaen843"

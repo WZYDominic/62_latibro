@@ -18,8 +18,11 @@ var is_hurt: bool = false
 @export var player_id = 1
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
-@onready var damage_area_light: Area2D = $DamageAreaLight
-@onready var damage_area_heavy: Area2D = $DamageAreaHeavy
+@onready var hit_boxl_neutral: Area2D = $HitBoxes/HitBoxlNeutral
+@onready var hit_boxh_neutral: Area2D = $HitBoxes/HitBoxhNeutral
+@onready var hit_boxl_air: Area2D = $HitBoxes/HitBoxlAir
+@onready var hit_boxh_air: Area2D = $HitBoxes/HitBoxhAir
+
 
 @export var damage_types : Array[Damage]
 var current_damage : Damage
@@ -38,30 +41,34 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 		
 	# lock variable to prevent other action during heavy attacks
-	var is_heavy_attacking = current_attack and attack_type == "Attack2"
-	
-	# Handle jump.
-	if Input.is_action_just_pressed("jump_" + str(player_id)) and is_on_floor() and !is_heavy_attacking and !is_hurt:
-		velocity.y = JUMP_VELOCITY
-		
-	# Drop throguh Platforms
-	if Input.is_action_just_pressed("down_" + str(player_id)) and is_on_floor() and !is_heavy_attacking and !is_hurt:
-		_drop_through_platform()
-
-	# Get the input direction and handle the movement/deceleration.
+	var is_heavy_attacking = current_attack and attack_type == "heavyNeutral"
 	var direction := 0.0
-	if !is_heavy_attacking and !is_hurt:
-		direction = Input.get_axis("left_" + str(player_id), "right_" + str(player_id))
-		toggle_flip_sprite(direction)
+	if !is_hurt:
+		# Handle jump.
+		if !is_heavy_attacking:
+			if Input.is_action_just_pressed("jump_" + str(player_id)) and is_on_floor():
+				velocity.y = JUMP_VELOCITY
+		
+			# Drop throguh Platforms
+			if Input.is_action_just_pressed("down_" + str(player_id)) and is_on_floor():
+				_drop_through_platform()
+
+			# Get the input direction and handle the movement/deceleration.
+			direction = Input.get_axis("left_" + str(player_id), "right_" + str(player_id))
+			toggle_flip_sprite(direction)
 	
-	if !current_attack and !is_hurt:
-		if Input.is_action_just_pressed("lightAttack_" + str(player_id)) or Input.is_action_just_pressed("heavyAttack_" + str(player_id)):
-			current_attack = true
-			if Input.is_action_just_pressed("lightAttack_" + str(player_id)):
-				attack_type = "Attack1"
-			elif Input.is_action_just_pressed("heavyAttack_" + str(player_id)):
-				attack_type = "Attack2"
-			attack_animation()
+		if !current_attack:
+			if Input.is_action_just_pressed("lightAttack_" + str(player_id)) or Input.is_action_just_pressed("heavyAttack_" + str(player_id)):
+				current_attack = true
+				if Input.is_action_just_pressed("lightAttack_" + str(player_id)) and is_on_floor():
+					attack_type = "lightNeutral"
+				elif Input.is_action_just_pressed("heavyAttack_" + str(player_id)) and is_on_floor():
+					attack_type = "heavyNeutral"
+				elif Input.is_action_just_pressed("lightAttack_" + str(player_id)) and !is_on_floor():
+					attack_type = "lightAir"
+				elif Input.is_action_just_pressed("heavyAttack_" + str(player_id)) and !is_on_floor():
+					attack_type = "heavyAir"
+				attack_animation()
 	
 	if direction:
 		velocity.x = direction * SPEED
@@ -82,18 +89,32 @@ func attack_animation():
 		toggle_damage_collisions()
 
 func toggle_damage_collisions():
-	if attack_type == "Attack1":
-		var damage_zone_collision = damage_area_light.get_node("CollisionShape2D")
+	if attack_type == "lightNeutral":
+		var damage_zone_collision = hit_boxl_neutral.get_node("CollisionShape2D")
 		if animated_sprite.frame == 2 or animated_sprite.frame == 3:
 			damage_zone_collision.disabled = false 
 			switch_to_light()
 		else:
 			damage_zone_collision.disabled = true
-	elif attack_type == "Attack2":
-		var damage_zone_collision = damage_area_heavy.get_node("CollisionShape2D")
+	elif attack_type == "heavyNeutral":
+		var damage_zone_collision = hit_boxh_neutral.get_node("CollisionShape2D")
 		if animated_sprite.frame == 2 or animated_sprite.frame == 3:
 			damage_zone_collision.disabled = false 
 			switch_to_heavy()
+		else:
+			damage_zone_collision.disabled = true
+	elif attack_type == "lightAir":
+		var damage_zone_collision = hit_boxl_air.get_node("CollisionShape2D")
+		if animated_sprite.frame == 3 or animated_sprite.frame == 4:
+			damage_zone_collision.disabled = false 
+			switch_to_lAir()
+		else:
+			damage_zone_collision.disabled = true
+	elif attack_type == "heavyAir":
+		var damage_zone_collision = hit_boxh_air.get_node("CollisionShape2D")
+		if animated_sprite.frame == 2 or animated_sprite.frame == 3:
+			damage_zone_collision.disabled = false 
+			switch_to_hAir()
 		else:
 			damage_zone_collision.disabled = true
 
@@ -118,28 +139,43 @@ func toggle_flip_sprite(direction):
 	# change sprite direction
 	if direction > 0:
 		animated_sprite.flip_h = false
-		damage_area_light.scale.x = 1
-		damage_area_heavy.scale.x = 1
+		hit_boxl_neutral.scale.x = 1
+		hit_boxh_neutral.scale.x = 1
+		hit_boxl_air.scale.x = 1
+		hit_boxh_air.scale.x = 1
 	elif direction < 0:
 		animated_sprite.flip_h = true
-		damage_area_light.scale.x = -1
-		damage_area_heavy.scale.x = -1
+		hit_boxl_neutral.scale.x = -1
+		hit_boxh_neutral.scale.x = -1
+		hit_boxl_air.scale.x = -1
+		hit_boxh_air.scale.x = -1
 
 func _on_animated_sprite_2d_animation_finished() -> void:
 	current_attack = false
 
-func _on_damage_area_light_body_entered(body: Node2D) -> void:
+func _on_hit_boxl_neutral_body_entered(body: Node2D) -> void:
 	if body == self:
 		return
 	if body.has_method("take_damage"):
 		body.take_damage(current_damage)
 
-func _on_damage_area_heavy_body_entered(body: Node2D) -> void:
+func _on_hit_boxh_neutral_body_entered(body: Node2D) -> void:
 	if body == self:
 		return
 	if body.has_method("take_damage"):
 		body.take_damage(current_damage)
 
+func _on_hit_boxl_air_body_entered(body: Node2D) -> void:
+	if body == self:
+		return
+	if body.has_method("take_damage"):
+		body.take_damage(current_damage)
+
+func _on_hit_boxh_air_body_entered(body: Node2D) -> void:
+	if body == self:
+		return
+	if body.has_method("take_damage"):
+		body.take_damage(current_damage)
 
 func take_damage(damage : Damage):
 	prints(damage.amount)
@@ -147,8 +183,8 @@ func take_damage(damage : Damage):
 	damage_accumulate += damage.amount
 	is_hurt = true
 	animated_sprite.modulate = Color(1,0,0)
-	damage_area_light.get_node("CollisionShape2D").set_deferred("disabled", true)
-	damage_area_heavy.get_node("CollisionShape2D").set_deferred("disabled", true)
+	hit_boxl_neutral.get_node("CollisionShape2D").set_deferred("disabled", true)
+	hit_boxh_neutral.get_node("CollisionShape2D").set_deferred("disabled", true)
 	
 	await get_tree().create_timer(damage.stunTime).timeout
 	is_hurt = false
@@ -158,3 +194,7 @@ func switch_to_light():
 	current_damage = damage_types[0]
 func switch_to_heavy():
 	current_damage = damage_types[1]
+func switch_to_lAir():
+	current_damage = damage_types[2]
+func switch_to_hAir():
+	current_damage = damage_types[3]

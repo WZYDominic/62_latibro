@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://dyxdb6bxohdoe"]
+
+[ext_resource type="Script" uid="uid://cn2qs5m8jovoo" path="res://Scripts/pause_menu.gd" id="1_8rf44"]
+[ext_resource type="FontFile" uid="uid://drlwx6tttn50y" path="res://Assets/Fonts/PixelOperator8-Bold.ttf" id="1_rrvs5"]
+[ext_resource type="Shader" uid="uid://bhn1uy1b8nw1o" path="res://Scenes/UI/pause_menu.gdshader" id="2_r2i2h"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oykix"]
+shader = ExtResource("2_r2i2h")
+shader_parameter/amount = 2.8690001362775
+
+[sub_resource type="Theme" id="Theme_8rf44"]
+default_font = ExtResource("1_rrvs5")
+default_font_size = 24
+
+[sub_resource type="Theme" id="Theme_r2i2h"]
+default_font = ExtResource("1_rrvs5")
+default_font_size = 24
+
+[node name="PauseMenu" type="Control" unique_id=1468959148]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8rf44")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1410851851]
+material = SubResource("ShaderMaterial_oykix")
+layout_mode = 0
+offset_left = -3460.0
+offset_top = -1944.0
+offset_right = -2307.0
+offset_bottom = -1296.0
+scale = Vector2(4, 4)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=882115273]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -53.0
+offset_top = -26.0
+offset_right = 53.0
+offset_bottom = 26.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1340114273]
+layout_mode = 2
+
+[node name="Resume" type="Button" parent="MarginContainer/VBoxContainer" unique_id=240111884]
+layout_mode = 2
+theme = SubResource("Theme_8rf44")
+theme_override_fonts/font = ExtResource("1_rrvs5")
+text = "Resume"
+
+[node name="Exit" type="Button" parent="MarginContainer/VBoxContainer" unique_id=849037992]
+layout_mode = 2
+theme = SubResource("Theme_r2i2h")
+text = "Exit"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Exit" to="." method="_on_exit_pressed"]

@@ -70,10 +70,25 @@ func _physics_process(delta: float) -> void:
 					attack_type = "heavyAir"
 				attack_animation()
 	
-	if direction:
-		velocity.x = direction * SPEED
+	#if direction:
+	#	velocity.x = direction * SPEED
+	#else:
+	#	velocity.x = move_toward(velocity.x, 0, SPEED)
+	if !is_hurt:
+		if direction:
+			velocity.x = direction * SPEED
+		else:
+			# Normal stopping friction
+			velocity.x = move_toward(velocity.x, 0, SPEED)
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
+		# Knockback Friction: Let them fly! Slowly reduce their speed while stunned
+		if is_on_floor():
+			# Sliding on the ground
+			velocity.x = move_toward(velocity.x, 0, 5.0) 
+		else:
+			# Air resistance
+			velocity.x = move_toward(velocity.x, 0, 2.0)
+
 	move_and_slide()
 	movement_animation(direction)
 
@@ -157,34 +172,60 @@ func _on_hit_boxl_neutral_body_entered(body: Node2D) -> void:
 	if body == self:
 		return
 	if body.has_method("take_damage"):
-		body.take_damage(current_damage)
+		body.take_damage(current_damage, global_position.x)
 
 func _on_hit_boxh_neutral_body_entered(body: Node2D) -> void:
 	if body == self:
 		return
 	if body.has_method("take_damage"):
-		body.take_damage(current_damage)
+		body.take_damage(current_damage, global_position.x)
 
 func _on_hit_boxl_air_body_entered(body: Node2D) -> void:
 	if body == self:
 		return
 	if body.has_method("take_damage"):
-		body.take_damage(current_damage)
+		body.take_damage(current_damage, global_position.x)
 
 func _on_hit_boxh_air_body_entered(body: Node2D) -> void:
 	if body == self:
 		return
 	if body.has_method("take_damage"):
-		body.take_damage(current_damage)
+		body.take_damage(current_damage, global_position.x)
 
-func take_damage(damage : Damage):
+func take_damage(damage : Damage, attacker_x: float = 0.0):
 	prints(damage.amount)
 	prints(damage.type)
-	damage_accumulate += damage.amount
+	if (damage_accumulate + damage.amount) <= 200:
+		damage_accumulate += damage.amount
+	else:
+		damage_accumulate = 200
 	is_hurt = true
 	animated_sprite.modulate = Color(1,0,0)
+	
+	# for knockback
+	if damage.type == "heavyAir" or damage.type == "heavy":
+		# 1. Figure out which way to fly (away from attacker)
+		var push_direction = sign(global_position.x - attacker_x)
+		if push_direction == 0: 
+			push_direction = 1.0 # Failsafe
+		#Scale the damage (0.0 at 0 damage, 1.0 at 200 damage)
+		var damage_ratio = clamp(damage_accumulate / 200.0, 0.0, 1.0)
+		#Create the EXPONENTIAL multiplier! 
+		# increase number to make knockback lower until damage >150
+		var exponential_curve = pow(damage_ratio, 10.0) 
+		# multiply by 3.0 to set the max limit. 
+		# 0 dmg = 1.0x scale. 125 dmg = ~1.7x scale. 200 dmg = 4.0x scale!
+		var knockback_multiplier = 1.0 + (exponential_curve * 5.0)
+		# 4. Apply the physical force! 
+		var base_knock_x = 75.0
+		var base_knock_y = -100.0 
+		velocity.x = push_direction * base_knock_x * knockback_multiplier
+		velocity.y = base_knock_y * knockback_multiplier
+	
 	hit_boxl_neutral.get_node("CollisionShape2D").set_deferred("disabled", true)
 	hit_boxh_neutral.get_node("CollisionShape2D").set_deferred("disabled", true)
+	hit_boxl_air.get_node("CollisionShape2D").set_deferred("disabled", true)
+	hit_boxh_air.get_node("CollisionShape2D").set_deferred("disabled", true)
 	
 	await get_tree().create_timer(damage.stunTime).timeout
 	is_hurt = false

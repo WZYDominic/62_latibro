@@ -7,6 +7,7 @@ const FPS = 7.0
 # Main stage for world is Layer 1 
 # Platform Elements are Layer 2
 # Characters are on Layer 3
+# Hitboxes for attacks are on Layer 4
 const PLATFORM_LAYER = 2
 const DROP_TIME = 0.2
 

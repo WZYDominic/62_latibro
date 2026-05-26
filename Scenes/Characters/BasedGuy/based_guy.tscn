@@ -17,6 +17,7 @@
 [ext_resource type="FontFile" uid="uid://drlwx6tttn50y" path="res://Assets/Fonts/PixelOperator8-Bold.ttf" id="11_d7a58"]
 [ext_resource type="Texture2D" uid="uid://csb8x5akfcqt8" path="res://Assets/Character Sprites/BasedGuy/Jump_Strike.png" id="13_k4l1d"]
 [ext_resource type="Texture2D" uid="uid://b77v00txeb7g1" path="res://Assets/Character Sprites/BasedGuy/Enchanced_Impact_1.png" id="14_2m4tw"]
+[ext_resource type="Texture2D" uid="uid://5a1yus00g14t" path="res://Assets/Character Sprites/BasedGuy/Skill_Charging.png" id="14_qjvrl"]
 
 [sub_resource type="Resource" id="Resource_k4l1d"]
 script = ExtResource("2_ob0sh")
@@ -164,6 +165,30 @@ region = Rect2(256, 0, 128, 128)
 [sub_resource type="AtlasTexture" id="AtlasTexture_jn51c"]
 atlas = ExtResource("11_2vu0n")
 region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0nqrw"]
+atlas = ExtResource("14_qjvrl")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sit74"]
+atlas = ExtResource("14_qjvrl")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_46uys"]
+atlas = ExtResource("14_qjvrl")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xxtcw"]
+atlas = ExtResource("14_qjvrl")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r0yeb"]
+atlas = ExtResource("14_qjvrl")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bb4p6"]
+atlas = ExtResource("14_qjvrl")
+region = Rect2(640, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_veloh"]
 atlas = ExtResource("3_1tt2e")
@@ -394,9 +419,35 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_jn51c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uaou8")
+}],
+"loop": false,
+"name": &"heavyDown",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0nqrw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sit74")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_46uys")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xxtcw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r0yeb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bb4p6")
 }],
 "loop": true,
-"name": &"heavyDown",
+"name": &"heavyDownSuccess",
 "speed": 5.0
 }, {
 "frames": [{
@@ -524,16 +575,15 @@ script = ExtResource("4_ob0sh")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1998510426]
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_truvw")
-animation = &"Dash"
+animation = &"heavyDownSuccess"
 autoplay = "Idle"
-frame = 6
-frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=709666942]
 position = Vector2(0, 15)
 shape = SubResource("RectangleShape2D_veloh")
 
 [node name="HitBoxes" type="Node2D" parent="." unique_id=1051575546]
+visible = false
 
 [node name="HitBoxlNeutral" type="Area2D" parent="HitBoxes" unique_id=1262799283]
 collision_layer = 8

@@ -11,6 +11,8 @@ var jump_count = 0
 var DASH_SPEED = 2.5
 var is_dashing = false
 var DASH_TIME = 0.2
+# to keep track direction player is facing
+var dash_direction = 1.0
 
 # Main stage for world is Layer 1 
 # Platform Elements are Layer 2
@@ -36,6 +38,8 @@ var is_hurt: bool = false
 @export var damage_types : Array[Damage]
 var current_damage : Damage
 
+@export var spawn_location : Vector2
+
 func _ready():
 	current_attack = false
 	# for camera tracking
@@ -43,6 +47,8 @@ func _ready():
 	
 	#for attacking animation
 	animated_sprite.frame_changed.connect(toggle_damage_collisions)
+	
+	
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -75,7 +81,15 @@ func _physics_process(delta: float) -> void:
 			
 			# Handle Dashing
 			if Input.is_action_just_pressed("dash_" + str(player_id)):
-				if !is_dashing and direction:
+				if !is_dashing: # and direction:
+					# start_dash()
+					if direction != 0:
+						dash_direction = direction
+					else:
+						if animated_sprite.flip_h:
+							dash_direction = -1.0
+						else:
+							dash_direction = 1.0
 					start_dash()
 			
 		if !current_attack:
@@ -96,13 +110,19 @@ func _physics_process(delta: float) -> void:
 	#else:
 	#	velocity.x = move_toward(velocity.x, 0, SPEED)
 	if !is_hurt:
-		if direction:
-			if is_dashing:
-				velocity.x = direction * SPEED * DASH_SPEED
-			else:
-				velocity.x = direction * SPEED
+		#if direction:
+		#	if is_dashing:
+		#		velocity.x = direction * SPEED * DASH_SPEED
+		#	else:
+		#		velocity.x = direction * SPEED
+		#else:
+		#	# Normal stopping friction
+		#	velocity.x = move_toward(velocity.x, 0, SPEED)
+		if is_dashing:
+			velocity.x = dash_direction * SPEED * DASH_SPEED
+		elif direction:
+			velocity.x = direction * SPEED
 		else:
-			# Normal stopping friction
 			velocity.x = move_toward(velocity.x, 0, SPEED)
 	else:
 		# Knockback Friction: Let them fly! Slowly reduce their speed while stunned
@@ -273,3 +293,7 @@ func switch_to_lAir():
 	current_damage = damage_types[2]
 func switch_to_hAir():
 	current_damage = damage_types[3]
+
+func respawn():
+	self.global_position = spawn_location
+	damage_accumulate = 0.0

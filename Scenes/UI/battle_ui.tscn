@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://ba6o585olttpi"]
+
+[ext_resource type="FontFile" uid="uid://drlwx6tttn50y" path="res://Assets/Fonts/PixelOperator8-Bold.ttf" id="1_w7saw"]
+[ext_resource type="Script" uid="uid://cd8b44l6p8ew2" path="res://Scripts/battle_ui.gd" id="1_xs5rh"]
+[ext_resource type="PackedScene" uid="uid://dyxdb6bxohdoe" path="res://Scenes/UI/pause_menu.tscn" id="2_xs5rh"]
+
+[node name="GUI" type="CanvasLayer" unique_id=824994884]
+process_mode = 3
+script = ExtResource("1_xs5rh")
+
+[node name="PauseButton" type="Button" parent="." unique_id=522698949]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -28.0
+offset_right = 28.0
+offset_bottom = 40.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("1_w7saw")
+theme_override_font_sizes/font_size = 32
+text = "II"
+
+[node name="PauseMenu" parent="." unique_id=1468959148 instance=ExtResource("2_xs5rh")]
+unique_name_in_owner = true
+visible = false
+
+[node name="Player1Damage" type="Label" parent="." unique_id=169253612]
+unique_name_in_owner = true
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -23.0
+offset_right = 40.0
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("1_w7saw")
+theme_override_font_sizes/font_size = 32
+text = "test"
+
+[node name="Player2Damage" type="Label" parent="." unique_id=1985320942]
+unique_name_in_owner = true
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("1_w7saw")
+theme_override_font_sizes/font_size = 32
+text = "test"
+
+[connection signal="pressed" from="PauseButton" to="." method="_on_pause_button_pressed"]

@@ -17,6 +17,7 @@ default_font = ExtResource("1_rrvs5")
 default_font_size = 24
 
 [node name="PauseMenu" type="Control" unique_id=1468959148]
+process_mode = 3
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

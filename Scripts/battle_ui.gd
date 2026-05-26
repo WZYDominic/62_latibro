@@ -2,8 +2,9 @@ extends CanvasLayer
 
 # Grab the PauseMenu unique scene instance node
 @onready var pause_menu: Control = %PauseMenu
-@onready var p1_damage_label: Label = %Player1Damage
-@onready var p2_damage_label: Label = %Player2Damage
+@onready var player_1_damage: RichTextLabel = $Player1Damage
+@onready var player_2_damage: RichTextLabel = $Player2Damage
+
 
 func _ready() -> void:
 	pause_menu.hide()
@@ -27,11 +28,17 @@ func toggle_pause() -> void:
 func update_hud() -> void:
 	var players = get_tree().get_nodes_in_group("Players")
 	for player in players:
+		var damage_ratio = clamp(player.damage_accumulate / 200.0, 0.0, 1.0)
+		var color_shading = lerp(1.0, 0.2, damage_ratio)
+		var dynamic_color = Color(1.0, color_shading, color_shading)
+		var hex_color = dynamic_color.to_html(false)
+		
+		var formatted_text = "P" + str(player.player_id) + ": [color=#" + hex_color + "]" + str(player.damage_accumulate) + "%[/color]"
+		
 		if player.player_id == 1:
-			p1_damage_label.text = "P1: " + str(player.damage_accumulate) + "%"
+			player_1_damage.text = formatted_text
 		elif player.player_id == 2:
-			p2_damage_label.text = "P2: " + str(player.damage_accumulate) + "%"
-
+			player_2_damage.text = formatted_text
 
 
 func _on_pause_button_pressed() -> void:

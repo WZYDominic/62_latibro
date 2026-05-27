@@ -432,22 +432,20 @@ func take_damage(damage : Damage, attacker_x: float = 0.0):
 
 	animated_sprite.modulate = Color(1,0,0)
 
-	if "heavy" in damage.type.to_lower():
+	var push_direction = sign(global_position.x - attacker_x)
 
-		var push_direction = sign(global_position.x - attacker_x)
+	if push_direction == 0:
+		push_direction = 1.0
 
-		if push_direction == 0:
-			push_direction = 1.0
+	var damage_ratio = clamp(damage_accumulate / 200.0, 0.0, 1.0)
+	var exponential_curve = pow(damage_ratio, 10.0)
+	var knockback_multiplier = 1.0 + (exponential_curve * 5.0)
 
-		var damage_ratio = clamp(damage_accumulate / 200.0, 0.0, 1.0)
-		var exponential_curve = pow(damage_ratio, 10.0)
-		var knockback_multiplier = 1.0 + (exponential_curve * 5.0)
+	var base_knock_x = damage.knock_x
+	var base_knock_y = damage.knock_y
 
-		var base_knock_x = damage.knock_x
-		var base_knock_y = damage.knock_y
-
-		velocity.x = push_direction * base_knock_x * knockback_multiplier
-		velocity.y = base_knock_y * knockback_multiplier
+	velocity.x = push_direction * base_knock_x * knockback_multiplier
+	velocity.y = base_knock_y * knockback_multiplier
 		
 	hit_boxl_neutral.get_node("CollisionShape2D").set_deferred("disabled", true)
 	hit_boxh_neutral.get_node("CollisionShape2D").set_deferred("disabled", true)

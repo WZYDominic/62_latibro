@@ -15,7 +15,7 @@ enum State {
 }
 
 var current_state = State.IDLE
-var previous_state
+var previous_state = State.IDLE
 
 # Global Direction Variable from inputs
 var direction = 0.0
@@ -48,12 +48,13 @@ var damage_accumulate = 0.0
 
 @export var player_id = 1
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+
 @onready var hit_boxl_neutral: Area2D = $HitBoxes/HitBoxlNeutral
 @onready var hit_boxh_neutral: Area2D = $HitBoxes/HitBoxhNeutral
 @onready var hit_boxl_air: Area2D = $HitBoxes/HitBoxlAir
 @onready var hit_boxh_air: Area2D = $HitBoxes/HitBoxhAir
-#@onready var hit_boxl_side: Area2D = $HitBoxes/HitBoxlSide
-#@onready var hit_boxh_side: Area2D = $HitBoxes/HitBoxhSide
+@onready var hit_boxl_side: Area2D = $HitBoxes/HitBoxlSide
+@onready var hit_boxh_side: Area2D = $HitBoxes/HitBoxhSide
 
 @export var damage_types : Array[Damage]
 var current_damage : Damage
@@ -99,8 +100,8 @@ func change_state(new_state):
 	previous_state = current_state
 	current_state = new_state
 	enter_state(current_state)
-	print("Previous State: " + str(previous_state))
-	print("Current State: " + str(current_state))
+	#print("Previous State: " + str(previous_state))
+	#print("Current State: " + str(current_state))
 
 # Upon Entering States
 func enter_state(state):
@@ -127,13 +128,14 @@ func enter_state(state):
 					facing_direction = -1
 				else:
 					facing_direction = 1
-			start_attack()
+			current_attack = true
+			animated_sprite.play(attack_type)
 
 # Constantly Update States
 func state_idle(delta):
 	# Attack Input
 	if input_attack():
-			return
+		return
 
 	# Dash Input
 	if input_dash():
@@ -142,6 +144,11 @@ func state_idle(delta):
 	# Reset Jumps & Dashes
 	jumps_remain = MAX_JUMPS
 	dashes_remain = MAX_DASHES
+	
+	# Jump
+	if Input.is_action_just_pressed("jump_" + str(player_id)):
+		change_state(State.JUMP)
+		return
 		
 	# Walked Off Ledge
 	if !is_on_floor():
@@ -160,11 +167,6 @@ func state_idle(delta):
 		change_state(State.RUN)
 		return
 
-	# Jump
-	if Input.is_action_just_pressed("jump_" + str(player_id)):
-		change_state(State.JUMP)
-		return
-
 	animated_sprite.play("Idle")
 
 func state_run(delta):
@@ -179,6 +181,11 @@ func state_run(delta):
 	# Reset Jumps & Dashes
 	jumps_remain = MAX_JUMPS
 	dashes_remain = MAX_DASHES
+
+	# Jump
+	if Input.is_action_just_pressed("jump_" + str(player_id)):
+		change_state(State.JUMP)
+		return
 
 	# Walked Off Ledge
 	if !is_on_floor():
@@ -196,11 +203,6 @@ func state_run(delta):
 		return
 
 	velocity.x = direction * SPEED
-
-	# Jump
-	if Input.is_action_just_pressed("jump_" + str(player_id)):
-		change_state(State.JUMP)
-		return
 
 	animated_sprite.play("Run")
 
@@ -320,9 +322,9 @@ func state_attack(delta):
 	if attack_type == "heavyNeutral" or attack_type == "heavyAir":
 		velocity.x = 0
 	else:
-		velocity.x = direction * SPEED * 0.6
+		velocity.x = direction * SPEED
 
-# INPUT HELPERS
+# Handle Dashing Input
 func input_dash():
 
 	if Input.is_action_just_pressed("dash_" + str(player_id)):
@@ -338,14 +340,16 @@ func input_dash():
 
 	return false
 
+# Handle Attack inputs, and sets attack_type
 func input_attack():
 	# LIGHT ATTACK
 	if Input.is_action_just_pressed("lightAttack_" + str(player_id)):
 
 		if is_on_floor():
-			attack_type = "lightNeutral"
-		#elif direction != 0:
-			#attack_type = "lightSide"
+			if direction != 0:
+				attack_type = "lightSide"
+			else:
+				attack_type = "lightNeutral"
 		else:
 			attack_type = "lightAir"
 
@@ -356,9 +360,10 @@ func input_attack():
 	if Input.is_action_just_pressed("heavyAttack_" + str(player_id)):
 
 		if is_on_floor():
-			attack_type = "heavyNeutral"
-		#elif direction != 0:
-			#attack_type = "heavySide"
+			if direction != 0:
+				attack_type = "heavySide"
+			else:
+				attack_type = "heavyNeutral"
 		else:
 			attack_type = "heavyAir"
 
@@ -367,12 +372,7 @@ func input_attack():
 
 	return false
 
-# ATTACKS
-func start_attack():
-	current_attack = true
-	animated_sprite.play(attack_type)
-
-# Control what happens after any of the animations finish
+# Control what happens after any of the animations finish / Frame Data
 func _on_animated_sprite_2d_animation_finished() -> void:
 	# After Attack Animations End
 	if current_state == State.ATTACK:
@@ -421,6 +421,22 @@ func toggle_damage_collisions():
 			switch_to_hAir()
 		else:
 			collision.disabled = true
+	
+	elif attack_type == "lightSide":
+		var damage_zone_collision = hit_boxl_side.get_node("CollisionShape2D")
+		if animated_sprite.frame == 2 or animated_sprite.frame == 3:
+			damage_zone_collision.disabled = false 
+			switch_to_lSide()
+		else:
+			damage_zone_collision.disabled = true
+			
+	elif attack_type == "heavySide":
+		var damage_zone_collision = hit_boxh_side.get_node("CollisionShape2D")
+		if animated_sprite.frame == 2 or animated_sprite.frame == 3:
+			damage_zone_collision.disabled = false 
+			switch_to_hSide()
+		else:
+			damage_zone_collision.disabled = true
 
 # DAMAGE & KNOCKBACK
 func take_damage(damage : Damage, attacker_x: float = 0.0):
@@ -449,8 +465,8 @@ func take_damage(damage : Damage, attacker_x: float = 0.0):
 		var exponential_curve = pow(damage_ratio, 10.0)
 		var knockback_multiplier = 1.0 + (exponential_curve * 5.0)
 
-		var base_knock_x = 75.0
-		var base_knock_y = -100.0
+		var base_knock_x = damage.knock_x
+		var base_knock_y = damage.knock_y
 
 		velocity.x = push_direction * base_knock_x * knockback_multiplier
 		velocity.y = base_knock_y * knockback_multiplier
@@ -459,8 +475,8 @@ func take_damage(damage : Damage, attacker_x: float = 0.0):
 	hit_boxh_neutral.get_node("CollisionShape2D").set_deferred("disabled", true)
 	hit_boxl_air.get_node("CollisionShape2D").set_deferred("disabled", true)
 	hit_boxh_air.get_node("CollisionShape2D").set_deferred("disabled", true)
-	#hit_boxl_side.get_node("CollisionShape2D").set_deferred("disabled", true)
-	#hit_boxh_side.get_node("CollisionShape2D").set_deferred("disabled", true)
+	hit_boxl_side.get_node("CollisionShape2D").set_deferred("disabled", true)
+	hit_boxh_side.get_node("CollisionShape2D").set_deferred("disabled", true)
 
 # HITBOX SIGNALS
 func _on_hit_boxl_neutral_body_entered(body: Node2D) -> void:
@@ -490,6 +506,20 @@ func _on_hit_boxh_air_body_entered(body: Node2D) -> void:
 	if body.has_method("take_damage"):
 		body.take_damage(current_damage, global_position.x)
 
+
+func _on_hit_boxl_side_body_entered(body: Node2D) -> void:
+	if body == self:
+		return
+	if body.has_method("take_damage"):
+		body.take_damage(current_damage, global_position.x)
+
+
+func _on_hit_boxh_side_body_entered(body: Node2D) -> void:
+	if body == self:
+		return
+	if body.has_method("take_damage"):
+		body.take_damage(current_damage, global_position.x)
+
 # HELPERS
 func _drop_through_platform():
 	set_collision_mask_value(PLATFORM_LAYER, false)
@@ -497,26 +527,26 @@ func _drop_through_platform():
 	set_collision_mask_value(PLATFORM_LAYER, true)
 
 func toggle_flip_sprite():
-	
+	# Prevents flipping sprites in any of the Attacks
 	if current_state == State.ATTACK:
 		return
-	
+
 	if direction > 0:
 		animated_sprite.flip_h = false
 		hit_boxl_neutral.scale.x = 1
 		hit_boxh_neutral.scale.x = 1
 		hit_boxl_air.scale.x = 1
 		hit_boxh_air.scale.x = 1
-		#hit_boxl_side.scale.x = 1
-		#hit_boxh_side.scale.x = 1
+		hit_boxl_side.scale.x = 1
+		hit_boxh_side.scale.x = 1
 	elif direction < 0:
 		animated_sprite.flip_h = true
 		hit_boxl_neutral.scale.x = -1
 		hit_boxh_neutral.scale.x = -1
 		hit_boxl_air.scale.x = -1
 		hit_boxh_air.scale.x = -1
-		#hit_boxl_side.scale.x = -1
-		#hit_boxh_side.scale.x = -1
+		hit_boxl_side.scale.x = -1
+		hit_boxh_side.scale.x = -1
 
 func switch_to_light():
 	current_damage = damage_types[0]
@@ -526,7 +556,11 @@ func switch_to_lAir():
 	current_damage = damage_types[2]
 func switch_to_hAir():
 	current_damage = damage_types[3]
-	
+func switch_to_lSide():
+	current_damage = damage_types[4]
+func switch_to_hSide():
+	current_damage = damage_types[5]
+
 func respawn():
 	global_position = spawn_location
 	damage_accumulate = 0.0

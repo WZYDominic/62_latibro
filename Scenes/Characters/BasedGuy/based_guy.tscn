@@ -3,10 +3,10 @@
 [ext_resource type="Script" uid="uid://bxhhesu33mf26" path="res://Scripts/based_guy.gd" id="1_5rpg5"]
 [ext_resource type="Script" uid="uid://bshp0wfaen843" path="res://Scripts/Damage.gd" id="2_ob0sh"]
 [ext_resource type="Texture2D" uid="uid://dgb05h1fpx07l" path="res://Assets/Character Sprites/BasedGuy/Kick.png" id="3_1tt2e"]
-[ext_resource type="Resource" path="res://Scenes/Characters/BasedGuy/Damages/lightSide.tres" id="3_qjvrl"]
+[ext_resource type="Resource" uid="uid://chmae6xg1xhqv" path="res://Scenes/Characters/BasedGuy/Damages/lightSide.tres" id="3_qjvrl"]
 [ext_resource type="Resource" uid="uid://b05xrkifr2045" path="res://Scenes/Characters/BasedGuy/Damages/light.tres" id="3_tbfjb"]
 [ext_resource type="Texture2D" uid="uid://cyg4b8d4jdy7j" path="res://Assets/Character Sprites/BasedGuy/Punch_1.png" id="4_1tt2e"]
-[ext_resource type="Resource" path="res://Scenes/Characters/BasedGuy/Damages/heavySide.tres" id="4_ajdwb"]
+[ext_resource type="Resource" uid="uid://cldevtgxf7alp" path="res://Scenes/Characters/BasedGuy/Damages/heavySide.tres" id="4_ajdwb"]
 [ext_resource type="Script" uid="uid://cqdoht41xfcaq" path="res://Scenes/Characters/BasedGuy/damage_label.gd" id="4_ob0sh"]
 [ext_resource type="Texture2D" uid="uid://5m4sorl61nr6" path="res://Assets/Character Sprites/BasedGuy/Jump_Kick.png" id="4_veloh"]
 [ext_resource type="Resource" uid="uid://dtggm00m0eypf" path="res://Scenes/Characters/BasedGuy/Damages/heavy.tres" id="4_xdo12"]
@@ -45,10 +45,6 @@ region = Rect2(256, 0, 128, 128)
 atlas = ExtResource("8_2m4tw")
 region = Rect2(384, 0, 128, 128)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_yrst8"]
-atlas = ExtResource("8_2m4tw")
-region = Rect2(512, 0, 128, 128)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_41fuf"]
 atlas = ExtResource("8_2m4tw")
 region = Rect2(640, 0, 128, 128)
@@ -68,10 +64,6 @@ region = Rect2(1152, 0, 128, 128)
 [sub_resource type="AtlasTexture" id="AtlasTexture_uja32"]
 atlas = ExtResource("9_rl63t")
 region = Rect2(256, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_wrk30"]
-atlas = ExtResource("9_rl63t")
-region = Rect2(384, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1tt2e"]
 atlas = ExtResource("5_k6bxp")
@@ -341,9 +333,6 @@ animations = [{
 "texture": SubResource("AtlasTexture_anax1")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_yrst8")
-}, {
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_41fuf")
 }, {
 "duration": 1.0,
@@ -367,12 +356,9 @@ animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_uja32")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_wrk30")
 }],
 "loop": true,
-"name": &"Flinch",
+"name": &"Hurt",
 "speed": 5.0
 }, {
 "frames": [{
@@ -665,7 +651,8 @@ script = ExtResource("4_ob0sh")
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_truvw")
 animation = &"heavySide"
-autoplay = "Idle"
+frame = 7
+frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=709666942]
 position = Vector2(0, 15)

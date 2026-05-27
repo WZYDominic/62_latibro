@@ -4,7 +4,11 @@
 
 [resource]
 script = ExtResource("1_hw8w1")
+attack_id = "lightAir"
+hitbox_name = "HitBoxlAir"
+animation = "lightAir"
 amount = 3.0
 stunTime = 0.4
-type = "lightAir"
+active_start = 3
+active_end = 4
 metadata/_custom_type_script = "uid://bshp0wfaen843"

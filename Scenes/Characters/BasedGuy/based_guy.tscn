@@ -13,6 +13,7 @@
 [ext_resource type="Resource" uid="uid://bxy8s8tuelyyv" path="res://Scenes/Characters/BasedGuy/Damages/lightAir.tres" id="5_anax1"]
 [ext_resource type="Texture2D" uid="uid://bvfl87kknkxxr" path="res://Assets/Character Sprites/BasedGuy/Upward Jump.png" id="5_k6bxp"]
 [ext_resource type="Texture2D" uid="uid://c1vxqfggflpvj" path="res://Assets/Character Sprites/BasedGuy/Running.png" id="5_veloh"]
+[ext_resource type="Resource" uid="uid://dmd736jywuogg" path="res://Scenes/Characters/BasedGuy/Damages/heavyAir.tres" id="6_qjvrl"]
 [ext_resource type="Texture2D" uid="uid://cak0a2n71ccsi" path="res://Assets/Character Sprites/BasedGuy/Dashing_New.png" id="8_2m4tw"]
 [ext_resource type="Texture2D" uid="uid://bycgclt2757v4" path="res://Assets/Character Sprites/BasedGuy/Falling.png" id="9_rl63t"]
 [ext_resource type="Texture2D" uid="uid://d4hiyf5252hg3" path="res://Assets/Character Sprites/BasedGuy/Upward Jump_New.png" id="10_2m4tw"]
@@ -21,13 +22,6 @@
 [ext_resource type="Texture2D" uid="uid://csb8x5akfcqt8" path="res://Assets/Character Sprites/BasedGuy/Jump_Strike.png" id="13_k4l1d"]
 [ext_resource type="Texture2D" uid="uid://b77v00txeb7g1" path="res://Assets/Character Sprites/BasedGuy/Enchanced_Impact_1.png" id="14_2m4tw"]
 [ext_resource type="Texture2D" uid="uid://5a1yus00g14t" path="res://Assets/Character Sprites/BasedGuy/Skill_Charging.png" id="14_qjvrl"]
-
-[sub_resource type="Resource" id="Resource_vm1jh"]
-script = ExtResource("2_ob0sh")
-amount = 8.0
-stunTime = 0.67
-type = "heavyAir"
-metadata/_custom_type_script = "uid://bshp0wfaen843"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qjvrl"]
 atlas = ExtResource("8_2m4tw")
@@ -634,7 +628,7 @@ size = Vector2(21.393692, 3)
 collision_layer = 4
 collision_mask = 3
 script = ExtResource("1_5rpg5")
-damage_types = Array[ExtResource("2_ob0sh")]([ExtResource("3_tbfjb"), ExtResource("4_xdo12"), ExtResource("5_anax1"), SubResource("Resource_vm1jh"), ExtResource("3_qjvrl"), ExtResource("4_ajdwb")])
+attacks = Array[ExtResource("2_ob0sh")]([ExtResource("3_tbfjb"), ExtResource("4_xdo12"), ExtResource("5_anax1"), ExtResource("6_qjvrl"), ExtResource("3_qjvrl"), ExtResource("4_ajdwb")])
 
 [node name="DamageLabel" type="Label" parent="." unique_id=1465051129]
 offset_left = -16.0

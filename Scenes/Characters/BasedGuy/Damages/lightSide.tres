@@ -4,7 +4,11 @@
 
 [resource]
 script = ExtResource("1_krfk7")
+attack_id = "lightSide"
+hitbox_name = "HitBoxlSide"
+animation = "lightSide"
 amount = 1.5
 stunTime = 0.8
-type = "lightSide"
+active_start = 2
+active_end = 3
 metadata/_custom_type_script = "uid://bshp0wfaen843"

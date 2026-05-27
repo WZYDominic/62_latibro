@@ -4,9 +4,13 @@
 
 [resource]
 script = ExtResource("1_ly1ec")
+attack_id = "heavyNeutral"
+hitbox_name = "HitBoxhNeutral"
+animation = "heavyNeutral"
 amount = 8.0
 stunTime = 0.67
 knock_x = 75.0
 knock_y = -100.0
-type = "heavy"
+active_start = 2
+active_end = 3
 metadata/_custom_type_script = "uid://bshp0wfaen843"

@@ -4,6 +4,10 @@
 
 [resource]
 script = ExtResource("1_iap6y")
+attack_id = "lightNeutral"
+animation = "lightNeutral"
 amount = 3.0
 stunTime = 0.4
+active_start = 2
+active_end = 3
 metadata/_custom_type_script = "uid://bshp0wfaen843"

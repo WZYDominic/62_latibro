@@ -304,7 +304,7 @@ func state_hurt(delta):
 		return
 
 func state_attack(delta):
-	# If gravity_enabled, assume normal gravity, else apply 
+	
 	if current_damage.gravity_enabled:
 		velocity += get_gravity() * delta
 	else:

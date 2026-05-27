@@ -356,8 +356,8 @@ func input_attack():
 				current_damage = attack_lookup["heavySide"]
 			else:
 				current_damage = attack_lookup["heavyNeutral"]
-				change_state(State.ATTACK)
-				return true
+			change_state(State.ATTACK)
+			return true
 		else:
 			if recoveries_remain > 0:
 				recoveries_remain -= 1

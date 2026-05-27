@@ -248,7 +248,7 @@ func state_fall(delta):
 	if direction != 0:
 		velocity.x = direction * SPEED
 	else:
-		velocity.x = move_toward(velocity.x, 0, 5.0)
+		velocity.x = move_toward(velocity.x, 0, 2.0)
 
 	# Landed
 	if is_on_floor():

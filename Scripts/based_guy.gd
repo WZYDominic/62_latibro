@@ -24,6 +24,10 @@ var direction = 0.0
 const MAX_JUMPS = 2
 var jumps_remain = MAX_JUMPS
 
+# RECOVERIES
+const MAX_RECOVERIES = 2
+var recoveries_remain = MAX_RECOVERIES
+
 # DASH
 var dash_timer = 0.0
 var DASH_TIME = 0.1
@@ -68,6 +72,7 @@ func _ready():
 	# Populate hitboxes array
 	for hitbox in $HitBoxes.get_children():
 		hitboxes[hitbox.name] = hitbox
+		hitbox.body_entered.connect(_on_hitbox_body_entered)
 	
 	# For Camera Tracking
 	add_to_group("Players")
@@ -116,16 +121,29 @@ func change_state(new_state):
 func enter_state(state):
 	match state:
 		State.IDLE:
-			animated_sprite.modulate = Color(1,1,1)
+			jumps_remain = MAX_JUMPS
+			dashes_remain = MAX_DASHES
+			recoveries_remain = MAX_RECOVERIES
 			animated_sprite.play("Idle")
+		State.RUN:
+			jumps_remain = MAX_JUMPS
+			dashes_remain = MAX_DASHES
+			recoveries_remain = MAX_RECOVERIES
+			animated_sprite.play("Run")
 		State.JUMP:
 			velocity.y = JUMP_VELOCITY
 			jumps_remain -= 1
 			animated_sprite.play("Jump")
+		State.FALL:
+			animated_sprite.play("Fall")
 		State.DASH:
-			dash_timer = DASH_TIME
 			#curr_facing_direction()
+			if previous_state == State.JUMP or previous_state == State.FALL:
+				dashes_remain -= 1
+			dash_timer = DASH_TIME
 			animated_sprite.play("Dash")
+		State.HURT:
+			animated_sprite.play("Hurt")
 		State.ATTACK:
 			#curr_facing_direction()
 			animated_sprite.play(current_damage.animation)
@@ -139,10 +157,6 @@ func state_idle(delta):
 	# Dash Input
 	if input_dash():
 		return
-	
-	# Reset Jumps & Dashes
-	jumps_remain = MAX_JUMPS
-	dashes_remain = MAX_DASHES
 	
 	# Jump
 	if Input.is_action_just_pressed("jump_" + str(player_id)):
@@ -172,10 +186,6 @@ func state_run(delta):
 	if input_dash():
 		return
 
-	# Reset Jumps & Dashes
-	jumps_remain = MAX_JUMPS
-	dashes_remain = MAX_DASHES
-
 	# Jump
 	if Input.is_action_just_pressed("jump_" + str(player_id)):
 		change_state(State.JUMP)
@@ -194,9 +204,6 @@ func state_run(delta):
 		return
 
 	velocity.x = direction * SPEED
-
-	animated_sprite.play("Run")
-
 
 func state_jump(delta):
 
@@ -261,8 +268,6 @@ func state_fall(delta):
 
 		return
 
-	animated_sprite.play("Fall")
-
 
 func state_dash(delta):
 	velocity.x = direction * SPEED * DASH_SPEED
@@ -289,8 +294,6 @@ func state_hurt(delta):
 		velocity.x = move_toward(velocity.x, 0, 2.0)
 
 	hurt_timer -= delta
-
-	animated_sprite.play("Hurt")
 
 	if hurt_timer <= 0:
 		animated_sprite.modulate = Color(1,1,1)
@@ -324,7 +327,6 @@ func input_dash():
 				return true
 			else:
 				if dashes_remain > 0:
-					dashes_remain -= 1
 					change_state(State.DASH)
 					return true
 
@@ -354,11 +356,14 @@ func input_attack():
 				current_damage = attack_lookup["heavySide"]
 			else:
 				current_damage = attack_lookup["heavyNeutral"]
+				change_state(State.ATTACK)
+				return true
 		else:
-			current_damage = attack_lookup["heavyAir"]
-
-		change_state(State.ATTACK)
-		return true
+			if recoveries_remain > 0:
+				recoveries_remain -= 1
+				current_damage = attack_lookup["heavyAir"]
+				change_state(State.ATTACK)
+				return true
 
 	return false
 
@@ -483,46 +488,52 @@ func take_damage(damage : Damage, attacker_x: float = 0.0):
 	#hit_boxh_side.get_node("CollisionShape2D").set_deferred("disabled", true)
 
 # HITBOX SIGNALS
-func _on_hit_boxl_neutral_body_entered(body: Node2D) -> void:
+func _on_hitbox_body_entered(body: Node2D) -> void:
 	if body == self:
 		return
 	if body.has_method("take_damage"):
 		body.take_damage(current_damage, global_position.x)
 
-
-func _on_hit_boxh_neutral_body_entered(body: Node2D) -> void:
-	if body == self:
-		return
-	if body.has_method("take_damage"):
-		body.take_damage(current_damage, global_position.x)
-
-
-func _on_hit_boxl_air_body_entered(body: Node2D) -> void:
-	if body == self:
-		return
-	if body.has_method("take_damage"):
-		body.take_damage(current_damage, global_position.x)
-
-
-func _on_hit_boxh_air_body_entered(body: Node2D) -> void:
-	if body == self:
-		return
-	if body.has_method("take_damage"):
-		body.take_damage(current_damage, global_position.x)
-
-
-func _on_hit_boxl_side_body_entered(body: Node2D) -> void:
-	if body == self:
-		return
-	if body.has_method("take_damage"):
-		body.take_damage(current_damage, global_position.x)
-
-
-func _on_hit_boxh_side_body_entered(body: Node2D) -> void:
-	if body == self:
-		return
-	if body.has_method("take_damage"):
-		body.take_damage(current_damage, global_position.x)
+#func _on_hit_boxl_neutral_body_entered(body: Node2D) -> void:
+	#if body == self:
+		#return
+	#if body.has_method("take_damage"):
+		#body.take_damage(current_damage, global_position.x)
+#
+#
+#func _on_hit_boxh_neutral_body_entered(body: Node2D) -> void:
+	#if body == self:
+		#return
+	#if body.has_method("take_damage"):
+		#body.take_damage(current_damage, global_position.x)
+#
+#
+#func _on_hit_boxl_air_body_entered(body: Node2D) -> void:
+	#if body == self:
+		#return
+	#if body.has_method("take_damage"):
+		#body.take_damage(current_damage, global_position.x)
+#
+#
+#func _on_hit_boxh_air_body_entered(body: Node2D) -> void:
+	#if body == self:
+		#return
+	#if body.has_method("take_damage"):
+		#body.take_damage(current_damage, global_position.x)
+#
+#
+#func _on_hit_boxl_side_body_entered(body: Node2D) -> void:
+	#if body == self:
+		#return
+	#if body.has_method("take_damage"):
+		#body.take_damage(current_damage, global_position.x)
+#
+#
+#func _on_hit_boxh_side_body_entered(body: Node2D) -> void:
+	#if body == self:
+		#return
+	#if body.has_method("take_damage"):
+		#body.take_damage(current_damage, global_position.x)
 
 # HELPERS
 func _drop_through_platform():
@@ -586,6 +597,7 @@ func curr_facing_direction():
 
 func respawn():
 	global_position = spawn_location
+	animated_sprite.modulate = Color(1,1,1)
 	damage_accumulate = 0.0
 	velocity = Vector2.ZERO
 	change_state(State.IDLE)

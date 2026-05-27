@@ -630,9 +630,7 @@ script = ExtResource("4_ob0sh")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1998510426]
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_truvw")
-animation = &"heavyNeutral"
-frame = 3
-frame_progress = 1.0
+animation = &"Hurt"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=709666942]
 position = Vector2(0, 15)
@@ -697,9 +695,3 @@ shape = SubResource("RectangleShape2D_qgwuf")
 disabled = true
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
-[connection signal="body_entered" from="HitBoxes/HitBoxlNeutral" to="." method="_on_hit_boxl_neutral_body_entered"]
-[connection signal="body_entered" from="HitBoxes/HitBoxhNeutral" to="." method="_on_hit_boxh_neutral_body_entered"]
-[connection signal="body_entered" from="HitBoxes/HitBoxlAir" to="." method="_on_hit_boxl_air_body_entered"]
-[connection signal="body_entered" from="HitBoxes/HitBoxhAir" to="." method="_on_hit_boxh_air_body_entered"]
-[connection signal="body_entered" from="HitBoxes/HitBoxlSide" to="." method="_on_hit_boxl_side_body_entered"]
-[connection signal="body_entered" from="HitBoxes/HitBoxhSide" to="." method="_on_hit_boxh_side_body_entered"]

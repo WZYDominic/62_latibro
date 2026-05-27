@@ -304,17 +304,15 @@ func state_hurt(delta):
 		return
 
 func state_attack(delta):
+	# If gravity_enabled, assume normal gravity, else apply 
 	if current_damage.gravity_enabled:
 		velocity += get_gravity() * delta
 	else:
-		velocity.y = current_damage.velocity_y
-	
-	if current_damage.lock_movement:
-		velocity.x = 0
-	else:
-		if !current_damage.lock_direction:
-			update_direction()
-		velocity.x = direction * SPEED * current_damage.velocity_x
+		velocity.y = current_damage.move_y
+		
+	if !current_damage.lock_direction:
+		update_direction()
+	velocity.x = direction * SPEED * current_damage.move_x
 
 # Handle Dashing Input
 func input_dash():

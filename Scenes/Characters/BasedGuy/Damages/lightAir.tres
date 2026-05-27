@@ -12,7 +12,6 @@ stunTime = 0.1
 knock_x = 20.0
 knock_y = 50.0
 gravity_enabled = true
-lock_movement = true
 lock_direction = true
 active_start = 2
 active_end = 3

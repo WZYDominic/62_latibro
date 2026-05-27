@@ -116,6 +116,7 @@ func change_state(new_state):
 func enter_state(state):
 	match state:
 		State.IDLE:
+			animated_sprite.modulate = Color(1,1,1)
 			animated_sprite.play("Idle")
 		State.JUMP:
 			velocity.y = JUMP_VELOCITY
@@ -460,9 +461,12 @@ func take_damage(damage : Damage, attacker_x: float = 0.0):
 	if push_direction == 0:
 		push_direction = 1.0
 
+	# Bounds 200 to a range of 0 to 1
 	var damage_ratio = clamp(damage_accumulate / 200.0, 0.0, 1.0)
-	var exponential_curve = pow(damage_ratio, 10.0)
-	var knockback_multiplier = 1.0 + (exponential_curve * 5.0)
+	# Adjust point of skew change
+	var exponential_curve = pow(damage_ratio, 2.5)
+	# Scale Overall Knockback
+	var knockback_multiplier = 1.0 + (exponential_curve * 10.0)
 
 	var base_knock_x = damage.knock_x
 	var base_knock_y = damage.knock_y

@@ -54,7 +54,6 @@ var hitboxes = {}
 #@onready var hit_boxh_side: Area2D = $HitBoxes/HitBoxhSide
 
 # Attacks
-#var current_attack = false
 @export var attacks : Array[Damage]
 var attack_lookup = {}
 var current_damage : Damage
@@ -128,7 +127,6 @@ func enter_state(state):
 			animated_sprite.play("Dash")
 		State.ATTACK:
 			#curr_facing_direction()
-			#current_attack = true
 			animated_sprite.play(current_damage.animation)
 
 # Constantly Update States
@@ -366,7 +364,6 @@ func input_attack():
 func _on_animated_sprite_2d_animation_finished() -> void:
 	# After Attack Animations End
 	if current_state == State.ATTACK:
-		#current_attack = false
 		if is_on_floor():
 			if direction == 0:
 				change_state(State.IDLE)
@@ -586,5 +583,4 @@ func respawn():
 	global_position = spawn_location
 	damage_accumulate = 0.0
 	velocity = Vector2.ZERO
-	#current_attack = false
 	change_state(State.IDLE)

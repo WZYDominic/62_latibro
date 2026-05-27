@@ -2,9 +2,6 @@ extends Resource
 
 class_name Damage
 
-# Animation
-@export var animation : String
-
 # Attack Stats
 @export var amount : float # Damage
 @export var stunTime : float # Stun Duration

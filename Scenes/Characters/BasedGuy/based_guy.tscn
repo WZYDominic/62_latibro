@@ -235,10 +235,6 @@ region = Rect2(640, 0, 128, 128)
 atlas = ExtResource("4_veloh")
 region = Rect2(768, 0, 128, 128)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_uenv6"]
-atlas = ExtResource("4_veloh")
-region = Rect2(896, 0, 128, 128)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_m01tx"]
 atlas = ExtResource("13_k4l1d")
 region = Rect2(384, 0, 128, 128)
@@ -246,10 +242,6 @@ region = Rect2(384, 0, 128, 128)
 [sub_resource type="AtlasTexture" id="AtlasTexture_akpin"]
 atlas = ExtResource("13_k4l1d")
 region = Rect2(512, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_xyq7i"]
-atlas = ExtResource("13_k4l1d")
-region = Rect2(640, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_el8vf"]
 atlas = ExtResource("13_k4l1d")
@@ -502,7 +494,7 @@ animations = [{
 }],
 "loop": false,
 "name": &"heavyNeutral",
-"speed": 8.0
+"speed": 13.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -525,13 +517,10 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_mxexq")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_uenv6")
 }],
 "loop": false,
 "name": &"heavySide",
-"speed": 10.0
+"speed": 15.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -539,9 +528,6 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_akpin")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_xyq7i")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_el8vf")
@@ -554,7 +540,7 @@ animations = [{
 }],
 "loop": false,
 "name": &"lightAir",
-"speed": 10.0
+"speed": 13.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -644,8 +630,8 @@ script = ExtResource("4_ob0sh")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1998510426]
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_truvw")
-animation = &"heavySide"
-frame = 7
+animation = &"heavyNeutral"
+frame = 3
 frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=709666942]

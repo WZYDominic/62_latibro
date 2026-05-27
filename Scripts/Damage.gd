@@ -40,10 +40,9 @@ var animation : String = "light"
 @export var knock_x : float # Knockback along X
 @export var knock_y : float # Knockback along Y
 
-# Movement of Attacker along X, 0 for locking movement, 1.0 for normal speed
+# Movement of Attacker
 @export var move_x : float = 0.0 
-# Movement of Attacker along Y, -400 is normal jump
-@export var move_y : float = 0.0
+@export var move_y : float = 0.0 
 
 # Attack Properties
 @export var gravity_enabled : bool

@@ -630,7 +630,7 @@ script = ExtResource("4_ob0sh")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1998510426]
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_truvw")
-animation = &"Hurt"
+animation = &"Fall"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=709666942]
 position = Vector2(0, 15)

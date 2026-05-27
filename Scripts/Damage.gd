@@ -39,7 +39,7 @@ var animation : String = "light"
 @export var stunTime : float # Stun Duration
 @export var knock_x : float # Knockback along X
 @export var knock_y : float # Knockback along Y
-@export var velocity_x : float # Velocity of Attacker along X
+@export var velocity_x : float = 1.0 # Velocity of Attacker along X
 @export var velocity_y : float # Velocity of Attacker along Y
 
 # Attack Properties

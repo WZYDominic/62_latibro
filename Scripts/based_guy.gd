@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 const SPEED = 200.0
-const JUMP_VELOCITY = -350.0
+const JUMP_VELOCITY = -400.0
 
 # enum STATE MACHINE
 enum State {
@@ -106,28 +106,18 @@ func change_state(new_state):
 # Upon Entering States
 func enter_state(state):
 	match state:
+		State.IDLE:
+			animated_sprite.play("Idle")
 		State.JUMP:
 			velocity.y = JUMP_VELOCITY
 			jumps_remain -= 1
 			animated_sprite.play("Jump")
 		State.DASH:
 			dash_timer = DASH_TIME
-			if direction != 0:
-				facing_direction = direction
-			else:
-				if animated_sprite.flip_h:
-					facing_direction = -1
-				else:
-					facing_direction = 1
+			#curr_facing_direction()
 			animated_sprite.play("Dash")
 		State.ATTACK:
-			if direction != 0:
-				facing_direction = direction
-			else:
-				if animated_sprite.flip_h:
-					facing_direction = -1
-				else:
-					facing_direction = 1
+			#curr_facing_direction()
 			current_attack = true
 			animated_sprite.play(attack_type)
 
@@ -166,8 +156,6 @@ func state_idle(delta):
 	if direction != 0:
 		change_state(State.RUN)
 		return
-
-	animated_sprite.play("Idle")
 
 func state_run(delta):
 	# Attack Input
@@ -276,7 +264,7 @@ func state_fall(delta):
 
 
 func state_dash(delta):
-	velocity.x = facing_direction * SPEED * DASH_SPEED
+	velocity.x = direction * SPEED * DASH_SPEED
 
 	dash_timer -= delta
 
@@ -315,14 +303,13 @@ func state_hurt(delta):
 		return
 
 func state_attack(delta):
-	
 	if !is_on_floor():
 		velocity += get_gravity() * delta
 		
 	if attack_type == "heavyNeutral" or attack_type == "heavyAir":
 		velocity.x = 0
 	else:
-		velocity.x = direction * SPEED
+		velocity.x = direction * SPEED * 0.3
 
 # Handle Dashing Input
 func input_dash():
@@ -547,6 +534,15 @@ func toggle_flip_sprite():
 		hit_boxh_air.scale.x = -1
 		hit_boxl_side.scale.x = -1
 		hit_boxh_side.scale.x = -1
+
+func curr_facing_direction():
+	if direction != 0:
+		facing_direction = direction
+	else:
+		if animated_sprite.flip_h:
+			facing_direction = -1
+		else:
+			facing_direction = 1
 
 func switch_to_light():
 	current_damage = damage_types[0]

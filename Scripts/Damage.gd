@@ -44,6 +44,7 @@ var animation : String = "light"
 
 # Attack Properties
 @export var gravity_enabled : bool
+@export var lock_direction : bool
 @export var lock_movement : bool
 
 # HitBox Active Frames 

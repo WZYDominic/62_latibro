@@ -66,6 +66,8 @@ func _ready():
 	add_to_group("Players")
 	# For Attack Animations
 	animated_sprite.frame_changed.connect(toggle_damage_collisions)
+	# Enter Initial State
+	enter_state(State.IDLE)
 
 # MAIN LOOP
 func _physics_process(delta: float) -> void:
@@ -147,10 +149,7 @@ func state_idle(delta):
 
 	velocity.x = 0
 
-	direction = Input.get_axis(
-		"left_" + str(player_id),
-		"right_" + str(player_id)
-	)
+	update_direction()
 
 	# Start Running
 	if direction != 0:
@@ -180,10 +179,7 @@ func state_run(delta):
 		change_state(State.FALL)
 		return
 
-	direction = Input.get_axis(
-		"left_" + str(player_id),
-		"right_" + str(player_id)
-	)
+	update_direction()
 
 	# Stop Running
 	if direction == 0:
@@ -212,10 +208,7 @@ func state_jump(delta):
 
 	velocity += get_gravity() * delta
 
-	direction = Input.get_axis(
-		"left_" + str(player_id),
-		"right_" + str(player_id)
-	)
+	update_direction()
 
 	velocity.x = direction * SPEED
 
@@ -232,16 +225,8 @@ func state_fall(delta):
 	# Dash Input
 	if input_dash():
 		return
-
-	velocity += get_gravity() * delta
-
-	direction = Input.get_axis(
-		"left_" + str(player_id),
-		"right_" + str(player_id)
-	)
-
-	velocity.x = direction * SPEED
-
+	
+	# Run off Ledge
 	if jumps_remain == MAX_JUMPS:
 		jumps_remain = MAX_JUMPS - 1
 
@@ -249,6 +234,12 @@ func state_fall(delta):
 	if Input.is_action_just_pressed("jump_" + str(player_id)) and jumps_remain > 0:
 		change_state(State.JUMP)
 		return
+
+	velocity += get_gravity() * delta
+
+	update_direction()
+
+	velocity.x = direction * SPEED
 
 	# Landed
 	if is_on_floor():
@@ -534,6 +525,12 @@ func toggle_flip_sprite():
 		hit_boxh_air.scale.x = -1
 		hit_boxl_side.scale.x = -1
 		hit_boxh_side.scale.x = -1
+
+func update_direction():
+	direction = Input.get_axis(
+		"left_" + str(player_id),
+		"right_" + str(player_id)
+	)
 
 func curr_facing_direction():
 	if direction != 0:

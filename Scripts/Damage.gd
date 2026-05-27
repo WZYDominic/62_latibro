@@ -2,12 +2,32 @@ extends Resource
 
 class_name Damage
 
+# Animation
+@export var animation : String
+
+# Attack Stats
 @export var amount : float # Damage
 @export var stunTime : float # Stun Duration
 @export var knock_x : float # Knockback along X
 @export var knock_y : float # Knockback along Y
-@export var move_x : float # How the Attacker Moves along X
-@export var move_y : float # How the Attacker Moves along Y
+@export var velocity_x : float # Velocity of Attacker along X
+@export var velocity_y : float # Velocity of Attacker along Y
+
+# Attack Properties
+@export var gravity_enabled : bool
+@export var lock_movement : bool
+
+# HitBox Active Frames 
+@export var active_start : int
+@export var active_end : int
 
 # Types of Attacks
-@export_enum("light", "heavy", "lightAir", "heavyAir", "lightSide", "heavySide") var type : String = "light"
+@export_enum(
+	"light",
+	"heavy",
+	"lightAir",
+	"heavyAir",
+	"lightSide",
+	"heavySide"
+)
+var type : String = "light"

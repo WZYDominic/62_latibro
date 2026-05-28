@@ -28,11 +28,18 @@ script = ExtResource("1_8rf44")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1410851851]
 material = SubResource("ShaderMaterial_oykix")
-layout_mode = 0
-offset_left = -3460.0
-offset_top = -1944.0
-offset_right = -2307.0
-offset_bottom = -1296.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -93405.0
+offset_top = -49019.0
+offset_right = -49698.25
+offset_bottom = -21892.5
+grow_horizontal = 2
+grow_vertical = 2
 scale = Vector2(4, 4)
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=882115273]

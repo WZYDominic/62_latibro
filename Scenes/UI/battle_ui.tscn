@@ -36,6 +36,7 @@ theme_override_fonts/normal_font = ExtResource("1_w7saw")
 theme_override_font_sizes/normal_font_size = 32
 bbcode_enabled = true
 text = "test"
+horizontal_alignment = 1
 
 [node name="Player2Damage" type="RichTextLabel" parent="." unique_id=750052973]
 custom_minimum_size = Vector2(150, 50)
@@ -52,5 +53,6 @@ theme_override_fonts/normal_font = ExtResource("1_w7saw")
 theme_override_font_sizes/normal_font_size = 32
 bbcode_enabled = true
 text = "test"
+horizontal_alignment = 1
 
 [connection signal="pressed" from="PauseButton" to="." method="_on_pause_button_pressed"]

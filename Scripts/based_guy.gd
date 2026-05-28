@@ -332,7 +332,7 @@ func input_dash():
 
 	return false
 
-# Handle Attack inputs, and sets attack_type
+# Handle Attack inputs, and sets current attack
 func input_attack():
 	# LIGHT ATTACK
 	if Input.is_action_just_pressed("lightAttack_" + str(player_id)):

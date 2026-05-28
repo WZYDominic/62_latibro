@@ -16,7 +16,8 @@ func _ready():
 func _on_fullscreen_toggled(toggled_on: bool) -> void:
 	if toggled_on:
 		get_window().mode = Window.MODE_FULLSCREEN
-		#Persistence.config.set_value("Video", "fullscreen", DisplayServer.WINDOW_MODE_FULLSCREEN)
+		# FIX: Save the true fullscreen state to your file!
+		Persistence.config.set_value("Video", "fullscreen", DisplayServer.WINDOW_MODE_FULLSCREEN)
 	else:
 		get_window().mode = Window.MODE_WINDOWED
 		Persistence.config.set_value("Video", "fullscreen", DisplayServer.WINDOW_MODE_WINDOWED)

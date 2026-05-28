@@ -395,6 +395,7 @@ func toggle_damage_collisions():
 	)
 	
 	collision.disabled = !active
+	
 	#if attack_type == "lightNeutral":
 		#var collision = hit_boxl_neutral.get_node("CollisionShape2D")
 		#if animated_sprite.frame == 2 or animated_sprite.frame == 3:

@@ -17,7 +17,6 @@ default_font_size = 25
 
 [node name="MainMenu" type="VBoxContainer" parent="CanvasLayer" unique_id=469939006]
 unique_name_in_owner = true
-visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -48,6 +47,7 @@ script = ExtResource("2_wwsa2")
 
 [node name="Settings" type="TabContainer" parent="CanvasLayer" unique_id=1161285]
 unique_name_in_owner = true
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

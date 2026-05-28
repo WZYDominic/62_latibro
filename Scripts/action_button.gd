@@ -1,6 +1,6 @@
 extends Button
 
-@export var action: String = "ui_up"
+@export var action: String = "jump_1"
 
 func _ready(): 
 	set_process_unhandled_key_input(false)

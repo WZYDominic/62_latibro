@@ -17,6 +17,7 @@ default_font_size = 25
 
 [node name="MainMenu" type="VBoxContainer" parent="CanvasLayer" unique_id=469939006]
 unique_name_in_owner = true
+visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -47,14 +48,13 @@ script = ExtResource("2_wwsa2")
 
 [node name="Settings" type="TabContainer" parent="CanvasLayer" unique_id=1161285]
 unique_name_in_owner = true
-visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_jsrd8")
-current_tab = 1
+current_tab = 2
 
 [node name="Video" type="TabBar" parent="CanvasLayer/Settings" unique_id=888853604]
 visible = false
@@ -135,6 +135,7 @@ text = "Back"
 script = ExtResource("4_jsrd8")
 
 [node name="Audio" type="TabBar" parent="CanvasLayer/Settings" unique_id=1543802258]
+visible = false
 layout_mode = 2
 script = ExtResource("2_158mb")
 metadata/_tab_index = 1
@@ -206,7 +207,6 @@ text = "Back"
 script = ExtResource("4_jsrd8")
 
 [node name="Controls" type="TabBar" parent="CanvasLayer/Settings" unique_id=617880021]
-visible = false
 layout_mode = 2
 metadata/_tab_index = 2
 
@@ -223,52 +223,176 @@ offset_right = 41.0
 offset_bottom = 76.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 200
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Settings/Controls/HBoxContainer" unique_id=710266564]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Settings/Controls/HBoxContainer" unique_id=798030252]
 layout_mode = 2
 
-[node name="Jump" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer" unique_id=54358103]
+[node name="PlayerLabel" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer" unique_id=118093382]
+layout_mode = 2
+text = "Player 1"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer" unique_id=920076104]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=710266564]
+layout_mode = 2
+
+[node name="Jump" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=54358103]
 layout_mode = 2
 size_flags_vertical = 6
 text = "Jump"
 
-[node name="Down" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer" unique_id=803488826]
+[node name="Down" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=803488826]
 layout_mode = 2
 size_flags_vertical = 6
 text = "Down"
 
-[node name="Left" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer" unique_id=1890383203]
+[node name="Left" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1890383203]
 layout_mode = 2
 size_flags_vertical = 6
 text = "Left"
 
-[node name="Right" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer" unique_id=701101853]
+[node name="Right" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=701101853]
 layout_mode = 2
 size_flags_vertical = 6
 text = "Right"
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer/Settings/Controls/HBoxContainer" unique_id=1392728479]
+[node name="LightAttack" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=954978006]
+layout_mode = 2
+size_flags_vertical = 6
+text = "Light Attack"
+
+[node name="HeavyAttack" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1861734261]
+layout_mode = 2
+size_flags_vertical = 6
+text = "Heavy Attack"
+
+[node name="Dash_Parry" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1427954518]
+layout_mode = 2
+text = "Dash/Parry"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1392728479]
 layout_mode = 2
 
-[node name="ActionButton" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2" unique_id=1042614227 instance=ExtResource("3_wwsa2")]
+[node name="Jump" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1117502991 instance=ExtResource("3_wwsa2")]
 layout_mode = 2
 size_flags_vertical = 7
-action = null
 
-[node name="ActionButton2" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2" unique_id=1042691870 instance=ExtResource("3_wwsa2")]
+[node name="Down" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1042691870 instance=ExtResource("3_wwsa2")]
 layout_mode = 2
 size_flags_vertical = 7
-action = "ui_down"
+action = "down_1"
 
-[node name="ActionButton3" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2" unique_id=1258386143 instance=ExtResource("3_wwsa2")]
+[node name="Left" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1258386143 instance=ExtResource("3_wwsa2")]
 layout_mode = 2
 size_flags_vertical = 7
-action = "ui_left"
+action = "left_1"
 
-[node name="ActionButton4" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2" unique_id=1374522992 instance=ExtResource("3_wwsa2")]
+[node name="Right" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1374522992 instance=ExtResource("3_wwsa2")]
 layout_mode = 2
 size_flags_vertical = 7
-action = "ui_right"
+action = "right_1"
+
+[node name="Light" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1042614227 instance=ExtResource("3_wwsa2")]
+layout_mode = 2
+size_flags_vertical = 7
+action = "lightAttack_1"
+
+[node name="Heavy" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1080780580 instance=ExtResource("3_wwsa2")]
+layout_mode = 2
+size_flags_vertical = 7
+action = "heavyAttack_1"
+
+[node name="Dash_Parry" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1231230941 instance=ExtResource("3_wwsa2")]
+layout_mode = 2
+size_flags_vertical = 7
+action = "dash_1"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer/Settings/Controls/HBoxContainer" unique_id=1470069964]
+layout_mode = 2
+
+[node name="PlayerLabel" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2" unique_id=1065223389]
+layout_mode = 2
+text = "Player 2"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2" unique_id=1751057572]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/HBoxContainer" unique_id=7072414]
+layout_mode = 2
+
+[node name="Jump" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer" unique_id=1282564945]
+layout_mode = 2
+size_flags_vertical = 6
+text = "Jump"
+
+[node name="Down" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer" unique_id=858716752]
+layout_mode = 2
+size_flags_vertical = 6
+text = "Down"
+
+[node name="Left" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer" unique_id=853233734]
+layout_mode = 2
+size_flags_vertical = 6
+text = "Left"
+
+[node name="Right" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer" unique_id=1498213984]
+layout_mode = 2
+size_flags_vertical = 6
+text = "Right"
+
+[node name="LightAttack" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer" unique_id=1286935826]
+layout_mode = 2
+size_flags_vertical = 6
+text = "Light Attack"
+
+[node name="HeavyAttack" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer" unique_id=2099215051]
+layout_mode = 2
+size_flags_vertical = 6
+text = "Heavy Attack"
+
+[node name="Dash_Parry" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer" unique_id=105624993]
+layout_mode = 2
+text = "Dash/Parry"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/HBoxContainer" unique_id=1490695377]
+layout_mode = 2
+
+[node name="Jump" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer2" unique_id=1756640330 instance=ExtResource("3_wwsa2")]
+layout_mode = 2
+size_flags_vertical = 7
+action = "jump_2"
+
+[node name="Down" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer2" unique_id=1703210936 instance=ExtResource("3_wwsa2")]
+layout_mode = 2
+size_flags_vertical = 7
+action = "down_2"
+
+[node name="Left" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer2" unique_id=426028322 instance=ExtResource("3_wwsa2")]
+layout_mode = 2
+size_flags_vertical = 7
+action = "left_2"
+
+[node name="Right" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer2" unique_id=16236314 instance=ExtResource("3_wwsa2")]
+layout_mode = 2
+size_flags_vertical = 7
+action = "right_2"
+
+[node name="Light" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer2" unique_id=171291194 instance=ExtResource("3_wwsa2")]
+layout_mode = 2
+size_flags_vertical = 7
+action = "lightAttack_2"
+
+[node name="Heavy" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer2" unique_id=1738344222 instance=ExtResource("3_wwsa2")]
+layout_mode = 2
+size_flags_vertical = 7
+action = "heavyAttack_2"
+
+[node name="Dash_Parry" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer2" unique_id=1980227610 instance=ExtResource("3_wwsa2")]
+layout_mode = 2
+size_flags_vertical = 7
+action = "dash_2"
 
 [node name="Back" type="Button" parent="CanvasLayer/Settings/Controls" unique_id=1000687763]
 layout_mode = 1

@@ -1,11 +1,12 @@
 [gd_scene format=3 uid="uid://ds0l0886yormh"]
 
 [ext_resource type="Script" uid="uid://boiw2yrx3fy7g" path="res://Scripts/map_01.gd" id="1_88ilu"]
-[ext_resource type="Texture2D" uid="uid://bpc1p3qtk5xty" path="res://Assets/World/Planet 3/1.png" id="1_x7fwn"]
 [ext_resource type="Texture2D" uid="uid://c23y5aaxgsdma" path="res://Assets/World/Planet 1/3.png" id="2_1umlf"]
 [ext_resource type="Texture2D" uid="uid://dmph52fectgoy" path="res://Assets/World/world_tileset.png" id="2_2jc5b"]
 [ext_resource type="PackedScene" uid="uid://ba6o585olttpi" path="res://Scenes/UI/battle_ui.tscn" id="2_kbuje"]
 [ext_resource type="PackedScene" uid="uid://dl343t3t5kkhv" path="res://Scenes/Map Elements/blue_platform.tscn" id="4_1umlf"]
+[ext_resource type="Texture2D" uid="uid://b6noabqew278u" path="res://Assets/World/Planet 1/1.png" id="4_5lokd"]
+[ext_resource type="Script" uid="uid://wsqh3euguyxy" path="res://Scripts/Parallax_Offset.gd" id="4_mbfke"]
 [ext_resource type="PackedScene" uid="uid://c8pn3wd4x36y8" path="res://Scenes/Characters/BasedGuy/based_guy.tscn" id="5_pdu3b"]
 [ext_resource type="Script" uid="uid://kn2t428u0g86" path="res://Scripts/camera_2d.gd" id="6_l18p2"]
 [ext_resource type="PackedScene" uid="uid://b0jmivvpwqn23" path="res://Scenes/Map Elements/killzone.tscn" id="9_kbuje"]
@@ -188,31 +189,23 @@ position = Vector2(119, -47)
 [node name="BluePlatform4" parent="Platforms" unique_id=2014054747 instance=ExtResource("4_1umlf")]
 position = Vector2(-71, -48)
 
-[node name="Backgrounds" type="Node2D" parent="." unique_id=1805916144]
+[node name="Backgrounds" type="Node2D" parent="." unique_id=2132339607]
 z_index = -5
+script = ExtResource("4_mbfke")
 
-[node name="BackgroundParallax" type="Parallax2D" parent="Backgrounds" unique_id=344328616]
-texture_filter = 1
+[node name="ParallaxSpace" type="Parallax2D" parent="Backgrounds" unique_id=1896601421]
 scroll_scale = Vector2(0.1, 0.1)
-scroll_offset = Vector2(-77, -114)
-screen_offset = Vector2(3, -20)
 
-[node name="BackgroundSprite" type="Sprite2D" parent="Backgrounds/BackgroundParallax" unique_id=2012959060]
-position = Vector2(-75.7, -66)
-scale = Vector2(2.7939818, 2.7939816)
-texture = ExtResource("1_x7fwn")
-centered = false
+[node name="SpriteSpace" type="Sprite2D" parent="Backgrounds/ParallaxSpace" unique_id=1868888820]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("4_5lokd")
 
-[node name="PlanetParallax" type="Parallax2D" parent="Backgrounds" unique_id=69109082]
-texture_filter = 1
-scroll_scale = Vector2(0.6, 0.6)
-screen_offset = Vector2(3, -20)
+[node name="ParallaxPlanet" type="Parallax2D" parent="Backgrounds" unique_id=1313961910]
+scroll_scale = Vector2(0.5, 0.5)
 
-[node name="PlanetSprite" type="Sprite2D" parent="Backgrounds/PlanetParallax" unique_id=1164035181]
-position = Vector2(-103.200005, -115.00001)
-scale = Vector2(1.1705246, 1.1705245)
+[node name="SpritePlanet" type="Sprite2D" parent="Backgrounds/ParallaxPlanet" unique_id=8696703]
+position = Vector2(0, -30)
 texture = ExtResource("2_1umlf")
-centered = false
 
 [node name="TileMap" type="TileMap" parent="." unique_id=511355808]
 position = Vector2(0.555542, 34.500015)
@@ -245,7 +238,7 @@ minZoom = 1.5
 [node name="Killzones" type="Node2D" parent="." unique_id=873021202]
 
 [node name="Killzone" parent="Killzones" unique_id=1095052439 instance=ExtResource("9_kbuje")]
-position = Vector2(0, 300)
+position = Vector2(0, 400)
 collision_layer = 16
 
 [node name="Killzone2" parent="Killzones" unique_id=435527874 instance=ExtResource("9_kbuje")]

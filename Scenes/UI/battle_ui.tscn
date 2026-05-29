@@ -20,10 +20,6 @@ theme_override_fonts/font = ExtResource("1_w7saw")
 theme_override_font_sizes/font_size = 32
 text = "II"
 
-[node name="PauseMenu" parent="." unique_id=1468959148 instance=ExtResource("2_xs5rh")]
-unique_name_in_owner = true
-visible = false
-
 [node name="Player1Damage" type="RichTextLabel" parent="." unique_id=355188693]
 custom_minimum_size = Vector2(200, 50)
 anchors_preset = 2
@@ -54,5 +50,9 @@ theme_override_font_sizes/normal_font_size = 32
 bbcode_enabled = true
 text = "test"
 horizontal_alignment = 1
+
+[node name="PauseMenu" parent="." unique_id=1468959148 instance=ExtResource("2_xs5rh")]
+unique_name_in_owner = true
+visible = false
 
 [connection signal="pressed" from="PauseButton" to="." method="_on_pause_button_pressed"]

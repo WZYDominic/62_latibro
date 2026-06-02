@@ -617,14 +617,14 @@ script = ExtResource("1_5rpg5")
 attacks = Array[ExtResource("2_ob0sh")]([ExtResource("3_tbfjb"), ExtResource("4_xdo12"), ExtResource("5_anax1"), ExtResource("6_qjvrl"), ExtResource("3_qjvrl"), ExtResource("4_ajdwb")])
 
 [node name="DamageLabel" type="Label" parent="." unique_id=1465051129]
-offset_left = -16.0
-offset_top = -25.0
-offset_right = 14.0
+offset_left = -15.0
+offset_top = -16.0
+offset_right = 15.0
 offset_bottom = -6.0
 theme_override_fonts/font = ExtResource("11_d7a58")
 theme_override_font_sizes/font_size = 8
-text = "test
-test"
+text = "test"
+horizontal_alignment = 1
 script = ExtResource("4_ob0sh")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1998510426]

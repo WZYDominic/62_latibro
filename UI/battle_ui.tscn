@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ba6o585olttpi"]
 
-[ext_resource type="FontFile" uid="uid://drlwx6tttn50y" path="res://Assets/Fonts/PixelOperator8-Bold.ttf" id="1_w7saw"]
+[ext_resource type="FontFile" uid="uid://drlwx6tttn50y" path="res://UI/Fonts/PixelOperator8-Bold.ttf" id="1_w7saw"]
 [ext_resource type="Script" uid="uid://cd8b44l6p8ew2" path="res://UI/Scripts/battle_ui.gd" id="1_xs5rh"]
 [ext_resource type="PackedScene" uid="uid://dyxdb6bxohdoe" path="res://UI/pause_menu.tscn" id="2_xs5rh"]
 

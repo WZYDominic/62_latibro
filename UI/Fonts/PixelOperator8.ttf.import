@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://drlwx6tttn50y"
-path="res://.godot/imported/PixelOperator8-Bold.ttf-ae4447479e63d90bea7c70a3728facd1.fontdata"
+uid="uid://doucxa74w161n"
+path="res://.godot/imported/PixelOperator8.ttf-7373c16da2ff37dab563a06325ace14c.fontdata"
 
 [deps]
 
-source_file="res://Assets/Fonts/PixelOperator8-Bold.ttf"
-dest_files=["res://.godot/imported/PixelOperator8-Bold.ttf-ae4447479e63d90bea7c70a3728facd1.fontdata"]
+source_file="res://UI/Fonts/PixelOperator8.ttf"
+dest_files=["res://.godot/imported/PixelOperator8.ttf-7373c16da2ff37dab563a06325ace14c.fontdata"]
 
 [params]
 

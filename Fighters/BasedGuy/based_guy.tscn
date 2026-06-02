@@ -18,7 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://bycgclt2757v4" path="res://Assets/Character Sprites/BasedGuy/Falling.png" id="9_rl63t"]
 [ext_resource type="Texture2D" uid="uid://d4hiyf5252hg3" path="res://Assets/Character Sprites/BasedGuy/Upward Jump_New.png" id="10_2m4tw"]
 [ext_resource type="Texture2D" uid="uid://ddx8c2yjr0lr0" path="res://Assets/Character Sprites/BasedGuy/Counterattack.png" id="11_2vu0n"]
-[ext_resource type="FontFile" uid="uid://drlwx6tttn50y" path="res://Assets/Fonts/PixelOperator8-Bold.ttf" id="11_d7a58"]
+[ext_resource type="FontFile" uid="uid://drlwx6tttn50y" path="res://UI/Fonts/PixelOperator8-Bold.ttf" id="11_d7a58"]
 [ext_resource type="Texture2D" uid="uid://csb8x5akfcqt8" path="res://Assets/Character Sprites/BasedGuy/Jump_Strike.png" id="13_k4l1d"]
 [ext_resource type="Texture2D" uid="uid://b77v00txeb7g1" path="res://Assets/Character Sprites/BasedGuy/Enchanced_Impact_1.png" id="14_2m4tw"]
 [ext_resource type="Texture2D" uid="uid://5a1yus00g14t" path="res://Assets/Character Sprites/BasedGuy/Skill_Charging.png" id="14_qjvrl"]

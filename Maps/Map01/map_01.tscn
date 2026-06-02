@@ -1,18 +1,18 @@
 [gd_scene format=3 uid="uid://ds0l0886yormh"]
 
-[ext_resource type="Script" uid="uid://boiw2yrx3fy7g" path="res://Scripts/map_01.gd" id="1_88ilu"]
-[ext_resource type="Texture2D" uid="uid://c23y5aaxgsdma" path="res://Assets/World/Planet 1/3.png" id="2_1umlf"]
-[ext_resource type="Texture2D" uid="uid://dmph52fectgoy" path="res://Assets/World/world_tileset.png" id="2_2jc5b"]
-[ext_resource type="PackedScene" uid="uid://ba6o585olttpi" path="res://Scenes/UI/battle_ui.tscn" id="2_kbuje"]
-[ext_resource type="PackedScene" uid="uid://dl343t3t5kkhv" path="res://Scenes/Map Elements/blue_platform.tscn" id="4_1umlf"]
-[ext_resource type="Texture2D" uid="uid://b6noabqew278u" path="res://Assets/World/Planet 1/1.png" id="4_5lokd"]
-[ext_resource type="Script" uid="uid://wsqh3euguyxy" path="res://Scripts/Parallax_Offset.gd" id="4_mbfke"]
-[ext_resource type="PackedScene" uid="uid://c8pn3wd4x36y8" path="res://Scenes/Characters/BasedGuy/based_guy.tscn" id="5_pdu3b"]
-[ext_resource type="Script" uid="uid://kn2t428u0g86" path="res://Scripts/camera_2d.gd" id="6_l18p2"]
-[ext_resource type="PackedScene" uid="uid://b0jmivvpwqn23" path="res://Scenes/Map Elements/killzone.tscn" id="9_kbuje"]
+[ext_resource type="Script" uid="uid://boiw2yrx3fy7g" path="res://Maps/Map01/Scripts/map_01.gd" id="1_nkhut"]
+[ext_resource type="PackedScene" uid="uid://ba6o585olttpi" path="res://UI/battle_ui.tscn" id="2_yfhek"]
+[ext_resource type="PackedScene" uid="uid://dl343t3t5kkhv" path="res://Maps/Elements/blue_platform.tscn" id="3_y2cg0"]
+[ext_resource type="Script" uid="uid://wsqh3euguyxy" path="res://Maps/Map01/Scripts/Parallax_Offset.gd" id="4_pelrh"]
+[ext_resource type="Texture2D" uid="uid://b6noabqew278u" path="res://Assets/World/Planet 1/1.png" id="5_ayewf"]
+[ext_resource type="Texture2D" uid="uid://c23y5aaxgsdma" path="res://Assets/World/Planet 1/3.png" id="6_fm5r0"]
+[ext_resource type="Texture2D" uid="uid://dmph52fectgoy" path="res://Assets/World/world_tileset.png" id="7_yabf5"]
+[ext_resource type="PackedScene" uid="uid://c8pn3wd4x36y8" path="res://Fighters/BasedGuy/based_guy.tscn" id="8_rg2rr"]
+[ext_resource type="Script" uid="uid://kn2t428u0g86" path="res://UI/Scripts/camera_2d.gd" id="9_0d530"]
+[ext_resource type="PackedScene" uid="uid://b0jmivvpwqn23" path="res://Maps/Elements/killzone.tscn" id="10_bpewp"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_x7fwn"]
-texture = ExtResource("2_2jc5b")
+texture = ExtResource("7_yabf5")
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 1:0/0 = 0
@@ -171,41 +171,41 @@ sources/0 = SubResource("TileSetAtlasSource_x7fwn")
 
 [node name="Map01" type="Node2D" unique_id=661672396]
 texture_filter = 1
-script = ExtResource("1_88ilu")
+script = ExtResource("1_nkhut")
 
-[node name="GUI" parent="." unique_id=1192462915 instance=ExtResource("2_kbuje")]
+[node name="GUI" parent="." unique_id=1192462915 instance=ExtResource("2_yfhek")]
 
 [node name="Platforms" type="Node" parent="." unique_id=1886894067]
 
-[node name="BluePlatform" parent="Platforms" unique_id=1153564550 instance=ExtResource("4_1umlf")]
+[node name="BluePlatform" parent="Platforms" unique_id=1153564550 instance=ExtResource("3_y2cg0")]
 position = Vector2(71, -47)
 
-[node name="BluePlatform2" parent="Platforms" unique_id=293611486 instance=ExtResource("4_1umlf")]
+[node name="BluePlatform2" parent="Platforms" unique_id=293611486 instance=ExtResource("3_y2cg0")]
 position = Vector2(-119, -48)
 
-[node name="BluePlatform3" parent="Platforms" unique_id=1961986359 instance=ExtResource("4_1umlf")]
+[node name="BluePlatform3" parent="Platforms" unique_id=1961986359 instance=ExtResource("3_y2cg0")]
 position = Vector2(119, -47)
 
-[node name="BluePlatform4" parent="Platforms" unique_id=2014054747 instance=ExtResource("4_1umlf")]
+[node name="BluePlatform4" parent="Platforms" unique_id=2014054747 instance=ExtResource("3_y2cg0")]
 position = Vector2(-71, -48)
 
 [node name="Backgrounds" type="Node2D" parent="." unique_id=2132339607]
 z_index = -5
-script = ExtResource("4_mbfke")
+script = ExtResource("4_pelrh")
 
 [node name="ParallaxSpace" type="Parallax2D" parent="Backgrounds" unique_id=1896601421]
 scroll_scale = Vector2(0.1, 0.1)
 
 [node name="SpriteSpace" type="Sprite2D" parent="Backgrounds/ParallaxSpace" unique_id=1868888820]
 scale = Vector2(2.5, 2.5)
-texture = ExtResource("4_5lokd")
+texture = ExtResource("5_ayewf")
 
 [node name="ParallaxPlanet" type="Parallax2D" parent="Backgrounds" unique_id=1313961910]
 scroll_scale = Vector2(0.5, 0.5)
 
 [node name="SpritePlanet" type="Sprite2D" parent="Backgrounds/ParallaxPlanet" unique_id=8696703]
 position = Vector2(0, -30)
-texture = ExtResource("2_1umlf")
+texture = ExtResource("6_fm5r0")
 
 [node name="TileMap" type="TileMap" parent="." unique_id=511355808]
 position = Vector2(0.555542, 34.500015)
@@ -215,11 +215,11 @@ layer_0/tile_data = PackedInt32Array(-131083, 0, 8, -131076, 262144, 8, -196604,
 
 [node name="Players" type="Node" parent="." unique_id=480804050]
 
-[node name="BasedGuy" parent="Players" unique_id=1650102872 instance=ExtResource("5_pdu3b")]
+[node name="BasedGuy" parent="Players" unique_id=1650102872 instance=ExtResource("8_rg2rr")]
 position = Vector2(-120, -35)
 spawn_location = Vector2(-120, -35)
 
-[node name="BasedGuy2" parent="Players" unique_id=632072217 instance=ExtResource("5_pdu3b")]
+[node name="BasedGuy2" parent="Players" unique_id=632072217 instance=ExtResource("8_rg2rr")]
 position = Vector2(120, -35)
 player_id = 2
 spawn_location = Vector2(120, -35)
@@ -231,22 +231,22 @@ limit_top = -300
 limit_right = 500
 limit_bottom = 300
 position_smoothing_enabled = true
-script = ExtResource("6_l18p2")
+script = ExtResource("9_0d530")
 maxZoom = 3.0
 minZoom = 1.5
 
 [node name="Killzones" type="Node2D" parent="." unique_id=873021202]
 
-[node name="Killzone" parent="Killzones" unique_id=1095052439 instance=ExtResource("9_kbuje")]
+[node name="Killzone" parent="Killzones" unique_id=1095052439 instance=ExtResource("10_bpewp")]
 position = Vector2(0, 400)
 collision_layer = 16
 
-[node name="Killzone2" parent="Killzones" unique_id=435527874 instance=ExtResource("9_kbuje")]
+[node name="Killzone2" parent="Killzones" unique_id=435527874 instance=ExtResource("10_bpewp")]
 position = Vector2(-600, 0)
 rotation = 1.5707964
 collision_layer = 16
 
-[node name="Killzone3" parent="Killzones" unique_id=1327142809 instance=ExtResource("9_kbuje")]
+[node name="Killzone3" parent="Killzones" unique_id=1327142809 instance=ExtResource("10_bpewp")]
 position = Vector2(600, 0)
 rotation = -1.5707964
 collision_layer = 16

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b0jmivvpwqn23"]
 
-[ext_resource type="Script" uid="uid://bkhj1xwsp4lt5" path="res://Scripts/killzone.gd" id="1_8gony"]
+[ext_resource type="Script" uid="uid://bkhj1xwsp4lt5" path="res://Maps/Elements/Scripts/killzone.gd" id="1_8gony"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_kjyg6"]
 

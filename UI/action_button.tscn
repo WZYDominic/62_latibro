@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://buixmcurr0hsg"]
 
-[ext_resource type="Script" uid="uid://cjtrtgmln7om4" path="res://Scripts/action_button.gd" id="1_k8n73"]
+[ext_resource type="Script" uid="uid://cjtrtgmln7om4" path="res://UI/Scripts/action_button.gd" id="1_k8n73"]
 
 [node name="ActionButton" type="Button" unique_id=1042614227]
 offset_right = 8.0

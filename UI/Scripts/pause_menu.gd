@@ -1,6 +1,6 @@
 extends Control
 
-const MAIN_MENU_PATH = "res://Scenes/UI/menu.tscn"
+const MAIN_MENU_PATH = "res://UI/menu.tscn"
 @onready var map_01: Node2D = $"../.."
 
 func _on_resume_pressed() -> void:

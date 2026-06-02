@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dyxdb6bxohdoe"]
 
-[ext_resource type="Script" uid="uid://cn2qs5m8jovoo" path="res://Scripts/pause_menu.gd" id="1_8rf44"]
+[ext_resource type="Script" uid="uid://cn2qs5m8jovoo" path="res://UI/Scripts/pause_menu.gd" id="1_8rf44"]
 [ext_resource type="FontFile" uid="uid://drlwx6tttn50y" path="res://Assets/Fonts/PixelOperator8-Bold.ttf" id="1_rrvs5"]
-[ext_resource type="Shader" uid="uid://bhn1uy1b8nw1o" path="res://Scenes/UI/pause_menu.gdshader" id="2_r2i2h"]
+[ext_resource type="Shader" uid="uid://bhn1uy1b8nw1o" path="res://UI/pause_menu.gdshader" id="2_r2i2h"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_oykix"]
 shader = ExtResource("2_r2i2h")

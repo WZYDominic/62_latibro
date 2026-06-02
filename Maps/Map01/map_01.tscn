@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://ds0l0886yormh"]
 
-[ext_resource type="Script" uid="uid://boiw2yrx3fy7g" path="res://Maps/Map01/Scripts/map_01.gd" id="1_nkhut"]
 [ext_resource type="PackedScene" uid="uid://ba6o585olttpi" path="res://UI/battle_ui.tscn" id="2_yfhek"]
 [ext_resource type="PackedScene" uid="uid://dl343t3t5kkhv" path="res://Maps/Elements/blue_platform.tscn" id="3_y2cg0"]
 [ext_resource type="Script" uid="uid://wsqh3euguyxy" path="res://Maps/Elements/Scripts/parallax_offset.gd" id="4_pelrh"]
@@ -171,7 +170,6 @@ sources/0 = SubResource("TileSetAtlasSource_x7fwn")
 
 [node name="Map01" type="Node2D" unique_id=661672396]
 texture_filter = 1
-script = ExtResource("1_nkhut")
 
 [node name="GUI" parent="." unique_id=1192462915 instance=ExtResource("2_yfhek")]
 

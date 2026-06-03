@@ -399,6 +399,7 @@ func input_attack():
 				#change_state(State.RUN)
 		#else:
 			#change_state(State.FALL)
+
 func _on_animation_finished(anim_name: String) -> void:
 	
 	if current_state == State.ATTACK:

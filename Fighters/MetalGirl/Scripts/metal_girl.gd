@@ -52,12 +52,11 @@ var damage_accumulate = 0.0
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 @onready var hit_box: Area2D = $HitBox
-#@onready var hit_boxl_neutral: Area2D = $HitBoxes/HitBoxlNeutral
-#@onready var hit_boxh_neutral: Area2D = $HitBoxes/HitBoxhNeutral
-#@onready var hit_boxl_air: Area2D = $HitBoxes/HitBoxlAir
-#@onready var hit_boxh_air: Area2D = $HitBoxes/HitBoxhAir
-#@onready var hit_boxl_side: Area2D = $HitBoxes/HitBoxlSide
-#@onready var hit_boxh_side: Area2D = $HitBoxes/HitBoxhSide
+
+# Projectiles
+@onready var projectile_spawn: Marker2D = $ProjectileSpawn
+@export var projectile_scene: PackedScene
+
 
 # Attacks
 @export var attacks : Array[Damage]
@@ -473,10 +472,16 @@ func toggle_flip_sprite():
 	if direction > 0:
 		sprite_2d.flip_h = false
 		hit_box.scale.x = 1
+		#proj spawn
+		if projectile_spawn:
+			projectile_spawn.position.x = abs(projectile_spawn.position.x)
 
 	elif direction < 0:
 		sprite_2d.flip_h = true
 		hit_box.scale.x = -1
+		#proj spawn
+		if projectile_spawn:
+			projectile_spawn.position.x = -abs(projectile_spawn.position.x)
 
 func update_direction():
 	direction = Input.get_axis(
@@ -505,6 +510,39 @@ func curr_facing_direction():
 	#current_damage = damage_types[4]
 #func switch_to_hSide():
 	#current_damage = damage_types[5]
+
+# projectile spawn func
+func spawn_projectile(spawn_trap: bool):
+
+	if projectile_scene:
+		var proj = projectile_scene.instantiate()
+		
+		if sprite_2d.flip_h:
+			projectile_spawn.position.x = -abs(projectile_spawn.position.x)
+			proj.direction = -1.0
+		else:
+			projectile_spawn.position.x = abs(projectile_spawn.position.x)
+			proj.direction = 1.0
+		
+		proj.global_position = projectile_spawn.global_position
+		
+		if spawn_trap:
+			proj.damage_resource = attack_lookup["heavyAir"]
+			proj.is_trap = true
+		else:
+			proj.damage_resource = attack_lookup["heavyNeutral"]
+			proj.is_trap = false
+		
+		get_parent().add_child(proj)
+		
+		proj.spawner = self
+		proj.add_collision_exception_with(self)
+
+func throw_trap():
+	spawn_projectile(true)
+
+func throw_normal():
+	spawn_projectile(false)
 
 func respawn():
 	global_position = spawn_location

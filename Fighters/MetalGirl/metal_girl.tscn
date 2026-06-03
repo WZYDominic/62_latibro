@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dkp8eei0m85ey" path="res://Fighters/MetalGirl/Scripts/metal_girl.gd" id="1_lcdqm"]
 [ext_resource type="Script" uid="uid://bshp0wfaen843" path="res://Fighters/Scripts/Damage.gd" id="2_35iyx"]
 [ext_resource type="FontFile" uid="uid://drlwx6tttn50y" path="res://UI/Fonts/PixelOperator8-Bold.ttf" id="2_jgplo"]
+[ext_resource type="PackedScene" uid="uid://b0g2h48j2pv85" path="res://Fighters/MetalGirl/projectile.tscn" id="2_nuhy0"]
 [ext_resource type="Resource" uid="uid://caor5c7q8k1mf" path="res://Fighters/MetalGirl/Attacks/light.tres" id="3_1bx3s"]
 [ext_resource type="Script" uid="uid://cqdoht41xfcaq" path="res://Fighters/BasedGuy/Scripts/damage_label.gd" id="3_v8j40"]
 [ext_resource type="Texture2D" uid="uid://rrtms54xhxso" path="res://Assets/Character Sprites/MetalGirl/spritesheets/metal_bladekeeper_FREE_v1.1_SpriteSheet_288x128.png" id="4_j18x1"]
@@ -126,6 +127,32 @@ tracks/1/keys = {
 "update": 1,
 "values": [true]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ProjectileSpawn:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.417828),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(14.6, -25.333)]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.41666666),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"throw_trap"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_1bx3s"]
 resource_name = "heavyNeutral"
@@ -154,6 +181,32 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ProjectileSpawn:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.16666667),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(37.333336, -22.666668)]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.16666667),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"throw_normal"
+}]
 }
 
 [sub_resource type="Animation" id="Animation_nuhy0"]
@@ -512,14 +565,15 @@ radius = 11.0
 height = 42.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6aegg"]
-radius = 9.000001
-height = 50.0
+radius = 21.45
+height = 43.47
 
 [node name="MetalGirl" type="CharacterBody2D" unique_id=197933086]
 scale = Vector2(0.75, 0.75)
 collision_layer = 4
 collision_mask = 3
 script = ExtResource("1_lcdqm")
+projectile_scene = ExtResource("2_nuhy0")
 attacks = Array[ExtResource("2_35iyx")]([ExtResource("3_1bx3s"), ExtResource("4_nuhy0"), ExtResource("5_lv3fw"), ExtResource("6_vapln"), ExtResource("7_qmqnh"), ExtResource("8_6l6dd")])
 
 [node name="DamageLabel" type="Label" parent="." unique_id=1346540333]
@@ -561,10 +615,13 @@ collision_layer = 8
 collision_mask = 5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=432916019]
-position = Vector2(27, -23)
+position = Vector2(34, -26)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_6aegg")
 disabled = true
+
+[node name="ProjectileSpawn" type="Marker2D" parent="." unique_id=422647934]
+position = Vector2(14.6, -25.333)
 
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
 [connection signal="area_entered" from="HitBox" to="." method="_on_hit_box_area_entered"]

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Damage" format=3 uid="uid://clvamrmrcnpns"]
+
+[ext_resource type="Script" uid="uid://bshp0wfaen843" path="res://Fighters/Scripts/Damage.gd" id="1_82jf0"]
+
+[resource]
+script = ExtResource("1_82jf0")
+attack_id = "lightAir"
+hitbox_name = "HitBoxlAir"
+animation = "lightAir"
+amount = 3.0
+stunTime = 0.1
+knock_x = 20.0
+knock_y = 50.0
+gravity_enabled = true
+lock_direction = true
+active_start = 2
+active_end = 3
+metadata/_custom_type_script = "uid://bshp0wfaen843"

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Damage" format=3 uid="uid://blqwdybi1p2rf"]
+
+[ext_resource type="Script" uid="uid://bshp0wfaen843" path="res://Fighters/Scripts/Damage.gd" id="1_77oo6"]
+
+[resource]
+script = ExtResource("1_77oo6")
+attack_id = "lightNeutral"
+animation = "lightNeutral"
+amount = 5.0
+stunTime = 0.1
+knock_x = 20.0
+knock_y = -10.0
+gravity_enabled = true
+lock_direction = true
+active_start = 2
+active_end = 3
+metadata/_custom_type_script = "uid://bshp0wfaen843"

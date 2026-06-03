@@ -1,0 +1,78 @@
+extends CharacterBody2D
+
+@export var speed: float = 600.0
+@export var custom_gravity: float = 200.0
+
+# var to access damage arr
+var damage_resource: Damage
+
+# to keep track of targets hit
+var targets_hit: Array[Node2D] = []
+
+var spawner: Node2D
+
+# indicate if trap or projectile
+@export var is_trap: bool = false 
+
+var direction: float = 1.0
+
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var hit_box: Area2D = $HitBox
+@onready var collision_shape: CollisionShape2D = $HitBox/CollisionShape2D
+
+func _ready() -> void:
+	#hit_box.body_entered.connect(_on_hit_box_body_entered)
+	
+	# make projectile collidable in air
+	collision_shape.set_deferred("disabled", false)
+	
+	if is_trap:
+		var angle = deg_to_rad(55.0)
+		velocity.x = speed * cos(angle) * direction
+		velocity.y = speed * sin(angle)
+		animation_player.play("trapThrow") 
+	else:
+		# projectiles goes straight ahead
+		velocity.x = speed * direction
+		velocity.y = 0.0
+		animation_player.play("throw") 
+
+func _physics_process(delta: float) -> void:
+	if not is_on_floor():
+		# make proj drop while in air due to gravity
+		velocity.y += custom_gravity * delta
+	else:
+		# Stop moving left/right when it hits the floor
+		velocity.x = move_toward(velocity.x, 0, 50.0)
+		
+		if is_trap:
+			# reset record so trap detonation hurts
+			targets_hit.clear()
+			
+			# plays animation, once finish remove projectile
+			animation_player.play("trapLand")
+			await animation_player.animation_finished
+			queue_free()
+			return
+		else:
+			# destroy projectile if on ground
+			queue_free() 
+
+	move_and_slide()
+
+func _on_hit_box_body_entered(body: Node2D) -> void:
+	
+	# prevents the projectile from re-hitting the same body
+	if body == spawner or body in targets_hit:
+		return 
+	
+	# prevent self hit
+	if body.has_method("take_damage") and "MetalGirl" not in body.name:
+		if damage_resource != null:
+			body.take_damage(damage_resource, global_position.x)
+		
+		#if is_trap: 
+		#	return
+		
+		set_physics_process(false)
+		queue_free() # Destroy the projectile

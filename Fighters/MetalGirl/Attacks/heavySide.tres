@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Damage" format=3 uid="uid://c6g60ooi7si4h"]
+
+[ext_resource type="Script" uid="uid://bshp0wfaen843" path="res://Fighters/Scripts/Damage.gd" id="1_s6x50"]
+
+[resource]
+script = ExtResource("1_s6x50")
+attack_id = "heavySide"
+hitbox_name = "HitBoxhSide"
+animation = "heavySide"
+amount = 15.0
+stunTime = 0.3
+knock_x = 200.0
+knock_y = 100.0
+move_x = 0.5
+gravity_enabled = true
+lock_direction = true
+active_start = 2
+active_end = 3
+metadata/_custom_type_script = "uid://bshp0wfaen843"

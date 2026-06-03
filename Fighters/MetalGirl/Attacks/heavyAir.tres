@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Damage" format=3 uid="uid://cpwycc5wumr1d"]
+
+[ext_resource type="Script" uid="uid://bshp0wfaen843" path="res://Fighters/Scripts/Damage.gd" id="1_hufw6"]
+
+[resource]
+script = ExtResource("1_hufw6")
+attack_id = "heavyAir"
+hitbox_name = "HitBoxhAir"
+animation = "heavyAir"
+amount = 10.0
+stunTime = 0.3
+knock_x = 50.0
+knock_y = -75.0
+move_x = 0.5
+move_y = -100.0
+lock_direction = true
+active_start = 2
+active_end = 3
+metadata/_custom_type_script = "uid://bshp0wfaen843"

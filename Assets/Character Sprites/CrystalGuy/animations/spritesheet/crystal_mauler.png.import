@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bcxvdyc48fuqr"
-path="res://.godot/imported/crystal_mauler_free_288x128_SpriteSheet.png-b4317b1fc4cec071c0c116e6f22a4213.ctex"
+uid="uid://bxlr8g54kwjpo"
+path="res://.godot/imported/crystal_mauler.png-4e6d50a5da8a78403a456db83b1b2105.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Character Sprites/CrystalGuy/animations/spritesheet/crystal_mauler_free_288x128_SpriteSheet.png"
-dest_files=["res://.godot/imported/crystal_mauler_free_288x128_SpriteSheet.png-b4317b1fc4cec071c0c116e6f22a4213.ctex"]
+source_file="res://Assets/Character Sprites/CrystalGuy/animations/spritesheet/crystal_mauler.png"
+dest_files=["res://.godot/imported/crystal_mauler.png-4e6d50a5da8a78403a456db83b1b2105.ctex"]
 
 [params]
 

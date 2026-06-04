@@ -30,7 +30,7 @@ var recoveries_remain = MAX_RECOVERIES
 
 # DASH
 var dash_timer = 0.0
-var DASH_TIME = 0.1
+var DASH_TIME = 0.25
 var DASH_SPEED = 2.5
 var facing_direction = 1.0
 const MAX_DASHES = 2
@@ -54,7 +54,7 @@ var damage_accumulate = 0.0
 
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
-
+@onready var hurtbox: Area2D = $HurtBox
 @onready var hit_box: Area2D = $HitBox
 
 # Projectiles
@@ -79,7 +79,7 @@ func _ready():
 	# For Camera Tracking
 	add_to_group("Players")
 	# For Attack Animations
-	hit_box.body_entered.connect(_on_hit_box_body_entered)
+	hit_box.area_entered.connect(_on_hit_box_area_entered)
 	# Enter Initial State
 	enter_state(State.IDLE)
 
@@ -222,6 +222,13 @@ func state_jump(delta):
 		change_state(State.JUMP)
 		return
 
+	# Fast Fall
+	if Input.is_action_just_pressed("down_" + str(player_id)):
+		velocity.y = 0.0
+		change_state(State.FALL)
+		return
+
+	# Gravity
 	velocity += get_gravity() * delta
 
 	update_direction()
@@ -424,14 +431,28 @@ func take_damage(damage : Damage, attacker_x: float = 0.0):
 	velocity.x = push_direction * base_knock_x * knockback_multiplier
 	velocity.y = base_knock_y * knockback_multiplier
 	
-	hit_box.get_node("CollisionShape2D").set_deferred("disabled", true)
+	#hit_box.get_node("CollisionShape2D").set_deferred("disabled", true)
 
 # HITBOX SIGNALS
-func _on_hit_box_body_entered(body: Node2D) -> void:
-	if body == self:
+func _on_hit_box_area_entered(area: Area2D) -> void:
+	
+	if area == hurtbox:
 		return
-	if body.has_method("take_damage"):
-		body.take_damage(current_damage, global_position.x)
+	if current_state != State.ATTACK:
+		return
+	if current_damage == null:
+		return
+	
+	var target = area.get_parent()
+	if target.has_method("take_damage"):
+		target.take_damage(current_damage, global_position.x)
+	
+	print(current_damage.attack_id)
+	print(current_damage.amount)
+	#if body == self:
+		#return
+	#if body.has_method("take_damage"):
+		#body.take_damage(current_damage, global_position.x)
 
 #func _on_hit_boxl_neutral_body_entered(body: Node2D) -> void:
 	#if body == self:
@@ -551,8 +572,8 @@ func spawn_projectile(spawn_trap: bool):
 		
 		get_parent().add_child(proj)
 		
-		proj.spawner = self
-		proj.add_collision_exception_with(self)
+		proj.spawner = hurtbox
+		#proj.add_collision_exception_with(hurtbox)
 
 func throw_trap():
 	spawn_projectile(true)

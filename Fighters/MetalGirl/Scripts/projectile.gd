@@ -7,7 +7,7 @@ extends CharacterBody2D
 var damage_resource: Damage
 
 # to keep track of targets hit
-var targets_hit: Array[Node2D] = []
+var targets_hit: Array[Area2D] = []
 
 var spawner: Node2D
 
@@ -22,7 +22,7 @@ var direction: float = 1.0
 @onready var collision_shape: CollisionShape2D = $HitBox/CollisionShape2D
 
 func _ready() -> void:
-	hit_box.body_entered.connect(_on_hit_box_body_entered)
+	hit_box.area_entered.connect(_on_hit_box_area_entered)
 	
 	# make projectile collidable in air
 	collision_shape.set_deferred("disabled", false)
@@ -66,16 +66,17 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
-func _on_hit_box_body_entered(body: Node2D) -> void:
+func _on_hit_box_area_entered(area: Area2D) -> void:
 	
 	# prevents the projectile from re-hitting the same body
-	if body == spawner or body in targets_hit:
-		return 
+	if area == spawner or area in targets_hit:
+		return
 	
+	var target = area.get_parent()
 	# prevent self hit
-	if body.has_method("take_damage") and "MetalGirl" not in body.name:
+	if target.has_method("take_damage") and "MetalGirl" not in target.name:
 		if damage_resource != null:
-			body.take_damage(damage_resource, global_position.x)
+			target.take_damage(damage_resource, global_position.x)
 		
 		# allows trap to pass through body and not de-spawn
 		if is_trap: 

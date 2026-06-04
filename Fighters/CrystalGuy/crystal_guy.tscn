@@ -618,6 +618,8 @@ libraries/ = SubResource("AnimationLibrary_8lh3s")
 autoplay = &"RESET"
 
 [node name="HurtBox" type="Area2D" parent="." unique_id=156724863]
+collision_layer = 16
+collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1223558964]
 position = Vector2(0, -18)
@@ -627,7 +629,7 @@ debug_color = Color(0, 0.6484411, 0.1639562, 0.41960785)
 [node name="HitBox" type="Area2D" parent="." unique_id=769099838]
 visible = false
 collision_layer = 8
-collision_mask = 4
+collision_mask = 16
 monitoring = false
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="HitBox" unique_id=1295811497]

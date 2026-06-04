@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://c23y5aaxgsdma" path="res://Assets/World/Planet 1/3.png" id="6_fm5r0"]
 [ext_resource type="Texture2D" uid="uid://dmph52fectgoy" path="res://Assets/World/testtileset.png" id="7_yabf5"]
 [ext_resource type="PackedScene" uid="uid://cpdk7gbywxp1" path="res://Fighters/MetalGirl/metal_girl.tscn" id="8_nkhut"]
-[ext_resource type="PackedScene" uid="uid://c8pn3wd4x36y8" path="res://Fighters/BasedGuy/based_guy.tscn" id="8_rg2rr"]
+[ext_resource type="PackedScene" uid="uid://dyg7uo0bcm55f" path="res://Fighters/CrystalGuy/crystal_guy.tscn" id="8_p7haa"]
 [ext_resource type="Script" uid="uid://kn2t428u0g86" path="res://UI/Scripts/camera_2d.gd" id="9_0d530"]
 [ext_resource type="PackedScene" uid="uid://b0jmivvpwqn23" path="res://Maps/Elements/killzone.tscn" id="10_bpewp"]
 
@@ -218,10 +218,8 @@ layer_0/tile_data = PackedInt32Array(-131083, 0, 8, -131076, 262144, 8, -196604,
 position = Vector2(-80, -2)
 spawn_location = Vector2(-80, -2)
 
-[node name="BasedGuy" parent="Players" unique_id=632072217 instance=ExtResource("8_rg2rr")]
-position = Vector2(97, -30)
-player_id = 2
-spawn_location = Vector2(97, -30)
+[node name="CrystalGuy" parent="Players" unique_id=316962349 instance=ExtResource("8_p7haa")]
+position = Vector2(101, 0)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=821357876]
 zoom = Vector2(2, 2)

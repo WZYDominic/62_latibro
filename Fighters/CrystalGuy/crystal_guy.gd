@@ -79,7 +79,7 @@ func _ready():
 		#hitbox.body_entered.connect(_on_hitbox_body_entered)
 	
 	# Setup Hitbox
-	hitbox.body_entered.connect(_on_hitbox_body_entered)
+	hitbox.area_entered.connect(_on_hitbox_area_entered)
 	
 	# For Camera Tracking
 	add_to_group("Players")
@@ -466,20 +466,31 @@ func take_damage(damage : Damage, attacker_x: float = 0.0):
 		#collision.set_deferred("disabled", true)
 
 # HITBOX SIGNALS
-func _on_hitbox_body_entered(body: Node2D) -> void:
+func _on_hitbox_area_entered(area: Area2D) -> void:
 	
-	if body == self:
+	if area == hurtbox:
 		return
 	if current_state != State.ATTACK:
 		return
 	if current_damage == null:
 		return
 	
+	var target = area.get_parent()
+	if target.has_method("take_damage"):
+		target.take_damage(current_damage, global_position.x)
+	
 	print(current_damage.attack_id)
 	print(current_damage.amount)
 	
-	if body.has_method("take_damage"):
-		body.take_damage(current_damage, global_position.x)
+	#if body == self:
+		#return
+	#if current_state != State.ATTACK:
+		#return
+	#if current_damage == null:
+		#return
+	
+	#if body.has_method("take_damage"):
+		#body.take_damage(current_damage, global_position.x)
 
 # HELPERS
 func _drop_through_platform():

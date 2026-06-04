@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-const SPEED = 200.0
+const SPEED = 250.0
 const JUMP_VELOCITY = -400.0
 
 # enum STATE MACHINE
@@ -69,6 +69,8 @@ func _ready():
 	# Popuplate attacks array
 	for attack in attacks:
 		attack_lookup[attack.attack_id] = attack
+	
+	animation_player.animation_finished.connect(_on_animation_player_animation_finished)
 	
 	# For Camera Tracking
 	add_to_group("Players")

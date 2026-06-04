@@ -16,15 +16,21 @@ var spawner: Node2D
 
 var direction: float = 1.0
 
+@onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var hit_box: Area2D = $HitBox
 @onready var collision_shape: CollisionShape2D = $HitBox/CollisionShape2D
 
 func _ready() -> void:
-	#hit_box.body_entered.connect(_on_hit_box_body_entered)
+	hit_box.body_entered.connect(_on_hit_box_body_entered)
 	
 	# make projectile collidable in air
 	collision_shape.set_deferred("disabled", false)
+	
+	if direction < 0: 
+		sprite_2d.flip_h = true
+	else: 
+		sprite_2d.flip_h = false
 	
 	if is_trap:
 		var angle = deg_to_rad(55.0)
@@ -71,8 +77,9 @@ func _on_hit_box_body_entered(body: Node2D) -> void:
 		if damage_resource != null:
 			body.take_damage(damage_resource, global_position.x)
 		
-		#if is_trap: 
-		#	return
+		# allows trap to pass through body and not de-spawn
+		if is_trap: 
+			return
 		
 		set_physics_process(false)
 		queue_free() # Destroy the projectile

@@ -575,5 +575,3 @@ position = Vector2(0.49999976, -5)
 scale = Vector2(0.9999999, 0.9999999)
 shape = SubResource("RectangleShape2D_fj6lp")
 debug_color = Color(0.9801336, 0.06027998, 0.3308747, 0.41960785)
-
-[connection signal="body_entered" from="HitBox" to="." method="_on_hit_box_body_entered"]

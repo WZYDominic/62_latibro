@@ -54,10 +54,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_jsrd8")
-current_tab = 2
+current_tab = 0
 
 [node name="Video" type="TabBar" parent="CanvasLayer/Settings" unique_id=888853604]
-visible = false
 layout_mode = 2
 script = ExtResource("1_cayip")
 metadata/_tab_index = 0
@@ -207,6 +206,7 @@ text = "Back"
 script = ExtResource("4_jsrd8")
 
 [node name="Controls" type="TabBar" parent="CanvasLayer/Settings" unique_id=617880021]
+visible = false
 layout_mode = 2
 metadata/_tab_index = 2
 

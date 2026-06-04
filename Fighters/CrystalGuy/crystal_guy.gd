@@ -379,12 +379,12 @@ func input_attack():
 				current_damage = attack_lookup["heavyNeutral"]
 			change_state(State.ATTACK)
 			return true
-		#else:
-			#if recoveries_remain > 0:
-				#recoveries_remain -= 1
-				#current_damage = attack_lookup["heavyAir"]
-				#change_state(State.ATTACK)
-				#return true
+		else:
+			if recoveries_remain > 0:
+				recoveries_remain -= 1
+				current_damage = attack_lookup["heavyAir"]
+				change_state(State.ATTACK)
+				return true
 
 	return false
 

@@ -260,8 +260,13 @@ func state_fall(delta):
 	if Input.is_action_just_pressed("jump_" + str(player_id)) and jumps_remain > 0:
 		change_state(State.JUMP)
 		return
-
-	velocity += get_gravity() * delta
+	
+	# Fast Fall
+	if Input.is_action_pressed("down_" + str(player_id)):
+		velocity += get_gravity() * delta * FAST_FALL_MULTIPLIER
+		velocity.y = min(velocity.y, MAX_FALL_SPEED)
+	else:
+		velocity += get_gravity() * delta
 
 	update_direction()
 

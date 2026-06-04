@@ -49,10 +49,10 @@ position = Vector2(-404, -132.5)
 shape = SubResource("RectangleShape2D_3up2j")
 
 [node name="CrystalGuy" parent="." unique_id=316962349 instance=ExtResource("1_u6nl2")]
-position = Vector2(181, -1)
+position = Vector2(178, -1)
 
 [node name="MetalGirl" parent="." unique_id=197933086 instance=ExtResource("2_ayd8s")]
-position = Vector2(-169, -2)
+position = Vector2(-177, -1)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=49035708]
 zoom = Vector2(2, 2)

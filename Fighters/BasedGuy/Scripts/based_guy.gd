@@ -11,7 +11,7 @@ enum State {
 	FALL,
 	ATTACK,
 	DASH,
-	HURT
+	STUN
 }
 
 var current_state = State.IDLE
@@ -36,18 +36,23 @@ var facing_direction = 1.0
 const MAX_DASHES = 2
 var dashes_remain = MAX_DASHES
 
-# HURT Timer using Damage.stunTime
-var hurt_timer = 0.0
+# STUN Timer using Damage.stunTime
+var stun_timer = 0.0
 
 # PLATFORM DROP
 const PLATFORM_LAYER = 2
 const DROP_TIME = 0.2
+
+# Fast Fall
+const FAST_FALL_MULTIPLIER = 3.0
+const MAX_FALL_SPEED = 1200.0
 
 # DAMAGE
 var damage_accumulate = 0.0
 
 @export var player_id = 1
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var hurtbox: Area2D = $HurtBox
 
 var hitboxes = {}
 #@onready var hit_boxl_neutral: Area2D = $HitBoxes/HitBoxlNeutral
@@ -72,7 +77,7 @@ func _ready():
 	# Populate hitboxes array
 	for hitbox in $HitBoxes.get_children():
 		hitboxes[hitbox.name] = hitbox
-		hitbox.body_entered.connect(_on_hitbox_body_entered)
+		hitbox.area_entered.connect(_on_hitbox_area_entered)
 	
 	# For Camera Tracking
 	add_to_group("Players")
@@ -95,8 +100,8 @@ func _physics_process(delta: float) -> void:
 			state_fall(delta)
 		State.DASH:
 			state_dash(delta)
-		State.HURT:
-			state_hurt(delta)
+		State.STUN:
+			state_stun(delta)
 		State.ATTACK:
 			state_attack(delta)
 
@@ -124,26 +129,26 @@ func enter_state(state):
 			jumps_remain = MAX_JUMPS
 			dashes_remain = MAX_DASHES
 			recoveries_remain = MAX_RECOVERIES
-			animated_sprite.play("Idle")
+			animated_sprite.play("idle")
 		State.RUN:
 			jumps_remain = MAX_JUMPS
 			dashes_remain = MAX_DASHES
 			recoveries_remain = MAX_RECOVERIES
-			animated_sprite.play("Run")
+			animated_sprite.play("run")
 		State.JUMP:
 			velocity.y = JUMP_VELOCITY
 			jumps_remain -= 1
-			animated_sprite.play("Jump")
+			animated_sprite.play("jump")
 		State.FALL:
-			animated_sprite.play("Fall")
+			animated_sprite.play("fall")
 		State.DASH:
 			#curr_facing_direction()
 			if previous_state == State.JUMP or previous_state == State.FALL:
 				dashes_remain -= 1
 			dash_timer = DASH_TIME
-			animated_sprite.play("Dash")
-		State.HURT:
-			animated_sprite.play("Hurt")
+			animated_sprite.play("dash")
+		State.STUN:
+			animated_sprite.play("stun")
 		State.ATTACK:
 			#curr_facing_direction()
 			animated_sprite.play(current_damage.animation)
@@ -220,6 +225,13 @@ func state_jump(delta):
 		change_state(State.JUMP)
 		return
 
+	# Fast Fall
+	if Input.is_action_just_pressed("down_" + str(player_id)):
+		velocity.y = 0.0
+		change_state(State.FALL)
+		return
+
+	# Gravity
 	velocity += get_gravity() * delta
 
 	update_direction()
@@ -268,7 +280,6 @@ func state_fall(delta):
 
 		return
 
-
 func state_dash(delta):
 	velocity.x = direction * SPEED * DASH_SPEED
 
@@ -284,7 +295,7 @@ func state_dash(delta):
 			change_state(State.FALL)
 		return
 
-func state_hurt(delta):
+func state_stun(delta):
 
 	velocity += get_gravity() * delta
 
@@ -293,9 +304,9 @@ func state_hurt(delta):
 	else:
 		velocity.x = move_toward(velocity.x, 0, 2.0)
 
-	hurt_timer -= delta
+	stun_timer -= delta
 
-	if hurt_timer <= 0:
+	if stun_timer <= 0:
 		animated_sprite.modulate = Color(1,1,1)
 		if is_on_floor():
 			if direction == 0:
@@ -321,14 +332,13 @@ func state_attack(delta):
 func input_dash():
 
 	if Input.is_action_just_pressed("dash_" + str(player_id)):
-		if current_state != State.DASH and current_state != State.HURT:
-			if is_on_floor():
+		if is_on_floor():
+			change_state(State.DASH)
+			return true
+		else:
+			if dashes_remain > 0:
 				change_state(State.DASH)
 				return true
-			else:
-				if dashes_remain > 0:
-					change_state(State.DASH)
-					return true
 
 	return false
 
@@ -454,9 +464,9 @@ func take_damage(damage : Damage, attacker_x: float = 0.0):
 	else:
 		damage_accumulate = 200
 
-	hurt_timer = damage.stunTime
+	stun_timer = damage.stunTime
 
-	change_state(State.HURT)
+	change_state(State.STUN)
 
 	animated_sprite.modulate = Color(1,0,0)
 
@@ -489,11 +499,26 @@ func take_damage(damage : Damage, attacker_x: float = 0.0):
 	#hit_boxh_side.get_node("CollisionShape2D").set_deferred("disabled", true)
 
 # HITBOX SIGNALS
-func _on_hitbox_body_entered(body: Node2D) -> void:
-	if body == self:
+func _on_hitbox_area_entered(area: Area2D) -> void:
+	
+	if area == hurtbox:
 		return
-	if body.has_method("take_damage"):
-		body.take_damage(current_damage, global_position.x)
+	if current_state != State.ATTACK:
+		return
+	if current_damage == null:
+		return
+	
+	var target = area.get_parent()
+	if target.has_method("take_damage"):
+		target.take_damage(current_damage, global_position.x)
+	
+	print(current_damage.attack_id)
+	print(current_damage.amount)
+	
+	#if body == self:
+		#return
+	#if body.has_method("take_damage"):
+		#body.take_damage(current_damage, global_position.x)
 
 #func _on_hit_boxl_neutral_body_entered(body: Node2D) -> void:
 	#if body == self:

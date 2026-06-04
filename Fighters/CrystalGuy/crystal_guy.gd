@@ -427,8 +427,8 @@ func _on_animation_finished(anim_name: String) -> void:
 
 # DAMAGE & KNOCKBACK
 func take_damage(damage : Damage, attacker_x: float = 0.0):
-	prints(damage.amount)
-	prints(damage.attack_id)
+	#prints(damage.amount)
+	#prints(damage.attack_id)
 
 	if (damage_accumulate + damage.amount) <= 200:
 		damage_accumulate += damage.amount

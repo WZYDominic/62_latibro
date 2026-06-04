@@ -43,6 +43,10 @@ var hurt_timer = 0.0
 const PLATFORM_LAYER = 2
 const DROP_TIME = 0.2
 
+# Fast Fall
+const FAST_FALL_MULTIPLIER = 3.0
+const MAX_FALL_SPEED = 1200.0
+
 # DAMAGE
 var damage_accumulate = 0.0
 
@@ -248,6 +252,16 @@ func state_fall(delta):
 		return
 
 	velocity += get_gravity() * delta
+	
+	# Fast Fall
+	if Input.is_action_pressed("down_" + str(player_id)):
+		velocity += get_gravity() * delta * FAST_FALL_MULTIPLIER
+		velocity.y = min(velocity.y, MAX_FALL_SPEED)
+		
+		set_collision_mask_value(2, false)
+	else:
+		velocity += get_gravity() * delta
+		set_collision_mask_value(2, true)
 
 	update_direction()
 

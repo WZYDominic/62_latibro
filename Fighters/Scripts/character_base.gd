@@ -4,8 +4,10 @@ extends CharacterBody2D
 class_name CharacterBase
 
 # Movement Stats
-const SPEED = 200.0
-const JUMP_VELOCITY = -400.0
+const SPEED: float = 200.0
+const ACCELERATION: float = 5.5
+const FRICTION: float = 5.5
+const JUMP_VELOCITY: float = -400.0
 
 # enum STATE MACHINE
 enum State {
@@ -24,6 +26,7 @@ var previous_state = State.IDLE
 
 # Global Direction Variable
 var direction = 0.0
+var velocity_weight = 0.0
 
 # DOUBLE JUMP
 const MAX_JUMPS = 2
@@ -36,7 +39,7 @@ var recoveries_remain = MAX_RECOVERIES
 # DASH
 var dash_timer = 0.0
 var DASH_TIME = 0.25
-var DASH_SPEED = 2.5
+var DASH_SPEED = 1.75
 var facing_direction = 1.0
 const MAX_DASHES = 2
 var dashes_remain = MAX_DASHES
@@ -96,7 +99,6 @@ func _ready():
 
 # MAIN LOOP
 func _physics_process(delta: float) -> void:
-	
 	match current_state:
 		State.IDLE:
 			state_idle(delta)
@@ -120,21 +122,23 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("down_" + str(player_id)) and is_on_floor():
 		_drop_through_platform()
 
+	# Handles X-Axis movement with Friction & Acceleration
+	handle_x_movement(delta)
+
 	move_and_slide()
 
 # Changing States
 func change_state(new_state):
 	previous_state = current_state
 	current_state = new_state
-	#print("Previous State: " + str(previous_state))
-	#print("Current State: " + str(current_state))
+	print("Player " + str(player_id) + " Previous State: " + State.keys()[previous_state])
+	print("Player " + str(player_id) + " Current State: " + State.keys()[current_state])
 	enter_state(current_state)
 
 # Upon Entering States
 func enter_state(state):
 	match state:
 		State.IDLE:
-			velocity.x = 0
 			jumps_remain = MAX_JUMPS
 			dashes_remain = MAX_DASHES
 			recoveries_remain = MAX_RECOVERIES
@@ -151,15 +155,14 @@ func enter_state(state):
 		State.FALL:
 			animation_player.play("fall")
 		State.DASH:
-			#curr_facing_direction()
 			if previous_state == State.JUMP or previous_state == State.FALL:
 				dashes_remain -= 1
 			dash_timer = DASH_TIME
 			animation_player.play("dash")
 		State.STUN:
+			direction = 0.0
 			animation_player.play("stun")
 		State.ATTACK:
-			#curr_facing_direction()
 			animation_player.play(current_damage.animation)
 
 # Constantly Update States
@@ -183,7 +186,7 @@ func state_idle(delta):
 		return
 
 	update_direction()
-
+	
 	# Start Running
 	if direction != 0:
 		change_state(State.RUN)
@@ -214,8 +217,6 @@ func state_run(delta):
 	if direction == 0:
 		change_state(State.IDLE)
 		return
-
-	velocity.x = direction * SPEED
 
 func state_jump(delta):
 
@@ -248,8 +249,6 @@ func state_jump(delta):
 
 	update_direction()
 
-	velocity.x = direction * SPEED
-
 func state_fall(delta):
 	# Attack Input
 	if input_attack():
@@ -258,10 +257,6 @@ func state_fall(delta):
 	# Dash Input
 	if input_dash():
 		return
-	
-	# Run off Ledge
-	if jumps_remain == MAX_JUMPS:
-		jumps_remain = MAX_JUMPS - 1
 
 	# Double Jump
 	if Input.is_action_just_pressed("jump_" + str(player_id)) and jumps_remain > 0:
@@ -284,14 +279,10 @@ func state_fall(delta):
 
 	update_direction()
 
-	if direction != 0:
-		velocity.x = direction * SPEED
-	else:
-		velocity.x = move_toward(velocity.x, 0, 2.0)
-
 	# Landed
 	if is_on_floor():
 		is_fast_falling = false
+		set_collision_mask_value(PLATFORM_LAYER, true)
 		if direction == 0:
 			change_state(State.IDLE)
 		else:
@@ -318,16 +309,15 @@ func state_stun(delta):
 
 	velocity += get_gravity() * delta
 
-	if is_on_floor():
-		velocity.x = move_toward(velocity.x, 0, 5.0)
-	else:
-		velocity.x = move_toward(velocity.x, 0, 2.0)
+	#if is_on_floor():
+		#velocity.x = move_toward(velocity.x, 0, 5.0)
+	#else:
+		#velocity.x = move_toward(velocity.x, 0, 2.0)
 
 	stun_timer -= delta
 
 	if stun_timer <= 0:
 		sprite.modulate = Color(1,1,1)
-		#animated_sprite.modulate = Color(1,1,1)
 		if is_on_floor():
 			if direction == 0:
 				change_state(State.IDLE)
@@ -424,8 +414,8 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 	if current_damage == null:
 		return
 	
-	print(current_damage.attack_id)
-	print(current_damage.amount)
+	#print(current_damage.attack_id)
+	#print(current_damage.amount)
 	
 	var target = area.get_parent()
 	if target.has_method("take_damage"):
@@ -458,6 +448,10 @@ func update_direction():
 		"left_" + str(player_id),
 		"right_" + str(player_id)
 	)
+
+func handle_x_movement(delta):
+	velocity_weight = delta * (ACCELERATION if direction else FRICTION)
+	velocity.x = lerp(velocity.x, direction * SPEED, velocity_weight)
 
 func curr_facing_direction():
 	if direction != 0:

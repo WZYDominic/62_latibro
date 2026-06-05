@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://clqonwerb83tt"
-path="res://.godot/imported/CrossBox.png-0fc1e43e720848db1bf42c58b09cb840.ctex"
+uid="uid://ehhmm0d0pw4e"
+path="res://.godot/imported/cross.png-9efab93d069083bd67bfad7d29457bca.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://UI/Fonts/CrossBox.png"
-dest_files=["res://.godot/imported/CrossBox.png-0fc1e43e720848db1bf42c58b09cb840.ctex"]
+source_file="res://UI/Fonts/cross.png"
+dest_files=["res://.godot/imported/cross.png-9efab93d069083bd67bfad7d29457bca.ctex"]
 
 [params]
 

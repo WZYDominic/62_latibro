@@ -2,9 +2,9 @@
 
 [ext_resource type="FontFile" uid="uid://drlwx6tttn50y" path="res://UI/Fonts/PixelOperator8-Bold.ttf" id="1_w7saw"]
 [ext_resource type="Script" uid="uid://cd8b44l6p8ew2" path="res://UI/Scripts/battle_ui.gd" id="1_xs5rh"]
-[ext_resource type="Texture2D" uid="uid://clqonwerb83tt" path="res://UI/Fonts/CrossBox.png" id="2_lffpg"]
+[ext_resource type="Texture2D" uid="uid://ehhmm0d0pw4e" path="res://UI/Fonts/cross.png" id="2_lffpg"]
 [ext_resource type="PackedScene" uid="uid://dyxdb6bxohdoe" path="res://UI/pause_menu.tscn" id="2_xs5rh"]
-[ext_resource type="Texture2D" uid="uid://buw0b4150ksuh" path="res://UI/Fonts/Box.png" id="5_6lemi"]
+[ext_resource type="Texture2D" uid="uid://d2tosiuwk5rm8" path="res://UI/Fonts/box.png" id="5_6lemi"]
 [ext_resource type="PackedScene" uid="uid://deqa53g55oq6e" path="res://UI/end_game_screen.tscn" id="6_8vay6"]
 
 [node name="GUI" type="CanvasLayer" unique_id=824994884]

@@ -122,9 +122,6 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("down_" + str(player_id)) and is_on_floor():
 		_drop_through_platform()
 
-	# Handles X-Axis movement with Friction & Acceleration
-	handle_x_movement(delta)
-
 	move_and_slide()
 
 # Changing States
@@ -185,7 +182,11 @@ func state_idle(delta):
 		change_state(State.FALL)
 		return
 
+	# Updates Input Direction
 	update_direction()
+	
+	# Handles X-Axis movement with Friction & Acceleration
+	handle_x_movement(delta)
 	
 	# Start Running
 	if direction != 0:
@@ -212,6 +213,9 @@ func state_run(delta):
 		return
 
 	update_direction()
+
+	# Handles X-Axis movement with Friction & Acceleration
+	handle_x_movement(delta)
 
 	# Stop Running
 	if direction == 0:
@@ -248,6 +252,8 @@ func state_jump(delta):
 		return
 
 	update_direction()
+	# Handles X-Axis movement with Friction & Acceleration
+	handle_x_movement(delta)
 
 func state_fall(delta):
 	# Attack Input
@@ -278,6 +284,9 @@ func state_fall(delta):
 		velocity += get_gravity() * delta
 
 	update_direction()
+	
+	# Handles X-Axis movement with Friction & Acceleration
+	handle_x_movement(delta)
 
 	# Landed
 	if is_on_floor():
@@ -287,13 +296,15 @@ func state_fall(delta):
 			change_state(State.IDLE)
 		else:
 			change_state(State.RUN)
-
 		return
 
 func state_dash(delta):
 	velocity.x = direction * SPEED * DASH_SPEED
 
 	dash_timer -= delta
+
+	# Handles X-Axis movement with Friction & Acceleration
+	handle_x_movement(delta)
 
 	if dash_timer <= 0:
 		if is_on_floor():
@@ -309,10 +320,8 @@ func state_stun(delta):
 
 	velocity += get_gravity() * delta
 
-	#if is_on_floor():
-		#velocity.x = move_toward(velocity.x, 0, 5.0)
-	#else:
-		#velocity.x = move_toward(velocity.x, 0, 2.0)
+	# Handles X-Axis movement with Friction & Acceleration
+	handle_x_movement(delta)
 
 	stun_timer -= delta
 

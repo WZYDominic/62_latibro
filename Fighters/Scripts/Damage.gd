@@ -10,7 +10,7 @@ class_name Damage
 	"lightSide",
 	"heavySide"
 )
-var attack_id : String = "light"
+var attack_id : String = "lightNeutral"
 
 # Hitbox Names
 @export_enum(
@@ -32,7 +32,7 @@ var hitbox_name : String = "HitBoxlNeutral"
 	"lightSide",
 	"heavySide"
 )
-var animation : String = "light"
+var animation : String = "lightNeutral"
 
 # Attack Stats
 @export var amount : float # Damage
@@ -41,13 +41,13 @@ var animation : String = "light"
 @export var knock_y : float # Knockback along Y
 
 # Movement of Attacker
-@export var move_x : float = 0.0 
-@export var move_y : float = 0.0 
+@export var move_x : Curve
+@export var move_y : Curve
 
 # Attack Properties
-@export var gravity_enabled : bool
 @export var lock_direction : bool
+#@export var gravity_enabled : bool
 
 # HitBox Active Frames 
-@export var active_start : int
-@export var active_end : int
+#@export var active_start : int
+#@export var active_end : int

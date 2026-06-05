@@ -6,7 +6,8 @@ class_name CharacterBase
 # Movement Stats
 const SPEED: float = 200.0
 const ACCELERATION: float = 5.5
-const FRICTION: float = 5.5
+const FRICTION: float = 6.0
+const AIR_RESISTANCE: float = 1.5
 const JUMP_VELOCITY: float = -400.0
 
 # enum STATE MACHINE
@@ -114,7 +115,10 @@ func _physics_process(delta: float) -> void:
 			state_stun(delta)
 		State.ATTACK:
 			state_attack(delta)
-
+	
+	# Handle X-Axis Movement with Friction & Acceleration
+	handle_x_movement(delta)
+	
 	# Flip Sprites based on Direction
 	toggle_flip_sprite()
 
@@ -185,9 +189,6 @@ func state_idle(delta):
 	# Updates Input Direction
 	update_direction()
 	
-	# Handles X-Axis movement with Friction & Acceleration
-	handle_x_movement(delta)
-	
 	# Start Running
 	if direction != 0:
 		change_state(State.RUN)
@@ -213,9 +214,6 @@ func state_run(delta):
 		return
 
 	update_direction()
-
-	# Handles X-Axis movement with Friction & Acceleration
-	handle_x_movement(delta)
 
 	# Stop Running
 	if direction == 0:
@@ -252,8 +250,6 @@ func state_jump(delta):
 		return
 
 	update_direction()
-	# Handles X-Axis movement with Friction & Acceleration
-	handle_x_movement(delta)
 
 func state_fall(delta):
 	# Attack Input
@@ -284,9 +280,6 @@ func state_fall(delta):
 		velocity += get_gravity() * delta
 
 	update_direction()
-	
-	# Handles X-Axis movement with Friction & Acceleration
-	handle_x_movement(delta)
 
 	# Landed
 	if is_on_floor():
@@ -303,9 +296,6 @@ func state_dash(delta):
 
 	dash_timer -= delta
 
-	# Handles X-Axis movement with Friction & Acceleration
-	handle_x_movement(delta)
-
 	if dash_timer <= 0:
 		if is_on_floor():
 			if direction == 0:
@@ -319,9 +309,6 @@ func state_dash(delta):
 func state_stun(delta):
 
 	velocity += get_gravity() * delta
-
-	# Handles X-Axis movement with Friction & Acceleration
-	handle_x_movement(delta)
 
 	stun_timer -= delta
 
@@ -337,15 +324,30 @@ func state_stun(delta):
 		return
 
 func state_attack(delta):
+	velocity += get_gravity() * delta
 	
-	if current_damage.gravity_enabled:
-		velocity += get_gravity() * delta
-	else:
-		velocity.y = current_damage.move_y
-		
+	# y-movement
+	if current_damage.move_y:
+		var progress = animation_player.current_animation_position / animation_player.current_animation_length
+		velocity.y = current_damage.move_y.sample(progress) * JUMP_VELOCITY
+	
+	# x-movement
 	if !current_damage.lock_direction:
 		update_direction()
-	velocity.x = direction * SPEED * current_damage.move_x
+	if current_damage.move_x:
+		var progress = animation_player.current_animation_position / animation_player.current_animation_length
+		direction = direction * current_damage.move_x.sample(progress)
+	#else:
+		#velocity.x = 0.0
+	
+	#if current_damage.gravity_enabled:
+		#velocity += get_gravity() * delta
+	#else:
+		#velocity.y = current_damage.move_y
+		#
+	#if !current_damage.lock_direction:
+		#update_direction()
+	#velocity.x = direction * SPEED * current_damage.move_x
 
 # Handle Dashing Input
 func input_dash():
@@ -459,7 +461,10 @@ func update_direction():
 	)
 
 func handle_x_movement(delta):
-	velocity_weight = delta * (ACCELERATION if direction else FRICTION)
+	if is_on_floor():
+		velocity_weight = delta * (ACCELERATION if direction else FRICTION)
+	else:
+		velocity_weight = delta * (ACCELERATION if direction else AIR_RESISTANCE)
 	velocity.x = lerp(velocity.x, direction * SPEED, velocity_weight)
 
 func curr_facing_direction():

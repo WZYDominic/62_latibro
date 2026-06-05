@@ -67,6 +67,9 @@ var current_damage : Damage
 
 @export var spawn_location : Vector2
 
+# for stock tracking
+signal player_died(id: int)
+
 func _ready():
 	
 	# Popuplate attacks array
@@ -535,6 +538,7 @@ func curr_facing_direction():
 			facing_direction = 1
 
 func respawn():
+	player_died.emit(player_id)
 	global_position = spawn_location
 	sprite.modulate = Color(1,1,1)
 	#animated_sprite.modulate = Color(1,1,1)

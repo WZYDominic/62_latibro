@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://deqa53g55oq6e"]
+
+[ext_resource type="Script" uid="uid://bbd0shtpj7hcm" path="res://UI/Scripts/end_game_screen.gd" id="1_6jks5"]
+[ext_resource type="FontFile" uid="uid://drlwx6tttn50y" path="res://UI/Fonts/PixelOperator8-Bold.ttf" id="2_2m7o1"]
+[ext_resource type="FontFile" uid="uid://doucxa74w161n" path="res://UI/Fonts/PixelOperator8.ttf" id="3_njfgy"]
+
+[node name="EndGameScreen" type="Control" unique_id=1335531439]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_6jks5")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=82115532]
+layout_mode = 0
+offset_left = -2231.0
+offset_top = -1609.0
+offset_right = 3491.0
+offset_bottom = 2625.0
+color = Color(0.43519226, 0.4351923, 0.43519217, 0.68235296)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2025853621]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -29.0
+offset_right = 20.0
+offset_bottom = 29.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="WinnerText" type="Label" parent="VBoxContainer" unique_id=790809699]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_2m7o1")
+theme_override_font_sizes/font_size = 32
+
+[node name="ExitButton" type="Button" parent="VBoxContainer" unique_id=577708736]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_njfgy")
+theme_override_font_sizes/font_size = 24
+text = "Exit"

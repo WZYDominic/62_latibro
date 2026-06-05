@@ -69,6 +69,8 @@ var current_damage : Damage
 
 @export var spawn_location : Vector2
 
+signal player_died(id: int)
+
 func _ready():
 	# Popuplate attacks array
 	for attack in attacks:
@@ -582,6 +584,7 @@ func throw_normal():
 	spawn_projectile(false)
 
 func respawn():
+	player_died.emit(player_id)
 	global_position = spawn_location
 	sprite_2d.modulate = Color(1,1,1)
 	damage_accumulate = 0.0

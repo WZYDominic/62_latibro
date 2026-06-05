@@ -2,12 +2,24 @@ extends CanvasLayer
 
 # Grab the PauseMenu unique scene instance node
 @onready var pause_menu: Control = %PauseMenu
-@onready var player_1_damage: RichTextLabel = $Player1Damage
-@onready var player_2_damage: RichTextLabel = $Player2Damage
+@onready var player_1_damage: RichTextLabel = $VBoxContainer/Player1Damage
+@onready var player_2_damage: RichTextLabel = $VBoxContainer2/Player2Damage
 
+# for stocks and end game screen
+@export var max_stocks: int = 3
+var p1_stocks: int = 3
+var p2_stocks: int = 3
+@export var depleted_icon: Texture2D 
+@onready var end_game_screen = $EndGameScreen
+@onready var p1_stock_container: HBoxContainer = $VBoxContainer/P1Stocks
+@onready var p2_stock_container: HBoxContainer = $VBoxContainer2/P2Stocks
 
 func _ready() -> void:
 	pause_menu.hide()
+	await get_tree().process_frame
+	var players = get_tree().get_nodes_in_group("Players")
+	for player in players:
+		player.player_died.connect(_on_fighter_died)
 
 func _process(delta: float) -> void:
 	# 1. Listen for pause keyboard inputs
@@ -43,3 +55,26 @@ func update_hud() -> void:
 
 func _on_pause_button_pressed() -> void:
 	toggle_pause()
+
+func _on_fighter_died(dead_player_id: int) -> void:
+	if dead_player_id == 1:
+		p1_stocks -= 1
+		update_stock_ui(p1_stock_container, p1_stocks)
+		if p1_stocks <= 0:
+			trigger_game_over(2)
+	elif dead_player_id == 2:
+		p2_stocks -= 1
+		update_stock_ui(p2_stock_container, p2_stocks)
+		if p2_stocks <= 0:
+			trigger_game_over(1) # Player 1 Wins!
+
+func update_stock_ui(container: HBoxContainer, stocks_left: int):
+	# This grabs all the TextureRects in the Hbox (Index 0, 1, 2)
+	var icons = container.get_children()
+	if stocks_left >= 0 and stocks_left < icons.size():
+		var icon_to_cross_out = icons[stocks_left]
+		icon_to_cross_out.texture = depleted_icon
+
+func trigger_game_over(winner_id: int) -> void:
+	get_tree().paused = true # Freeze the game behind the menu
+	end_game_screen.declare_winner(winner_id)

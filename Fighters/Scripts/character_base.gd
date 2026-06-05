@@ -175,7 +175,7 @@ func state_idle(delta):
 		change_state(State.JUMP)
 		return
 		
-	# Walked Off Ledge
+	# Fall
 	if !is_on_floor():
 		change_state(State.FALL)
 		return
@@ -201,7 +201,7 @@ func state_run(delta):
 		change_state(State.JUMP)
 		return
 
-	# Walked Off Ledge
+	# Fall
 	if !is_on_floor():
 		change_state(State.FALL)
 		return
@@ -239,14 +239,14 @@ func state_jump(delta):
 	# Gravity
 	velocity += get_gravity() * delta
 
-	update_direction()
-
-	velocity.x = direction * SPEED
-
 	# Start Falling
 	if velocity.y > 0:
 		change_state(State.FALL)
 		return
+
+	update_direction()
+
+	velocity.x = direction * SPEED
 
 func state_fall(delta):
 	# Attack Input
@@ -270,6 +270,7 @@ func state_fall(delta):
 	if Input.is_action_pressed("down_" + str(player_id)):
 		velocity += get_gravity() * delta * FAST_FALL_MULTIPLIER
 		velocity.y = min(velocity.y, MAX_FALL_SPEED)
+		_drop_through_platform()
 	else:
 		velocity += get_gravity() * delta
 
@@ -424,7 +425,7 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 
 # HELPERS
 func _drop_through_platform():
-	print("platform toggled")
+	#print("platform toggled")
 	set_collision_mask_value(PLATFORM_LAYER, false)
 	await get_tree().create_timer(DROP_TIME).timeout
 	set_collision_mask_value(PLATFORM_LAYER, true)

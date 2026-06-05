@@ -71,8 +71,8 @@ extends CharacterBase
 ## for stock tracking
 #signal player_died(id: int)
 
-#func _ready():
-	#super._ready()
+func _ready():
+	super._ready()
 	## Popuplate attacks array
 	#for attack in attacks:
 		#attack_lookup[attack.attack_id] = attack
@@ -94,8 +94,8 @@ extends CharacterBase
 	#enter_state(State.IDLE)
 
 # MAIN LOOP
-#func _physics_process(delta: float) -> void:
-	#super._ready()
+func _physics_process(delta: float) -> void:
+	super._physics_process(delta)
 	#match current_state:
 		#State.IDLE:
 			#state_idle(delta)

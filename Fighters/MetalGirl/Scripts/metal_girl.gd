@@ -53,10 +53,10 @@ extends CharacterBase
 #
 #@export var player_id = 1
 #
-@onready var sprite_2d: Sprite2D = $Sprite2D
+#@onready var sprite_2d: Sprite2D = $Sprite2D
 #@onready var animation_player: AnimationPlayer = $AnimationPlayer
 #@onready var hurtbox: Area2D = $HurtBox
-@onready var hit_box: Area2D = $HitBox
+#@onready var hit_box: Area2D = $HitBox
 
 # Projectiles
 @onready var projectile_spawn: Marker2D = $ProjectileSpawn
@@ -509,15 +509,15 @@ func toggle_flip_sprite():
 		return
 
 	if direction > 0:
-		sprite_2d.flip_h = false
-		hit_box.scale.x = 1
+		sprite.flip_h = false
+		hitbox.scale.x = 1
 		#proj spawn
 		if projectile_spawn:
 			projectile_spawn.position.x = abs(projectile_spawn.position.x)
 
 	elif direction < 0:
-		sprite_2d.flip_h = true
-		hit_box.scale.x = -1
+		sprite.flip_h = true
+		hitbox.scale.x = -1
 		#proj spawn
 		if projectile_spawn:
 			projectile_spawn.position.x = -abs(projectile_spawn.position.x)
@@ -532,7 +532,7 @@ func curr_facing_direction():
 	if direction != 0:
 		facing_direction = direction
 	else:
-		if sprite_2d.flip_h:
+		if sprite.flip_h:
 			facing_direction = -1
 		else:
 			facing_direction = 1
@@ -556,7 +556,7 @@ func spawn_projectile(spawn_trap: bool):
 	if projectile_scene:
 		var proj = projectile_scene.instantiate()
 		
-		if sprite_2d.flip_h:
+		if sprite.flip_h:
 			projectile_spawn.position.x = -abs(projectile_spawn.position.x)
 			proj.direction = -1.0
 		else:

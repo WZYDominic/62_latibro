@@ -279,7 +279,8 @@ func state_fall(delta):
 		if is_fast_falling:
 			is_fast_falling = false
 			set_collision_mask_value(PLATFORM_LAYER, true)
-	velocity += get_gravity() * delta
+			velocity.y = min(velocity.y, NORMAL_FALL_SPEED)
+		velocity += get_gravity() * delta
 
 	update_direction()
 
@@ -290,7 +291,7 @@ func state_fall(delta):
 
 	# Landed
 	if is_on_floor():
-
+		is_fast_falling = false
 		if direction == 0:
 			change_state(State.IDLE)
 		else:
@@ -438,8 +439,8 @@ func _drop_through_platform():
 	set_collision_mask_value(PLATFORM_LAYER, true)
 
 func toggle_flip_sprite():
-	# Prevents flipping sprites in any of the Attacks
-	if current_state == State.ATTACK:
+	# Prevents flipping sprites in Attacks & Dash
+	if current_state in [State.ATTACK, State.DASH, State.STUN]:
 		return
 
 	if direction > 0:

@@ -46,9 +46,11 @@ var stun_timer = 0.0
 
 # PLATFORM DROP
 const PLATFORM_LAYER = 2
-const DROP_TIME = 0.2
+const DROP_TIME = 0.1
 
 # Fast Fall
+var is_fast_falling = false
+const NORMAL_FALL_SPEED = 400.0
 const FAST_FALL_MULTIPLIER = 3.0
 const MAX_FALL_SPEED = 1200.0
 
@@ -270,9 +272,14 @@ func state_fall(delta):
 	if Input.is_action_pressed("down_" + str(player_id)):
 		velocity += get_gravity() * delta * FAST_FALL_MULTIPLIER
 		velocity.y = min(velocity.y, MAX_FALL_SPEED)
-		_drop_through_platform()
+		if !is_fast_falling:
+			is_fast_falling = true
+			set_collision_mask_value(PLATFORM_LAYER, false)
 	else:
-		velocity += get_gravity() * delta
+		if is_fast_falling:
+			is_fast_falling = false
+			set_collision_mask_value(PLATFORM_LAYER, true)
+	velocity += get_gravity() * delta
 
 	update_direction()
 

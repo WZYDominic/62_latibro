@@ -528,15 +528,6 @@ func update_direction():
 		"right_" + str(player_id)
 	)
 
-func curr_facing_direction():
-	if direction != 0:
-		facing_direction = direction
-	else:
-		if sprite.flip_h:
-			facing_direction = -1
-		else:
-			facing_direction = 1
-
 #func switch_to_light():
 	#current_damage = damage_types[0]
 #func switch_to_heavy():

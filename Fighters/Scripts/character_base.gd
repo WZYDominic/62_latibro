@@ -44,7 +44,8 @@ var recoveries_remain = MAX_RECOVERIES
 # DASH
 var dash_timer = 0.0
 var DASH_TIME = 0.25
-var DASH_SPEED = 1.75
+var X_DASH_SPEED = 1.75
+var Y_DASH_SPEED = 1.3
 const MAX_DASHES = 2
 var dashes_remain = MAX_DASHES
 
@@ -183,8 +184,8 @@ func enter_state(state):
 		State.DASH:
 			if !is_on_floor():
 				dashes_remain -= 1
-			velocity.x = direction * SPEED * DASH_SPEED
-			velocity.y = vertical_direction * SPEED * DASH_SPEED
+			velocity.x = direction * SPEED * X_DASH_SPEED
+			velocity.y = vertical_direction * SPEED * Y_DASH_SPEED
 			dash_timer = DASH_TIME
 			animation_player.play("dash")
 		State.STUN:

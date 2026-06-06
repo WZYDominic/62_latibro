@@ -3,18 +3,13 @@
 [ext_resource type="PackedScene" uid="uid://dyg7uo0bcm55f" path="res://Fighters/CrystalGuy/crystal_guy.tscn" id="1_u6nl2"]
 [ext_resource type="PackedScene" uid="uid://cpdk7gbywxp1" path="res://Fighters/MetalGirl/metal_girl.tscn" id="2_ayd8s"]
 [ext_resource type="Script" uid="uid://kn2t428u0g86" path="res://UI/Scripts/camera_2d.gd" id="3_3up2j"]
+[ext_resource type="PackedScene" uid="uid://b0jmivvpwqn23" path="res://Maps/Elements/killzone.tscn" id="4_3up2j"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_psuxi"]
 size = Vector2(827, 20)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u6nl2"]
 size = Vector2(827, 20)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ayd8s"]
-size = Vector2(20, 336.25)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_3up2j"]
-size = Vector2(20, 335)
 
 [node name="TestScene" type="Node2D" unique_id=39955334]
 
@@ -37,16 +32,8 @@ shape = SubResource("RectangleShape2D_u6nl2")
 [node name="StaticBody2D3" type="StaticBody2D" parent="Walls" unique_id=341555679]
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/StaticBody2D3" unique_id=1489778601]
-position = Vector2(405, -132.875)
-shape = SubResource("RectangleShape2D_ayd8s")
-
 [node name="StaticBody2D4" type="StaticBody2D" parent="Walls" unique_id=1733774815]
 collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/StaticBody2D4" unique_id=1142457068]
-position = Vector2(-404, -132.5)
-shape = SubResource("RectangleShape2D_3up2j")
 
 [node name="CrystalGuy" parent="." unique_id=316962349 instance=ExtResource("1_u6nl2")]
 position = Vector2(182, -4)
@@ -64,3 +51,22 @@ position_smoothing_enabled = true
 script = ExtResource("3_3up2j")
 maxZoom = 3.0
 minZoom = 1.5
+
+[node name="Respawns" type="Node2D" parent="." unique_id=250726357]
+unique_name_in_owner = true
+
+[node name="1Respawn" type="Marker2D" parent="Respawns" unique_id=1286892448]
+position = Vector2(-139, -79)
+
+[node name="2Respawn" type="Marker2D" parent="Respawns" unique_id=571698801]
+position = Vector2(154, -69)
+
+[node name="Killzones" type="Node2D" parent="." unique_id=1340593814]
+
+[node name="Killzone2" parent="Killzones" unique_id=1095052439 instance=ExtResource("4_3up2j")]
+position = Vector2(-389, -113)
+rotation = 1.5707964
+
+[node name="Killzone" parent="Killzones" unique_id=1426382852 instance=ExtResource("4_3up2j")]
+position = Vector2(405, -106)
+rotation = -1.5707964

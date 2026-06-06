@@ -77,7 +77,8 @@ var current_damage : Damage
 var damage_accumulate = 0.0
 
 # Set Spawn/Respawn
-@export var spawn_location : Vector2
+var spawn_location : Vector2
+@export var spawn_marker: Marker2D
 
 # For Stock Trading
 signal player_died(id: int)
@@ -100,6 +101,20 @@ func _ready():
 	
 	# Enter Initial State
 	enter_state(State.IDLE)
+	
+	# obtaining spawn location
+	var marker_name = str(player_id) + "Respawn"
+	var respawn_folder = get_node_or_null("%Respawns")
+	if respawn_folder:
+		var marker = respawn_folder.get_node_or_null(marker_name)
+		if marker:
+			spawn_location = marker.global_position
+			global_position = spawn_location
+		else:
+			push_error("P" + str(player_id) + " marker not found")
+	else:
+		push_error("No respawn folder")
+	
 
 # MAIN LOOP
 func _physics_process(delta: float) -> void:

@@ -102,7 +102,7 @@ func _ready():
 	# Enter Initial State
 	enter_state(State.IDLE)
 	
-	# obtaining spawn location
+	# Obtaining Spawn Location
 	var marker_name = str(player_id) + "Respawn"
 	var respawn_folder = get_node_or_null("%Respawns")
 	if respawn_folder:

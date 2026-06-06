@@ -44,8 +44,10 @@ var recoveries_remain = MAX_RECOVERIES
 # DASH
 var dash_timer = 0.0
 var DASH_TIME = 0.25
-var X_DASH_SPEED = 1.75
-var Y_DASH_SPEED = 1.3
+var X_DASH_SPEED = 2.0
+var Y_DASH_SPEED = 2.0
+var X_DASH_DECELERATION = 0.95
+var Y_DASH_DECELERATION = 0.95
 const MAX_DASHES = 2
 var dashes_remain = MAX_DASHES
 
@@ -138,7 +140,8 @@ func _physics_process(delta: float) -> void:
 		update_vertical_direction()
 	
 	# Handle X-Axis Movement with Friction, Air Resistance & Acceleration
-	handle_x_movement(delta)
+	if current_state not in [State.DASH]:
+		handle_x_movement(delta)
 	
 	# Handle Y-Axis Movement / Gravity
 	if current_state not in [State.IDLE, State.RUN, State.DASH]:
@@ -307,8 +310,11 @@ func state_fall(delta):
 		return
 
 func state_dash(delta):
+	velocity.x *= pow(X_DASH_DECELERATION, delta * 60)
+	velocity.y *= pow(Y_DASH_DECELERATION, delta * 60)
+	
 	dash_timer -= delta
-
+	
 	if dash_timer <= 0:
 		if is_on_floor():
 			if direction == 0:

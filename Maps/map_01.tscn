@@ -246,3 +246,12 @@ collision_layer = 16
 position = Vector2(600, 0)
 rotation = -1.5707964
 collision_layer = 16
+
+[node name="Respawns" type="Node2D" parent="." unique_id=1306223571]
+unique_name_in_owner = true
+
+[node name="1Respawn" type="Marker2D" parent="Respawns" unique_id=1060873795]
+position = Vector2(-94, -79)
+
+[node name="2Respawn" type="Marker2D" parent="Respawns" unique_id=948896740]
+position = Vector2(99, -82)

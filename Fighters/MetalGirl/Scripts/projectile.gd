@@ -74,7 +74,7 @@ func _on_hit_box_area_entered(area: Area2D) -> void:
 	
 	var target = area.get_parent()
 	# prevent self hit
-	if target.has_method("take_damage") and "MetalGirl" not in target.name:
+	if target.has_method("take_damage"):
 		if damage_resource != null:
 			target.take_damage(damage_resource, global_position.x)
 		

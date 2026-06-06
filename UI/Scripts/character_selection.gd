@@ -1,0 +1,65 @@
+extends Control
+
+var map_select_scene: String = "res://UI/map_selection.tscn"
+
+var match_start: bool = false
+
+var chosen_map_scene: PackedScene
+
+var p1_fighter: PackedScene
+var p2_fighter: PackedScene
+@onready var p1MGhighlight: ReferenceRect = $VBoxContainer/HBoxContainer/p1/p1MetalGirl/Highlight
+@onready var p1CGhighlight: ReferenceRect = $VBoxContainer/HBoxContainer/p1/p1CrystalGuy/Highlight
+@onready var p2MGhighlight: ReferenceRect = $VBoxContainer/HBoxContainer/p2/p2MetalGirl/Highlight
+@onready var p2CGhighlight: ReferenceRect = $VBoxContainer/HBoxContainer/p2/p2CrystalGuy/Highlight
+
+func _ready() -> void:
+	p1MGhighlight.hide()
+	p1CGhighlight.hide()
+	p2MGhighlight.hide()
+	p2CGhighlight.hide()
+
+# P1 Selections
+func _on_p_1_metal_girl_pressed() -> void:
+	p1_fighter = load("res://Fighters/MetalGirl/metal_girl.tscn")
+	p1MGhighlight.show()
+	p1CGhighlight.hide()
+	
+func _on_p_1_crystal_guy_pressed() -> void:
+	p1_fighter = load("res://Fighters/CrystalGuy/crystal_guy.tscn")
+	p1MGhighlight.hide()
+	p1CGhighlight.show()
+
+# P2 Selections
+func _on_p_2_metal_girl_pressed() -> void:
+	p2_fighter = load("res://Fighters/MetalGirl/metal_girl.tscn")
+	p2MGhighlight.show()
+	p2CGhighlight.hide()
+
+func _on_p_2_crystal_guy_pressed() -> void:
+	p2_fighter = load("res://Fighters/CrystalGuy/crystal_guy.tscn")
+	p2MGhighlight.hide()
+	p2CGhighlight.show()
+
+# entering game
+func _on_fight_pressed() -> void:
+	if match_start == true:
+		return
+	
+	if not p1_fighter or not p2_fighter or not chosen_map_scene:
+		push_warning("Cannot start. Missing fighter/map.")
+		return
+	
+	var actual_map_instance = chosen_map_scene.instantiate()
+	
+	actual_map_instance.p1_incoming_fighter = p1_fighter
+	actual_map_instance.p2_incoming_fighter = p2_fighter
+	
+	get_tree().root.add_child(actual_map_instance)
+	
+	get_tree().current_scene = actual_map_instance
+	
+	self.queue_free()
+
+func _on_back_pressed() -> void:
+	get_tree().change_scene_to_file(map_select_scene)

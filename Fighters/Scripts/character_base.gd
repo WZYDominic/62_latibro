@@ -100,17 +100,17 @@ func _ready():
 	enter_state(State.IDLE)
 	
 	# obtaining spawn location
-	var marker_name = str(player_id) + "Respawn"
-	var respawn_folder = get_node_or_null("%Respawns")
-	if respawn_folder:
-		var marker = respawn_folder.get_node_or_null(marker_name)
-		if marker:
-			spawn_location = marker.global_position
-			global_position = spawn_location
-		else:
-			push_error("P" + str(player_id) + " marker not found")
-	else:
-		push_error("No respawn folder")
+	#var marker_name = str(player_id) + "Respawn"
+	#var respawn_folder = get_node_or_null("%Respawns")
+	#if respawn_folder:
+		#var marker = respawn_folder.get_node_or_null(marker_name)
+		#if marker:
+			#spawn_location = marker.global_position
+			#global_position = spawn_location
+		#else:
+			#push_error("P" + str(player_id) + " marker not found")
+	#else:
+		#push_error("No respawn folder")
 	
 
 # MAIN LOOP

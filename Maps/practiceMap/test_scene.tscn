@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://c5kacf0geojrf"]
 
-[ext_resource type="PackedScene" uid="uid://dyg7uo0bcm55f" path="res://Fighters/CrystalGuy/crystal_guy.tscn" id="1_u6nl2"]
-[ext_resource type="PackedScene" uid="uid://cpdk7gbywxp1" path="res://Fighters/MetalGirl/metal_girl.tscn" id="2_ayd8s"]
-[ext_resource type="Script" uid="uid://kn2t428u0g86" path="res://UI/Scripts/camera_2d.gd" id="3_3up2j"]
-[ext_resource type="PackedScene" uid="uid://b0jmivvpwqn23" path="res://Maps/Elements/killzone.tscn" id="4_3up2j"]
+[ext_resource type="Script" uid="uid://bl5fhtfsbvqt5" path="res://Maps/practiceMap/test_scene.gd" id="1_10ces"]
+[ext_resource type="PackedScene" uid="uid://ba6o585olttpi" path="res://UI/battle_ui.tscn" id="2_3w3lf"]
+[ext_resource type="Script" uid="uid://kn2t428u0g86" path="res://UI/Scripts/camera_2d.gd" id="5_w3p8a"]
+[ext_resource type="PackedScene" uid="uid://b0jmivvpwqn23" path="res://Maps/Elements/killzone.tscn" id="6_qf753"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_psuxi"]
 size = Vector2(827, 20)
@@ -12,6 +12,9 @@ size = Vector2(827, 20)
 size = Vector2(827, 20)
 
 [node name="TestScene" type="Node2D" unique_id=39955334]
+script = ExtResource("1_10ces")
+
+[node name="GUI" parent="." unique_id=824994884 instance=ExtResource("2_3w3lf")]
 
 [node name="Walls" type="Node2D" parent="." unique_id=1617615342]
 
@@ -35,12 +38,6 @@ collision_mask = 0
 [node name="StaticBody2D4" type="StaticBody2D" parent="Walls" unique_id=1733774815]
 collision_mask = 0
 
-[node name="CrystalGuy" parent="." unique_id=316962349 instance=ExtResource("1_u6nl2")]
-position = Vector2(182, -4)
-
-[node name="MetalGirl" parent="." unique_id=197933086 instance=ExtResource("2_ayd8s")]
-position = Vector2(-164, -5)
-
 [node name="Camera2D" type="Camera2D" parent="." unique_id=49035708]
 zoom = Vector2(2, 2)
 limit_left = -500
@@ -48,7 +45,7 @@ limit_top = -300
 limit_right = 500
 limit_bottom = 300
 position_smoothing_enabled = true
-script = ExtResource("3_3up2j")
+script = ExtResource("5_w3p8a")
 maxZoom = 3.0
 minZoom = 1.5
 
@@ -63,10 +60,43 @@ position = Vector2(154, -69)
 
 [node name="Killzones" type="Node2D" parent="." unique_id=1340593814]
 
-[node name="Killzone2" parent="Killzones" unique_id=1095052439 instance=ExtResource("4_3up2j")]
+[node name="Killzone2" parent="Killzones" unique_id=1095052439 instance=ExtResource("6_qf753")]
 position = Vector2(-389, -113)
 rotation = 1.5707964
 
-[node name="Killzone" parent="Killzones" unique_id=1426382852 instance=ExtResource("4_3up2j")]
+[node name="Killzone" parent="Killzones" unique_id=1426382852 instance=ExtResource("6_qf753")]
 position = Vector2(405, -106)
 rotation = -1.5707964
+
+[node name="Control" type="Control" parent="." unique_id=1404243615]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=1843220972]
+layout_mode = 0
+offset_left = -678.0
+offset_top = 36.0
+offset_right = 786.0
+offset_bottom = 333.0
+color = Color(0.15294118, 0, 0.49803922, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="Control" unique_id=88526029]
+layout_mode = 0
+offset_left = -561.0
+offset_top = -365.0
+offset_right = -389.0
+offset_bottom = 36.0
+color = Color(1, 0.09019608, 0.05490196, 0.48235294)
+
+[node name="ColorRect3" type="ColorRect" parent="Control" unique_id=1687491579]
+layout_mode = 0
+offset_left = 405.0
+offset_top = -381.0
+offset_right = 577.0
+offset_bottom = 36.0
+color = Color(1, 0.09019608, 0.05490196, 0.48235294)
+
+[node name="Players" type="Node2D" parent="." unique_id=929323899]
+unique_name_in_owner = true

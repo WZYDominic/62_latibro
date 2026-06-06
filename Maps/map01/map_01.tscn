@@ -1,18 +1,17 @@
 [gd_scene format=3 uid="uid://ds0l0886yormh"]
 
-[ext_resource type="PackedScene" uid="uid://ba6o585olttpi" path="res://UI/battle_ui.tscn" id="2_yfhek"]
-[ext_resource type="PackedScene" uid="uid://dl343t3t5kkhv" path="res://Maps/Elements/blue_platform.tscn" id="3_y2cg0"]
-[ext_resource type="Script" uid="uid://wsqh3euguyxy" path="res://Maps/Elements/Scripts/parallax_offset.gd" id="4_pelrh"]
-[ext_resource type="Texture2D" uid="uid://b6noabqew278u" path="res://Assets/World/Planet 1/1.png" id="5_ayewf"]
-[ext_resource type="Texture2D" uid="uid://c23y5aaxgsdma" path="res://Assets/World/Planet 1/3.png" id="6_fm5r0"]
-[ext_resource type="Texture2D" uid="uid://dmph52fectgoy" path="res://Assets/World/testtileset.png" id="7_yabf5"]
-[ext_resource type="PackedScene" uid="uid://cpdk7gbywxp1" path="res://Fighters/MetalGirl/metal_girl.tscn" id="8_nkhut"]
-[ext_resource type="PackedScene" uid="uid://dyg7uo0bcm55f" path="res://Fighters/CrystalGuy/crystal_guy.tscn" id="8_p7haa"]
-[ext_resource type="Script" uid="uid://kn2t428u0g86" path="res://UI/Scripts/camera_2d.gd" id="9_0d530"]
-[ext_resource type="PackedScene" uid="uid://b0jmivvpwqn23" path="res://Maps/Elements/killzone.tscn" id="10_bpewp"]
+[ext_resource type="Script" uid="uid://cxktw32n0kr4v" path="res://Maps/map01/map_01.gd" id="1_77wwe"]
+[ext_resource type="PackedScene" uid="uid://ba6o585olttpi" path="res://UI/battle_ui.tscn" id="2_p4wqd"]
+[ext_resource type="PackedScene" uid="uid://dl343t3t5kkhv" path="res://Maps/Elements/blue_platform.tscn" id="3_w7xdf"]
+[ext_resource type="Script" uid="uid://wsqh3euguyxy" path="res://Maps/Elements/Scripts/parallax_offset.gd" id="4_qdkef"]
+[ext_resource type="Texture2D" uid="uid://b6noabqew278u" path="res://Assets/World/Planet 1/1.png" id="5_yr4q1"]
+[ext_resource type="Texture2D" uid="uid://c23y5aaxgsdma" path="res://Assets/World/Planet 1/3.png" id="6_0nwwo"]
+[ext_resource type="Texture2D" uid="uid://dmph52fectgoy" path="res://Assets/World/testtileset.png" id="7_enxn7"]
+[ext_resource type="Script" uid="uid://kn2t428u0g86" path="res://UI/Scripts/camera_2d.gd" id="8_w1ptq"]
+[ext_resource type="PackedScene" uid="uid://b0jmivvpwqn23" path="res://Maps/Elements/killzone.tscn" id="9_yfr00"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_x7fwn"]
-texture = ExtResource("7_yabf5")
+texture = ExtResource("7_enxn7")
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 1:0/0 = 0
@@ -171,54 +170,47 @@ sources/0 = SubResource("TileSetAtlasSource_x7fwn")
 
 [node name="Map01" type="Node2D" unique_id=661672396]
 texture_filter = 1
+script = ExtResource("1_77wwe")
 
-[node name="GUI" parent="." unique_id=1192462915 instance=ExtResource("2_yfhek")]
+[node name="GUI" parent="." unique_id=1192462915 instance=ExtResource("2_p4wqd")]
 
 [node name="Platforms" type="Node" parent="." unique_id=1886894067]
 
-[node name="BluePlatform" parent="Platforms" unique_id=1153564550 instance=ExtResource("3_y2cg0")]
+[node name="BluePlatform" parent="Platforms" unique_id=1153564550 instance=ExtResource("3_w7xdf")]
 position = Vector2(71, -47)
 
-[node name="BluePlatform2" parent="Platforms" unique_id=293611486 instance=ExtResource("3_y2cg0")]
+[node name="BluePlatform2" parent="Platforms" unique_id=293611486 instance=ExtResource("3_w7xdf")]
 position = Vector2(-119, -48)
 
-[node name="BluePlatform3" parent="Platforms" unique_id=1961986359 instance=ExtResource("3_y2cg0")]
+[node name="BluePlatform3" parent="Platforms" unique_id=1961986359 instance=ExtResource("3_w7xdf")]
 position = Vector2(119, -47)
 
-[node name="BluePlatform4" parent="Platforms" unique_id=2014054747 instance=ExtResource("3_y2cg0")]
+[node name="BluePlatform4" parent="Platforms" unique_id=2014054747 instance=ExtResource("3_w7xdf")]
 position = Vector2(-71, -48)
 
 [node name="Backgrounds" type="Node2D" parent="." unique_id=2132339607]
 z_index = -5
-script = ExtResource("4_pelrh")
+script = ExtResource("4_qdkef")
 
 [node name="ParallaxSpace" type="Parallax2D" parent="Backgrounds" unique_id=1896601421]
 scroll_scale = Vector2(0.1, 0.1)
 
 [node name="SpriteSpace" type="Sprite2D" parent="Backgrounds/ParallaxSpace" unique_id=1868888820]
 scale = Vector2(2.5, 2.5)
-texture = ExtResource("5_ayewf")
+texture = ExtResource("5_yr4q1")
 
 [node name="ParallaxPlanet" type="Parallax2D" parent="Backgrounds" unique_id=1313961910]
 scroll_scale = Vector2(0.5, 0.5)
 
 [node name="SpritePlanet" type="Sprite2D" parent="Backgrounds/ParallaxPlanet" unique_id=8696703]
-position = Vector2(0, -30)
-texture = ExtResource("6_fm5r0")
+position = Vector2(0, -49)
+texture = ExtResource("6_0nwwo")
 
 [node name="TileMap" type="TileMap" parent="." unique_id=511355808]
 position = Vector2(0.555542, 34.500015)
 tile_set = SubResource("TileSet_1umlf")
 format = 2
 layer_0/tile_data = PackedInt32Array(-131083, 0, 8, -131076, 262144, 8, -196604, 0, 8, -196598, 524288, 4, -65548, 393216, 1, -12, 393216, 1, 65524, 393216, 1, 131060, 393216, 1, 196596, 393216, 1, 262132, 393216, 1, -65547, 393216, 1, -11, 393216, 1, 65525, 524288, 1, 131061, 524288, 1, 196597, 393216, 1, 262133, 393216, 1, -65546, 393216, 1, -10, 393216, 1, 65526, 524288, 1, 131062, 524288, 1, 196598, 393216, 1, 262134, 393216, 1, -65545, 393216, 1, -9, 393216, 1, 65527, 524288, 1, 131063, 524288, 1, 196599, 524288, 1, 262135, 393216, 1, -65544, 524288, 0, -8, 393216, 1, 65528, 524288, 1, 131064, 393216, 1, 196600, 524288, 1, 262136, 393216, 1, -65543, 393216, 2, -7, 393216, 1, 65529, 393216, 1, 131065, 393216, 1, 196601, 524288, 1, 262137, 393216, 1, -65542, 524288, 0, -6, 524288, 1, 65530, 393216, 1, 131066, 524288, 1, 196602, 524288, 1, 262138, 393216, 1, -65541, 524288, 0, -5, 524288, 1, 65531, 393216, 1, 131067, 524288, 1, 196603, 524288, 1, 262139, 524288, 1, -65540, 393216, 1, -4, 524288, 1, 65532, 393216, 1, 131068, 524288, 1, 196604, 524288, 1, 262140, 524288, 1, -65539, 393216, 1, -3, 524288, 1, 65533, 524288, 1, 131069, 524288, 1, 196605, 524288, 1, 262141, 393216, 1, -65538, 393216, 1, -2, 393216, 1, 65534, 393216, 1, 131070, 393216, 1, 196606, 393216, 1, 262142, 393216, 1, -65537, 393216, 2, -1, 393216, 1, 65535, 393216, 1, 131071, 524288, 1, 196607, 393216, 1, 262143, 393216, 1, -131072, 393216, 1, -65536, 393216, 1, 0, 393216, 1, 65536, 524288, 1, 131072, 524288, 1, 196608, 524288, 1, -131071, 524288, 0, -65535, 524288, 1, 1, 393216, 1, 65537, 393216, 1, 131073, 524288, 1, 196609, 524288, 1, -131070, 393216, 2, -65534, 524288, 1, 2, 524288, 1, 65538, 393216, 1, 131074, 393216, 1, 196610, 393216, 1, -131069, 393216, 2, -65533, 524288, 1, 3, 524288, 1, 65539, 524288, 1, 131075, 524288, 1, 196611, 393216, 1, -131068, 524288, 0, -65532, 393216, 1, 4, 393216, 1, 65540, 524288, 1, 131076, 393216, 1, 196612, 524288, 1, -131067, 524288, 0, -65531, 393216, 1, 5, 393216, 1, 65541, 524288, 1, 131077, 393216, 1, 196613, 524288, 1, -131066, 393216, 1, -65530, 524288, 1, 6, 393216, 1, 65542, 524288, 1, 131078, 524288, 1, 196614, 393216, 1, -131065, 393216, 1, -65529, 524288, 1, 7, 393216, 1, 65543, 524288, 1, 131079, 524288, 1, 196615, 393216, 1, -131064, 524288, 0, -65528, 524288, 1, 8, 524288, 1, 65544, 524288, 1, 131080, 524288, 1, 196616, 524288, 1, -131063, 393216, 1, -65527, 524288, 1, 9, 393216, 1, 65545, 393216, 1, 131081, 393216, 1, 196617, 393216, 1, -131062, 393216, 2, -65526, 393216, 1, 10, 524288, 1, 65546, 524288, 1, 131082, 393216, 1, 196618, 393216, 1, -131061, 393216, 1, -65525, 393216, 1, 11, 393216, 1, 65547, 393216, 1, 131083, 393216, 1, 196619, 393216, 1)
-
-[node name="Players" type="Node" parent="." unique_id=480804050]
-
-[node name="CrystalGuy" parent="Players" unique_id=316962349 instance=ExtResource("8_p7haa")]
-position = Vector2(101, 0)
-
-[node name="MetalGirl" parent="Players" unique_id=197933086 instance=ExtResource("8_nkhut")]
-position = Vector2(-82, 1)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=821357876]
 zoom = Vector2(2, 2)
@@ -227,22 +219,22 @@ limit_top = -300
 limit_right = 500
 limit_bottom = 300
 position_smoothing_enabled = true
-script = ExtResource("9_0d530")
+script = ExtResource("8_w1ptq")
 maxZoom = 3.0
 minZoom = 1.5
 
 [node name="Killzones" type="Node2D" parent="." unique_id=873021202]
 
-[node name="Killzone" parent="Killzones" unique_id=1095052439 instance=ExtResource("10_bpewp")]
+[node name="Killzone" parent="Killzones" unique_id=1095052439 instance=ExtResource("9_yfr00")]
 position = Vector2(0, 400)
 collision_layer = 16
 
-[node name="Killzone2" parent="Killzones" unique_id=435527874 instance=ExtResource("10_bpewp")]
+[node name="Killzone2" parent="Killzones" unique_id=435527874 instance=ExtResource("9_yfr00")]
 position = Vector2(-600, 0)
 rotation = 1.5707964
 collision_layer = 16
 
-[node name="Killzone3" parent="Killzones" unique_id=1327142809 instance=ExtResource("10_bpewp")]
+[node name="Killzone3" parent="Killzones" unique_id=1327142809 instance=ExtResource("9_yfr00")]
 position = Vector2(600, 0)
 rotation = -1.5707964
 collision_layer = 16
@@ -255,3 +247,6 @@ position = Vector2(-94, -79)
 
 [node name="2Respawn" type="Marker2D" parent="Respawns" unique_id=948896740]
 position = Vector2(99, -82)
+
+[node name="Players" type="Node2D" parent="." unique_id=1932380998]
+unique_name_in_owner = true

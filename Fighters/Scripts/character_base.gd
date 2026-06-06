@@ -136,7 +136,7 @@ func _physics_process(delta: float) -> void:
 	if current_state not in [State.DASH]:
 		update_vertical_direction()
 	
-	# Handle X-Axis Movement with Friction & Acceleration
+	# Handle X-Axis Movement with Friction, Air Resistance & Acceleration
 	handle_x_movement(delta)
 	
 	# Handle Y-Axis Movement / Gravity

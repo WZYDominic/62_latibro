@@ -2,19 +2,12 @@
 
 [ext_resource type="Script" uid="uid://bshp0wfaen843" path="res://Fighters/Scripts/Damage.gd" id="1_lkbtf"]
 
-[sub_resource type="Curve" id="Curve_lkbtf"]
-_data = [Vector2(0.19000001, 1), 0.0, 0.0, 0, 0, Vector2(0.715, 0.25842702), 0.0, 0.0, 0, 0]
-point_count = 2
-
 [resource]
 script = ExtResource("1_lkbtf")
 attack_id = "heavyAir"
-hitbox_name = "HitBoxhAir"
 animation = "heavyAir"
 amount = 10.0
 stunTime = 0.3
 knock_x = 50.0
 knock_y = -100.0
-move_x = 0.5
-move_y = SubResource("Curve_lkbtf")
 metadata/_custom_type_script = "uid://bshp0wfaen843"

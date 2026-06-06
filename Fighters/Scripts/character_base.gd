@@ -6,8 +6,9 @@ class_name CharacterBase
 # Movement Stats
 const SPEED: float = 200.0
 const ACCELERATION: float = 5.5
+const AIR_ACCELERATION: float = 5.5
 const FRICTION: float = 6.0
-const AIR_RESISTANCE: float = 1.5
+const AIR_RESISTANCE: float = 6.0
 const JUMP_VELOCITY: float = -400.0
 const ATTACK_MOVEMENT_MULTIPLIER: float = 300.0
 var curr_max_fall_speed: float = MAX_NORMAL_FALL_SPEED
@@ -44,7 +45,6 @@ var recoveries_remain = MAX_RECOVERIES
 var dash_timer = 0.0
 var DASH_TIME = 0.25
 var DASH_SPEED = 1.75
-var facing_direction = 1.0
 const MAX_DASHES = 2
 var dashes_remain = MAX_DASHES
 
@@ -336,18 +336,16 @@ func state_stun(delta):
 		return
 
 func state_attack(delta):
-	velocity += get_gravity() * delta
+	var progress = animation_player.current_animation_position / animation_player.current_animation_length
 	
-	# y-movement
+	# Y-Movement
 	if current_damage.move_y:
-		var progress = animation_player.current_animation_position / animation_player.current_animation_length
 		velocity.y = current_damage.move_y.sample(progress) * JUMP_VELOCITY
 	
-	# x-movement
+	# X-Movement
 	if !current_damage.lock_movement:
 		update_direction()
 	if current_damage.move_x:
-		var progress = animation_player.current_animation_position / animation_player.current_animation_length
 		if direction == 0:
 			curr_facing_direction()
 		direction = direction * current_damage.move_x.sample(progress)
@@ -477,7 +475,7 @@ func handle_x_movement(delta):
 	if is_on_floor():
 		velocity_weight = delta * (ACCELERATION if direction else FRICTION)
 	else:
-		velocity_weight = delta * (ACCELERATION if direction else AIR_RESISTANCE)
+		velocity_weight = delta * (AIR_ACCELERATION if direction else AIR_RESISTANCE)
 	velocity.x = lerp(velocity.x, direction * SPEED, velocity_weight)
 
 func handle_y_movement(delta):

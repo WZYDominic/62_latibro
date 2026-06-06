@@ -7,8 +7,8 @@ class_name CharacterBase
 const SPEED: float = 200.0
 const ACCELERATION: float = 5.5
 const AIR_ACCELERATION: float = 5.5
-const FRICTION: float = 6.0
-const AIR_RESISTANCE: float = 6.0
+const FRICTION: float = 7.0
+const AIR_RESISTANCE: float = 3.0
 const JUMP_VELOCITY: float = -400.0
 const ATTACK_MOVEMENT_MULTIPLIER: float = 300.0
 var curr_max_fall_speed: float = MAX_NORMAL_FALL_SPEED
@@ -44,10 +44,13 @@ var recoveries_remain = MAX_RECOVERIES
 # DASH
 var dash_timer = 0.0
 var DASH_TIME = 0.25
+var DASH_CHAIN_DELAY = 0.15
+var dash_chain_ready = false
 var X_DASH_SPEED = 2.0
 var Y_DASH_SPEED = 2.0
-var X_DASH_DECELERATION = 0.95
-var Y_DASH_DECELERATION = 0.95
+var X_DASH_DECELERATION = 0.96
+var Y_DASH_DECELERATION = 0.96
+var DASH_DOWN_ACCEL = 1.0
 const MAX_DASHES = 2
 var dashes_remain = MAX_DASHES
 
@@ -61,7 +64,7 @@ const DROP_TIME = 0.1
 # Fast Fall
 var is_fast_falling = false
 const MAX_NORMAL_FALL_SPEED = 500.0
-const FAST_FALL_MULTIPLIER = 2.0
+const FAST_FALL_MULTIPLIER = 2.5
 const MAX_FAST_FALL_SPEED = 1000.0
 
 # Player ID
@@ -78,6 +81,7 @@ const MAX_FAST_FALL_SPEED = 1000.0
 var attack_lookup = {}
 var current_damage : Damage
 var damage_accumulate = 0.0
+var attack_facing = 1.0
 
 # Set Spawn/Respawn
 var spawn_location : Vector2
@@ -140,30 +144,45 @@ func _physics_process(delta: float) -> void:
 		update_vertical_direction()
 	
 	# Handle X-Axis Movement with Friction, Air Resistance & Acceleration
-	if current_state not in [State.DASH]:
+	if current_state not in [State.DASH, State.ATTACK]:
 		handle_x_movement(delta)
 	
 	# Handle Y-Axis Movement / Gravity
-	if current_state not in [State.IDLE, State.RUN, State.DASH]:
+	if current_state not in [State.IDLE, State.RUN, State.DASH, State.ATTACK]:
 		handle_y_movement(delta)
 	
 	# Flip Sprites based on Direction
-	if current_state not in [State.ATTACK, State.DASH, State.STUN]:
+	if current_state not in [State.ATTACK, State.STUN]:
 		toggle_flip_sprite()
 
 	# Drop Through Platforms
-	if Input.is_action_just_pressed("down_" + str(player_id)) and is_on_floor():
+	if Input.is_action_just_pressed("down_" + str(player_id)) and is_on_floor() and !is_fast_falling:
 		_drop_through_platform()
 
 	move_and_slide()
 
 # Changing States
 func change_state(new_state):
+	exit_state(current_state)
 	previous_state = current_state
 	current_state = new_state
 	#print("Player " + str(player_id) + " Previous State: " + State.keys()[previous_state])
-	#print("Player " + str(player_id) + " Current State: " + State.keys()[current_state])
+	print("Player " + str(player_id) + " Current State: " + State.keys()[current_state])
 	enter_state(current_state)
+
+# Upon Leaving States
+func exit_state(state):
+	match state:
+		State.FALL:
+			is_fast_falling = false
+			curr_max_fall_speed = MAX_NORMAL_FALL_SPEED
+			set_collision_mask_value(PLATFORM_LAYER, true)
+		State.DASH:
+			hurtbox.monitorable = true
+			hurtbox.visible = true
+			dash_chain_ready = false
+		State.ATTACK:
+			update_direction()
 
 # Upon Entering States
 func enter_state(state):
@@ -190,11 +209,13 @@ func enter_state(state):
 			velocity.x = direction * SPEED * X_DASH_SPEED
 			velocity.y = vertical_direction * SPEED * Y_DASH_SPEED
 			dash_timer = DASH_TIME
+			dash_chain_ready = false
 			animation_player.play("dash")
 		State.STUN:
 			direction = 0.0
 			animation_player.play("stun")
 		State.ATTACK:
+			attack_facing = curr_facing_direction()
 			animation_player.play(current_damage.animation)
 
 # Constantly Update States
@@ -288,7 +309,7 @@ func state_fall(delta):
 
 	# Fast Fall
 	if Input.is_action_pressed("down_" + str(player_id)):
-		velocity += get_gravity() * delta * FAST_FALL_MULTIPLIER
+		velocity += get_gravity() * delta * (FAST_FALL_MULTIPLIER - 1)
 		curr_max_fall_speed = MAX_FAST_FALL_SPEED
 		if !is_fast_falling:
 			is_fast_falling = true
@@ -301,8 +322,6 @@ func state_fall(delta):
 
 	# Landed
 	if is_on_floor():
-		is_fast_falling = false
-		set_collision_mask_value(PLATFORM_LAYER, true)
 		if direction == 0:
 			change_state(State.IDLE)
 		else:
@@ -310,25 +329,37 @@ func state_fall(delta):
 		return
 
 func state_dash(delta):
+	input_attack()
+	
+	if dash_chain_ready and is_on_floor():
+		input_dash()
+	
+	if Input.is_action_just_pressed("jump_" + str(player_id)) and jumps_remain > 0:
+		change_state(State.JUMP)
+		return
+	
+	if Input.is_action_just_pressed("down_" + str(player_id)):
+		velocity.y = 0.0
+		change_state(State.FALL)
+		return
+	
 	velocity.x *= pow(X_DASH_DECELERATION, delta * 60)
 	velocity.y *= pow(Y_DASH_DECELERATION, delta * 60)
 	
 	dash_timer -= delta
 	
+	if dash_timer <= DASH_TIME - DASH_CHAIN_DELAY:
+		dash_chain_ready = true
+	
 	if dash_timer <= 0:
+		update_direction()
 		if is_on_floor():
-			if direction == 0:
-				change_state(State.IDLE)
-			else:
-				change_state(State.RUN)
+			change_state(State.IDLE if direction == 0 else State.RUN)
 		else:
 			change_state(State.FALL)
 		return
 
 func state_stun(delta):
-
-	velocity += get_gravity() * delta
-
 	stun_timer -= delta
 
 	if stun_timer <= 0:
@@ -347,29 +378,25 @@ func state_attack(delta):
 	
 	# Y-Movement
 	if current_damage.move_y:
-		velocity.y = current_damage.move_y.sample(progress) * JUMP_VELOCITY
+		velocity.y = current_damage.move_y.sample(progress) * ATTACK_MOVEMENT_MULTIPLIER
+	else:
+		handle_y_movement(delta)
 	
 	# X-Movement
-	if !current_damage.lock_movement:
-		update_direction()
 	if current_damage.move_x:
-		if direction == 0:
-			curr_facing_direction()
-		direction = direction * current_damage.move_x.sample(progress)
-	
-	#if current_damage.gravity_enabled:
-		#velocity += get_gravity() * delta
-	#else:
-		#velocity.y = current_damage.move_y
-		#
-	#if !current_damage.lock_direction:
-		#update_direction()
-	#velocity.x = direction * SPEED * current_damage.move_x
+		if !current_damage.lock_movement:
+			update_direction()
+			if direction != 0: attack_facing = sign(direction)
+		velocity.x = attack_facing * ATTACK_MOVEMENT_MULTIPLIER * current_damage.move_x.sample(progress)
+	else:
+		if !current_damage.lock_movement:
+			update_direction()
+		handle_x_movement(delta)
 
 # Handle Dashing Input
 func input_dash():
-
 	if Input.is_action_just_pressed("dash_" + str(player_id)):
+		update_direction()
 		if is_on_floor():
 			change_state(State.DASH)
 			return true
@@ -386,6 +413,7 @@ func input_attack(): pass
 func _on_animation_finished(anim_name: String) -> void:
 	
 	if current_state == State.ATTACK:
+		update_direction()
 		if is_on_floor():
 			change_state(State.IDLE if direction == 0 else State.RUN)
 		else:
@@ -453,7 +481,8 @@ func _drop_through_platform():
 	#print("platform toggled")
 	set_collision_mask_value(PLATFORM_LAYER, false)
 	await get_tree().create_timer(DROP_TIME).timeout
-	set_collision_mask_value(PLATFORM_LAYER, true)
+	if !is_fast_falling:
+		set_collision_mask_value(PLATFORM_LAYER, true)
 
 func toggle_flip_sprite():
 	if direction > 0:
@@ -489,16 +518,20 @@ func handle_y_movement(delta):
 	velocity += get_gravity() * delta
 	velocity.y = min(velocity.y, curr_max_fall_speed)
 
-func curr_facing_direction():
-	if sprite.flip_h:
-		direction = -1
-	else:
-		direction = 1
+func curr_facing_direction() -> int:
+	var dir_sign = sign(direction)
+	return dir_sign if dir_sign != 0 else (-1 if sprite.flip_h else 1)
+	#if sprite.flip_h:
+		#direction = -1
+	#else:
+		#direction = 1
 
 func respawn():
+	change_state(State.IDLE)
 	player_died.emit(player_id)
 	global_position = spawn_location
 	sprite.modulate = Color(1,1,1)
 	damage_accumulate = 0.0
 	velocity = Vector2.ZERO
-	change_state(State.IDLE)
+	hitbox.monitoring = false
+	hitbox.visible = false

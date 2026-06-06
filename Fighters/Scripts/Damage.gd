@@ -12,17 +12,6 @@ class_name Damage
 )
 var attack_id : String = "lightNeutral"
 
-# Hitbox Names
-@export_enum(
-	"HitBoxlNeutral",
-	"HitBoxhNeutral",
-	"HitBoxlAir",
-	"HitBoxhAir",
-	"HitBoxlSide",
-	"HitBoxhSide"
-)
-var hitbox_name : String = "HitBoxlNeutral"
-
 # Animation
 @export_enum(
 	"lightNeutral",
@@ -45,8 +34,21 @@ var animation : String = "lightNeutral"
 @export var move_y : Curve
 
 # Attack Properties
-@export var lock_direction : bool
+@export var lock_movement : bool
+
+
 #@export var gravity_enabled : bool
+
+## Hitbox Names
+#@export_enum(
+	#"HitBoxlNeutral",
+	#"HitBoxhNeutral",
+	#"HitBoxlAir",
+	#"HitBoxhAir",
+	#"HitBoxlSide",
+	#"HitBoxhSide"
+#)
+#var hitbox_name : String = "HitBoxlNeutral"
 
 # HitBox Active Frames 
 #@export var active_start : int

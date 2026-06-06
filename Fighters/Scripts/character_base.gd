@@ -9,6 +9,8 @@ const ACCELERATION: float = 5.5
 const FRICTION: float = 6.0
 const AIR_RESISTANCE: float = 1.5
 const JUMP_VELOCITY: float = -400.0
+const ATTACK_MOVEMENT_MULTIPLIER: float = 300.0
+var curr_max_fall_speed: float = MAX_NORMAL_FALL_SPEED
 
 # enum STATE MACHINE
 enum State {
@@ -27,6 +29,7 @@ var previous_state = State.IDLE
 
 # Global Direction Variable
 var direction = 0.0
+var vertical_direction = 0.0
 var velocity_weight = 0.0
 
 # DOUBLE JUMP
@@ -54,9 +57,9 @@ const DROP_TIME = 0.1
 
 # Fast Fall
 var is_fast_falling = false
-const NORMAL_FALL_SPEED = 400.0
-const FAST_FALL_MULTIPLIER = 3.0
-const MAX_FALL_SPEED = 1200.0
+const MAX_NORMAL_FALL_SPEED = 500.0
+const FAST_FALL_MULTIPLIER = 2.0
+const MAX_FAST_FALL_SPEED = 1000.0
 
 # Player ID
 @export var player_id = 1
@@ -115,27 +118,34 @@ func _ready():
 
 # MAIN LOOP
 func _physics_process(delta: float) -> void:
-	match current_state:
-		State.IDLE:
-			state_idle(delta)
-		State.RUN:
-			state_run(delta)
-		State.JUMP:
-			state_jump(delta)
-		State.FALL:
-			state_fall(delta)
-		State.DASH:
-			state_dash(delta)
-		State.STUN:
-			state_stun(delta)
-		State.ATTACK:
-			state_attack(delta)
 	
-	# Handle X-Axis Movement with Friction & Acceleration
+	# === Matches Current Player State ===
+	match current_state:
+		State.IDLE: state_idle(delta)
+		State.RUN: state_run(delta)
+		State.JUMP: state_jump(delta)
+		State.FALL: state_fall(delta)
+		State.DASH: state_dash(delta)
+		State.STUN: state_stun(delta)
+		State.ATTACK: state_attack(delta)
+	
+	# === Global Function Handlers, Gating which State can call them if needed ===
+	# Updates Input Direction
+	if current_state not in [State.DASH, State.STUN, State.ATTACK]:
+		update_direction()
+	if current_state not in [State.DASH]:
+		update_vertical_direction()
+	
+	# Handle X-Axis Movement with Friction, Air Resistance & Acceleration
 	handle_x_movement(delta)
 	
+	# Handle Y-Axis Movement / Gravity
+	if current_state not in [State.IDLE, State.RUN, State.DASH]:
+		handle_y_movement(delta)
+	
 	# Flip Sprites based on Direction
-	toggle_flip_sprite()
+	if current_state not in [State.ATTACK, State.DASH, State.STUN]:
+		toggle_flip_sprite()
 
 	# Drop Through Platforms
 	if Input.is_action_just_pressed("down_" + str(player_id)) and is_on_floor():
@@ -147,8 +157,8 @@ func _physics_process(delta: float) -> void:
 func change_state(new_state):
 	previous_state = current_state
 	current_state = new_state
-	print("Player " + str(player_id) + " Previous State: " + State.keys()[previous_state])
-	print("Player " + str(player_id) + " Current State: " + State.keys()[current_state])
+	#print("Player " + str(player_id) + " Previous State: " + State.keys()[previous_state])
+	#print("Player " + str(player_id) + " Current State: " + State.keys()[current_state])
 	enter_state(current_state)
 
 # Upon Entering States
@@ -171,8 +181,10 @@ func enter_state(state):
 		State.FALL:
 			animation_player.play("fall")
 		State.DASH:
-			if previous_state == State.JUMP or previous_state == State.FALL:
+			if !is_on_floor():
 				dashes_remain -= 1
+			velocity.x = direction * SPEED * DASH_SPEED
+			velocity.y = vertical_direction * SPEED * DASH_SPEED
 			dash_timer = DASH_TIME
 			animation_player.play("dash")
 		State.STUN:
@@ -200,10 +212,7 @@ func state_idle(delta):
 	if !is_on_floor():
 		change_state(State.FALL)
 		return
-
-	# Updates Input Direction
-	update_direction()
-	
+		
 	# Start Running
 	if direction != 0:
 		change_state(State.RUN)
@@ -227,8 +236,6 @@ func state_run(delta):
 	if !is_on_floor():
 		change_state(State.FALL)
 		return
-
-	update_direction()
 
 	# Stop Running
 	if direction == 0:
@@ -256,15 +263,10 @@ func state_jump(delta):
 		change_state(State.FALL)
 		return
 
-	# Gravity
-	velocity += get_gravity() * delta
-
 	# Start Falling
 	if velocity.y > 0:
 		change_state(State.FALL)
 		return
-
-	update_direction()
 
 func state_fall(delta):
 	# Attack Input
@@ -283,7 +285,7 @@ func state_fall(delta):
 	# Fast Fall
 	if Input.is_action_pressed("down_" + str(player_id)):
 		velocity += get_gravity() * delta * FAST_FALL_MULTIPLIER
-		velocity.y = min(velocity.y, MAX_FALL_SPEED)
+		curr_max_fall_speed = MAX_FAST_FALL_SPEED
 		if !is_fast_falling:
 			is_fast_falling = true
 			set_collision_mask_value(PLATFORM_LAYER, false)
@@ -291,10 +293,7 @@ func state_fall(delta):
 		if is_fast_falling:
 			is_fast_falling = false
 			set_collision_mask_value(PLATFORM_LAYER, true)
-			velocity.y = min(velocity.y, NORMAL_FALL_SPEED)
-		velocity += get_gravity() * delta
-
-	update_direction()
+			curr_max_fall_speed = MAX_NORMAL_FALL_SPEED
 
 	# Landed
 	if is_on_floor():
@@ -307,8 +306,6 @@ func state_fall(delta):
 		return
 
 func state_dash(delta):
-	velocity.x = direction * SPEED * DASH_SPEED
-
 	dash_timer -= delta
 
 	if dash_timer <= 0:
@@ -347,13 +344,13 @@ func state_attack(delta):
 		velocity.y = current_damage.move_y.sample(progress) * JUMP_VELOCITY
 	
 	# x-movement
-	if !current_damage.lock_direction:
+	if !current_damage.lock_movement:
 		update_direction()
 	if current_damage.move_x:
 		var progress = animation_player.current_animation_position / animation_player.current_animation_length
+		if direction == 0:
+			curr_facing_direction()
 		direction = direction * current_damage.move_x.sample(progress)
-	#else:
-		#velocity.x = 0.0
 	
 	#if current_damage.gravity_enabled:
 		#velocity += get_gravity() * delta
@@ -368,7 +365,6 @@ func state_attack(delta):
 func input_dash():
 
 	if Input.is_action_just_pressed("dash_" + str(player_id)):
-		#if current_state != State.DASH and current_state != State.STUN:
 		if is_on_floor():
 			change_state(State.DASH)
 			return true
@@ -455,10 +451,6 @@ func _drop_through_platform():
 	set_collision_mask_value(PLATFORM_LAYER, true)
 
 func toggle_flip_sprite():
-	# Prevents flipping sprites in Attacks & Dash
-	if current_state in [State.ATTACK, State.DASH, State.STUN]:
-		return
-
 	if direction > 0:
 		sprite.flip_h = false
 		hurtbox.scale.x = 1
@@ -475,6 +467,12 @@ func update_direction():
 		"right_" + str(player_id)
 	)
 
+func update_vertical_direction():
+	vertical_direction = Input.get_axis(
+		"jump_" + str(player_id),
+		"down_" + str(player_id)
+	)
+
 func handle_x_movement(delta):
 	if is_on_floor():
 		velocity_weight = delta * (ACCELERATION if direction else FRICTION)
@@ -482,14 +480,15 @@ func handle_x_movement(delta):
 		velocity_weight = delta * (ACCELERATION if direction else AIR_RESISTANCE)
 	velocity.x = lerp(velocity.x, direction * SPEED, velocity_weight)
 
+func handle_y_movement(delta):
+	velocity += get_gravity() * delta
+	velocity.y = min(velocity.y, curr_max_fall_speed)
+
 func curr_facing_direction():
-	if direction != 0:
-		facing_direction = direction
+	if sprite.flip_h:
+		direction = -1
 	else:
-		if sprite.flip_h:
-			facing_direction = -1
-		else:
-			facing_direction = 1
+		direction = 1
 
 func respawn():
 	player_died.emit(player_id)

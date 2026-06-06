@@ -344,15 +344,13 @@ func state_attack(delta):
 		velocity.y = current_damage.move_y.sample(progress) * JUMP_VELOCITY
 	
 	# x-movement
-	if !current_damage.lock_direction:
+	if !current_damage.lock_movement:
 		update_direction()
 	if current_damage.move_x:
 		var progress = animation_player.current_animation_position / animation_player.current_animation_length
 		if direction == 0:
 			curr_facing_direction()
 		direction = direction * current_damage.move_x.sample(progress)
-	#else:
-		#velocity.x = 0.0
 	
 	#if current_damage.gravity_enabled:
 		#velocity += get_gravity() * delta

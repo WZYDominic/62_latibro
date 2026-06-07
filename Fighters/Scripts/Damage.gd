@@ -28,6 +28,7 @@ var animation : String = "lightNeutral"
 @export var stunTime : float # Stun Duration
 @export var knock_x : float # Knockback along X
 @export var knock_y : float # Knockback along Y
+@export var knock_scaling: float = 1.0 # 0.0 -> fixed, 1.0 -> full scaling, >1.0 -> extra scaling 
 
 # Movement of Attacker
 @export var move_x : Curve

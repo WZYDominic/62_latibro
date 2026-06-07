@@ -8,5 +8,4 @@ amount = 5.0
 stunTime = 0.1
 knock_x = 20.0
 knock_y = -10.0
-lock_movement = true
 metadata/_custom_type_script = "uid://bshp0wfaen843"

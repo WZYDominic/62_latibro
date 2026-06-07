@@ -2,6 +2,10 @@
 
 [ext_resource type="Script" uid="uid://bshp0wfaen843" path="res://Fighters/Scripts/Damage.gd" id="1_lkbtf"]
 
+[sub_resource type="Curve" id="Curve_lkbtf"]
+_data = [Vector2(0.24, 1), 0.0, -1.5885316, 0, 0, Vector2(0.40999997, 0.59550565), 0.0, 0.0, 0, 0, Vector2(0.635, 0.10112369), -1.5885316, 0.0, 0, 0]
+point_count = 3
+
 [resource]
 script = ExtResource("1_lkbtf")
 attack_id = "heavyAir"
@@ -10,4 +14,6 @@ amount = 10.0
 stunTime = 0.3
 knock_x = 50.0
 knock_y = -100.0
+move_y = SubResource("Curve_lkbtf")
+lock_movement = true
 metadata/_custom_type_script = "uid://bshp0wfaen843"

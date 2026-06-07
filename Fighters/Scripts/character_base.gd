@@ -144,7 +144,7 @@ func _physics_process(delta: float) -> void:
 		update_vertical_direction()
 	
 	# Handle X-Axis Movement with Friction, Air Resistance & Acceleration
-	if current_state not in [State.DASH, State.ATTACK]:
+	if current_state not in [State.DASH, State.ATTACK, State.STUN]:
 		handle_x_movement(delta)
 	
 	# Handle Y-Axis Movement / Gravity
@@ -212,7 +212,6 @@ func enter_state(state):
 			dash_chain_ready = false
 			animation_player.play("dash")
 		State.STUN:
-			direction = 0.0
 			animation_player.play("stun")
 		State.ATTACK:
 			attack_facing = curr_facing_direction()
@@ -378,7 +377,7 @@ func state_attack(delta):
 	
 	# Y-Movement
 	if current_damage.move_y:
-		velocity.y = current_damage.move_y.sample(progress) * ATTACK_MOVEMENT_MULTIPLIER
+		velocity.y = -1 * ATTACK_MOVEMENT_MULTIPLIER * current_damage.move_y.sample(progress)
 	else:
 		handle_y_movement(delta)
 	
@@ -446,13 +445,16 @@ func take_damage(damage : Damage, attacker_x: float = 0.0):
 	# Adjust point of skew change
 	var exponential_curve = pow(damage_ratio, 2.5)
 	# Scale Overall Knockback
-	var knockback_multiplier = 1.0 + (exponential_curve * 10.0)
+	var knockback_multiplier = 1.0 + (exponential_curve * 10.0 * damage.knock_scaling)
 
-	var base_knock_x = damage.knock_x
-	var base_knock_y = damage.knock_y
+	velocity.x = push_direction * damage.knock_x * knockback_multiplier
+	velocity.y = damage.knock_y * knockback_multiplier
 
-	velocity.x = push_direction * base_knock_x * knockback_multiplier
-	velocity.y = base_knock_y * knockback_multiplier
+	#var base_knock_x = damage.knock_x
+	#var base_knock_y = damage.knock_y
+	
+	#velocity.x = push_direction * base_knock_x * knockback_multiplier
+	#velocity.y = base_knock_y * knockback_multiplier
 	
 	#hitbox.get_node("CollisionPolygon2D").set_deferred("disabled", true)
 	#for hitbox in hitboxes.values():

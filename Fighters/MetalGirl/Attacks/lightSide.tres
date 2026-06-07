@@ -2,6 +2,10 @@
 
 [ext_resource type="Script" uid="uid://bshp0wfaen843" path="res://Fighters/Scripts/Damage.gd" id="1_7c653"]
 
+[sub_resource type="Curve" id="Curve_7c653"]
+_data = [Vector2(0.26366562, 0.6716321), 0.0, 0.0, 0, 0, Vector2(0.5723472, 0.5032383), 0.0, 0.0, 0, 0, Vector2(0.7299035, 0.38536263), 0.0, 0.0, 0, 0]
+point_count = 3
+
 [resource]
 script = ExtResource("1_7c653")
 attack_id = "lightSide"
@@ -10,4 +14,6 @@ amount = 3.0
 stunTime = 0.2
 knock_x = 25.0
 knock_y = -15.0
+move_x = SubResource("Curve_7c653")
+lock_movement = true
 metadata/_custom_type_script = "uid://bshp0wfaen843"

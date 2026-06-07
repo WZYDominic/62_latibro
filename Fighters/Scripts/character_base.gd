@@ -205,6 +205,8 @@ func enter_state(state):
 			animation_player.play("fall")
 		State.DASH:
 			if !is_on_floor():
+				hurtbox.monitorable = false
+				hurtbox.visible = false
 				dashes_remain -= 1
 			velocity.x = direction * SPEED * X_DASH_SPEED
 			velocity.y = vertical_direction * SPEED * Y_DASH_SPEED

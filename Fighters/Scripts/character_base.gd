@@ -170,7 +170,7 @@ func _physics_process(delta: float) -> void:
 		handle_y_movement(delta)
 	
 	# Flip Sprites based on Direction
-	if current_state not in [State.ATTACK, State.STUN]:
+	if current_state not in [State.ATTACK, State.STUN, State.DASH]:
 		toggle_flip_sprite()
 
 	# Drop Through Platforms
@@ -223,6 +223,8 @@ func enter_state(state):
 		State.FALL:
 			animation_player.play("fall")
 		State.DASH:
+			update_direction()
+			toggle_flip_sprite()
 			if !is_on_floor():
 				hurtbox.monitorable = false
 				hurtbox.visible = false
@@ -439,7 +441,6 @@ func input_dash():
 	#if Input.is_action_just_pressed("dash_" + str(player_id)):
 	if is_buffered("dash_"):
 		consume_buffer("dash_")
-		update_direction()
 		change_state(State.DASH)
 		return true
 		#if is_on_floor():

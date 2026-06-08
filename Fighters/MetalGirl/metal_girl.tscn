@@ -67,6 +67,7 @@ tracks/3/keys = {
 [sub_resource type="Animation" id="Animation_pgrmw"]
 resource_name = "dash"
 length = 0.25000834
+loop_mode = 1
 step = 0.083333336
 tracks/0/type = "value"
 tracks/0/imported = false

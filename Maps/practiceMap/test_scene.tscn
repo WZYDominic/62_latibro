@@ -82,6 +82,14 @@ offset_right = 786.0
 offset_bottom = 333.0
 color = Color(0.15294118, 0, 0.49803922, 1)
 
+[node name="ColorRect4" type="ColorRect" parent="Control" unique_id=988640622]
+layout_mode = 0
+offset_left = -934.0
+offset_top = -711.0
+offset_right = 1240.0
+offset_bottom = 36.0
+color = Color(0.3779188, 0.37791887, 0.37791884, 1)
+
 [node name="ColorRect2" type="ColorRect" parent="Control" unique_id=88526029]
 layout_mode = 0
 offset_left = -561.0

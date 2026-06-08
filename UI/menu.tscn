@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://domhd05gjdlgp" path="res://UI/Scripts/options.gd" id="1_158mb"]
 [ext_resource type="Script" uid="uid://dpksums6xdtki" path="res://UI/Scripts/video.gd" id="1_cayip"]
+[ext_resource type="FontFile" uid="uid://drlwx6tttn50y" path="res://UI/Fonts/PixelOperator8-Bold.ttf" id="1_dhncy"]
 [ext_resource type="Script" uid="uid://craufw37wpl17" path="res://UI/Scripts/play.gd" id="1_wbdvm"]
 [ext_resource type="Script" uid="uid://ciecnaq5t8n3t" path="res://UI/Scripts/audio.gd" id="2_158mb"]
 [ext_resource type="Script" uid="uid://dctoccvncdo3d" path="res://UI/Scripts/quit.gd" id="2_wwsa2"]
@@ -31,17 +32,23 @@ grow_vertical = 2
 
 [node name="Play" type="Button" parent="CanvasLayer/MainMenu" unique_id=752005742]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("1_dhncy")
+theme_override_font_sizes/font_size = 20
 text = "Play"
 script = ExtResource("1_wbdvm")
 metadata/_edit_lock_ = true
 
 [node name="Options" type="Button" parent="CanvasLayer/MainMenu" unique_id=388352815]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("1_dhncy")
+theme_override_font_sizes/font_size = 20
 text = "Options"
 script = ExtResource("1_158mb")
 
 [node name="Quit" type="Button" parent="CanvasLayer/MainMenu" unique_id=865804904]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("1_dhncy")
+theme_override_font_sizes/font_size = 20
 text = "Quit"
 script = ExtResource("2_wwsa2")
 

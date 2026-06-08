@@ -27,8 +27,29 @@ anchor_bottom = 1.0
 offset_top = -31.0
 offset_right = 45.0
 grow_vertical = 0
+theme_override_fonts/font = ExtResource("2_hhfm1")
+theme_override_font_sizes/font_size = 20
 text = "Back
 "
+
+[node name="SelectedMap" type="PanelContainer" parent="." unique_id=208206301]
+layout_mode = 1
+offset_top = 25.0
+offset_right = 40.0
+offset_bottom = 65.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SelectedMap" unique_id=1940823928]
+layout_mode = 2
+
+[node name="MapNameLabel" type="Label" parent="SelectedMap/VBoxContainer" unique_id=2090545055]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_hhfm1")
+
+[node name="MapPreview" type="TextureRect" parent="SelectedMap/VBoxContainer" unique_id=1866000205]
+custom_minimum_size = Vector2(160, 90)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=412632388]
 layout_mode = 1
@@ -142,6 +163,8 @@ metadata/_edit_use_anchors_ = true
 
 [node name="Fight" type="Button" parent="VBoxContainer" unique_id=1855997960]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_hhfm1")
+theme_override_font_sizes/font_size = 20
 text = "Fight"
 
 [connection signal="pressed" from="Back" to="." method="_on_back_pressed"]

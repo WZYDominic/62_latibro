@@ -5,6 +5,12 @@ var map_select_scene: String = "res://UI/map_selection.tscn"
 var match_start: bool = false
 
 var chosen_map_scene: PackedScene
+var passed_background: Texture2D
+var passed_map_thumbnail: Texture2D  
+var passed_map_name: String = ""
+
+@onready var map_preview: TextureRect = $SelectedMap/VBoxContainer/MapPreview
+@onready var map_name_label: Label = $SelectedMap/VBoxContainer/MapNameLabel
 
 var p1_fighter: PackedScene
 var p2_fighter: PackedScene
@@ -14,6 +20,14 @@ var p2_fighter: PackedScene
 @onready var p2CGhighlight: ReferenceRect = $VBoxContainer/HBoxContainer/p2/p2CrystalGuy/Highlight
 
 func _ready() -> void:
+	if passed_map_thumbnail:
+		map_preview.texture = passed_background
+	
+	if passed_map_thumbnail:
+		map_preview.texture = passed_map_thumbnail
+	if passed_map_name != "":
+		map_name_label.text = passed_map_name
+	
 	p1MGhighlight.hide()
 	p1CGhighlight.hide()
 	p2MGhighlight.hide()

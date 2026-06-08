@@ -6,15 +6,15 @@
 
 [sub_resource type="Curve" id="Curve_j4a4j"]
 _limits = [-1.0, 1.0, 0.0, 1.0]
-_data = [Vector2(0.17041801, -0.02720213), 0.0, 0.0, 0, 0]
+_data = [Vector2(0.19093539, -0.017966151), 0.0, 0.0, 0, 0]
 point_count = 1
 
 [resource]
 script = ExtResource("1_ysqv6")
 attack_id = "lightAir"
 animation = "lightAir"
-amount = 3.0
-stunTime = 0.1
+amount = 4.0
+stunTime = 0.3
 knock_x = 20.0
 knock_y = 50.0
 move_x = SubResource("Curve_ysqv6")

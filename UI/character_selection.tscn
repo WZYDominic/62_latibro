@@ -41,6 +41,11 @@ offset_bottom = 65.0
 [node name="VBoxContainer" type="VBoxContainer" parent="SelectedMap" unique_id=1940823928]
 layout_mode = 2
 
+[node name="Label" type="Label" parent="SelectedMap/VBoxContainer" unique_id=482672106]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_hhfm1")
+text = "Map Selected:"
+
 [node name="MapNameLabel" type="Label" parent="SelectedMap/VBoxContainer" unique_id=2090545055]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_hhfm1")

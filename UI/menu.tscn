@@ -4,10 +4,13 @@
 [ext_resource type="Script" uid="uid://dpksums6xdtki" path="res://UI/Scripts/video.gd" id="1_cayip"]
 [ext_resource type="FontFile" uid="uid://drlwx6tttn50y" path="res://UI/Fonts/PixelOperator8-Bold.ttf" id="1_dhncy"]
 [ext_resource type="Script" uid="uid://craufw37wpl17" path="res://UI/Scripts/play.gd" id="1_wbdvm"]
+[ext_resource type="Theme" uid="uid://dnx5imm1q5fdt" path="res://UI/Fonts/button1.tres" id="2_1qvof"]
 [ext_resource type="Script" uid="uid://ciecnaq5t8n3t" path="res://UI/Scripts/audio.gd" id="2_158mb"]
 [ext_resource type="Script" uid="uid://dctoccvncdo3d" path="res://UI/Scripts/quit.gd" id="2_wwsa2"]
 [ext_resource type="PackedScene" uid="uid://buixmcurr0hsg" path="res://UI/action_button.tscn" id="3_wwsa2"]
 [ext_resource type="Script" uid="uid://b6ninueirc6pd" path="res://UI/Scripts/back.gd" id="4_jsrd8"]
+[ext_resource type="FontFile" uid="uid://doucxa74w161n" path="res://UI/Fonts/PixelOperator8.ttf" id="6_cvc1e"]
+[ext_resource type="Theme" uid="uid://c6dmvka1fx8a8" path="res://UI/Fonts/normal_text.tres" id="10_wcfn6"]
 
 [sub_resource type="Theme" id="Theme_jsrd8"]
 default_font_size = 25
@@ -27,7 +30,7 @@ offset_right = 166.0
 offset_bottom = 207.0
 grow_horizontal = 2
 theme_override_fonts/font = ExtResource("1_dhncy")
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 40
 text = "Out of Orbit"
 horizontal_alignment = 1
 
@@ -47,6 +50,7 @@ grow_vertical = 2
 
 [node name="Play" type="Button" parent="CanvasLayer/MainMenu" unique_id=752005742]
 layout_mode = 2
+theme = ExtResource("2_1qvof")
 theme_override_fonts/font = ExtResource("1_dhncy")
 theme_override_font_sizes/font_size = 20
 text = "Play"
@@ -55,6 +59,7 @@ metadata/_edit_lock_ = true
 
 [node name="Options" type="Button" parent="CanvasLayer/MainMenu" unique_id=388352815]
 layout_mode = 2
+theme = ExtResource("2_1qvof")
 theme_override_fonts/font = ExtResource("1_dhncy")
 theme_override_font_sizes/font_size = 20
 text = "Options"
@@ -62,6 +67,7 @@ script = ExtResource("1_158mb")
 
 [node name="Quit" type="Button" parent="CanvasLayer/MainMenu" unique_id=865804904]
 layout_mode = 2
+theme = ExtResource("2_1qvof")
 theme_override_fonts/font = ExtResource("1_dhncy")
 theme_override_font_sizes/font_size = 20
 text = "Quit"
@@ -76,6 +82,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_jsrd8")
+theme_override_fonts/font = ExtResource("1_dhncy")
+theme_override_font_sizes/font_size = 24
 current_tab = 0
 
 [node name="Video" type="TabBar" parent="CanvasLayer/Settings" unique_id=888853604]
@@ -83,56 +91,72 @@ layout_mode = 2
 script = ExtResource("1_cayip")
 metadata/_tab_index = 0
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Settings/Video" unique_id=1119460527]
+[node name="Back" type="Button" parent="CanvasLayer/Settings/Video" unique_id=1503582759]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -43.0
+offset_right = 66.0
+grow_vertical = 0
+theme = ExtResource("2_1qvof")
+text = "Back"
+script = ExtResource("4_jsrd8")
+
+[node name="GridContainer" type="GridContainer" parent="CanvasLayer/Settings/Video" unique_id=1005988358]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -56.5
-offset_right = 20.0
-offset_bottom = 56.5
+offset_left = -143.0
+offset_top = -38.5
+offset_right = 143.0
+offset_bottom = 38.5
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/h_separation = 11
+theme_override_constants/v_separation = 24
+columns = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Settings/Video/HBoxContainer" unique_id=1314197917]
-layout_mode = 2
-
-[node name="Fullscreen" type="Label" parent="CanvasLayer/Settings/Video/HBoxContainer/VBoxContainer" unique_id=2026193169]
+[node name="FullscreenLabel" type="Label" parent="CanvasLayer/Settings/Video/GridContainer" unique_id=2026193169]
 layout_mode = 2
 size_flags_vertical = 7
+theme_override_fonts/font = ExtResource("6_cvc1e")
+theme_override_font_sizes/font_size = 20
 text = "Fullscreen"
 
-[node name="Borderless" type="Label" parent="CanvasLayer/Settings/Video/HBoxContainer/VBoxContainer" unique_id=920085890]
+[node name="Fullscreen" type="CheckBox" parent="CanvasLayer/Settings/Video/GridContainer" unique_id=1228072235]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 7
+
+[node name="BorderlessLabel" type="Label" parent="CanvasLayer/Settings/Video/GridContainer" unique_id=920085890]
+layout_mode = 2
+size_flags_vertical = 7
+theme_override_fonts/font = ExtResource("6_cvc1e")
+theme_override_font_sizes/font_size = 20
 text = "Borderless"
 
-[node name="Vsync" type="Label" parent="CanvasLayer/Settings/Video/HBoxContainer/VBoxContainer" unique_id=1240377717]
+[node name="Borderless" type="CheckBox" parent="CanvasLayer/Settings/Video/GridContainer" unique_id=1090498867]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 7
+
+[node name="VsyncLabel" type="Label" parent="CanvasLayer/Settings/Video/GridContainer" unique_id=1240377717]
+layout_mode = 2
+size_flags_vertical = 7
+theme_override_fonts/font = ExtResource("6_cvc1e")
+theme_override_font_sizes/font_size = 20
 text = "Vsync"
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer/Settings/Video/HBoxContainer" unique_id=1111216665]
-layout_mode = 2
-
-[node name="Fullscreen" type="CheckBox" parent="CanvasLayer/Settings/Video/HBoxContainer/VBoxContainer2" unique_id=1228072235]
+[node name="Vsync" type="OptionButton" parent="CanvasLayer/Settings/Video/GridContainer" unique_id=2111062965]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 7
-
-[node name="Borderless" type="CheckBox" parent="CanvasLayer/Settings/Video/HBoxContainer/VBoxContainer2" unique_id=1090498867]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_vertical = 7
-
-[node name="Vsync" type="OptionButton" parent="CanvasLayer/Settings/Video/HBoxContainer/VBoxContainer2" unique_id=2111062965]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_vertical = 7
-theme_override_font_sizes/font_size = 15
+theme_override_fonts/font = ExtResource("6_cvc1e")
+theme_override_font_sizes/font_size = 12
 selected = 1
 item_count = 4
 popup/item_0/text = "Disable"
@@ -144,77 +168,11 @@ popup/item_2/id = 2
 popup/item_3/text = "Mailbox"
 popup/item_3/id = 3
 
-[node name="Back" type="Button" parent="CanvasLayer/Settings/Video" unique_id=1503582759]
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_top = -43.0
-offset_right = 66.0
-grow_vertical = 0
-text = "Back"
-script = ExtResource("4_jsrd8")
-
 [node name="Audio" type="TabBar" parent="CanvasLayer/Settings" unique_id=1543802258]
 visible = false
 layout_mode = 2
 script = ExtResource("2_158mb")
 metadata/_tab_index = 1
-
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Settings/Audio" unique_id=1161995006]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -48.5
-offset_top = -56.5
-offset_right = 48.5
-offset_bottom = 56.5
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Settings/Audio/HBoxContainer" unique_id=1103413851]
-layout_mode = 2
-
-[node name="Master" type="Label" parent="CanvasLayer/Settings/Audio/HBoxContainer/VBoxContainer" unique_id=1922841283]
-layout_mode = 2
-text = "Master"
-
-[node name="Music" type="Label" parent="CanvasLayer/Settings/Audio/HBoxContainer/VBoxContainer" unique_id=1227891682]
-layout_mode = 2
-text = "Music"
-
-[node name="SFX" type="Label" parent="CanvasLayer/Settings/Audio/HBoxContainer/VBoxContainer" unique_id=1086819283]
-layout_mode = 2
-text = "SFX"
-
-[node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer/Settings/Audio/HBoxContainer" unique_id=668586125]
-layout_mode = 2
-
-[node name="Master" type="HSlider" parent="CanvasLayer/Settings/Audio/HBoxContainer/VBoxContainer2" unique_id=449368205]
-unique_name_in_owner = true
-clip_contents = true
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 2
-size_flags_vertical = 6
-max_value = 1.0
-step = 0.05
-
-[node name="Music" type="HSlider" parent="CanvasLayer/Settings/Audio/HBoxContainer/VBoxContainer2" unique_id=2030586584]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_vertical = 6
-max_value = 1.0
-step = 0.05
-
-[node name="SFX" type="HSlider" parent="CanvasLayer/Settings/Audio/HBoxContainer/VBoxContainer2" unique_id=1963884121]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_vertical = 6
-max_value = 1.0
-step = 0.05
 
 [node name="Back" type="Button" parent="CanvasLayer/Settings/Audio" unique_id=1632717138]
 layout_mode = 1
@@ -224,8 +182,67 @@ anchor_bottom = 1.0
 offset_top = -43.0
 offset_right = 66.0
 grow_vertical = 0
+theme = ExtResource("2_1qvof")
 text = "Back"
 script = ExtResource("4_jsrd8")
+
+[node name="GridContainer" type="GridContainer" parent="CanvasLayer/Settings/Audio" unique_id=1808867341]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -94.5
+offset_top = -56.5
+offset_right = 94.5
+offset_bottom = 56.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 15
+columns = 2
+
+[node name="MasterLabel" type="Label" parent="CanvasLayer/Settings/Audio/GridContainer" unique_id=1922841283]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_cvc1e")
+theme_override_font_sizes/font_size = 20
+text = "Master"
+
+[node name="Master" type="HSlider" parent="CanvasLayer/Settings/Audio/GridContainer" unique_id=449368205]
+unique_name_in_owner = true
+clip_contents = true
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_vertical = 6
+max_value = 1.0
+step = 0.05
+
+[node name="MusicLabel" type="Label" parent="CanvasLayer/Settings/Audio/GridContainer" unique_id=1227891682]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_cvc1e")
+theme_override_font_sizes/font_size = 20
+text = "Music"
+
+[node name="Music" type="HSlider" parent="CanvasLayer/Settings/Audio/GridContainer" unique_id=2030586584]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 6
+max_value = 1.0
+step = 0.05
+
+[node name="SFXLabel" type="Label" parent="CanvasLayer/Settings/Audio/GridContainer" unique_id=1086819283]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_cvc1e")
+theme_override_font_sizes/font_size = 20
+text = "SFX"
+
+[node name="SFX" type="HSlider" parent="CanvasLayer/Settings/Audio/GridContainer" unique_id=1963884121]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 6
+max_value = 1.0
+step = 0.05
 
 [node name="Controls" type="TabBar" parent="CanvasLayer/Settings" unique_id=617880021]
 visible = false
@@ -245,175 +262,203 @@ offset_right = 41.0
 offset_bottom = 76.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 200
+theme_override_constants/separation = 150
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Settings/Controls/HBoxContainer" unique_id=798030252]
 layout_mode = 2
+theme_override_constants/separation = 20
 
 [node name="PlayerLabel" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer" unique_id=118093382]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("1_dhncy")
+theme_override_font_sizes/font_size = 24
 text = "Player 1"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer" unique_id=920076104]
+[node name="GridContainer" type="GridContainer" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer" unique_id=753045138]
 layout_mode = 2
+theme_override_constants/v_separation = 10
+columns = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=710266564]
-layout_mode = 2
-
-[node name="Jump" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=54358103]
+[node name="JumpLabel" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/GridContainer" unique_id=54358103]
 layout_mode = 2
 size_flags_vertical = 6
+theme = ExtResource("10_wcfn6")
+theme_override_fonts/font = ExtResource("6_cvc1e")
+theme_override_font_sizes/font_size = 20
 text = "Jump"
 
-[node name="Down" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=803488826]
+[node name="Jump" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/GridContainer" unique_id=1117502991 instance=ExtResource("3_wwsa2")]
+layout_mode = 2
+size_flags_vertical = 7
+theme = ExtResource("2_1qvof")
+
+[node name="DownLabel" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/GridContainer" unique_id=803488826]
 layout_mode = 2
 size_flags_vertical = 6
+theme = ExtResource("10_wcfn6")
 text = "Down"
 
-[node name="Left" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1890383203]
-layout_mode = 2
-size_flags_vertical = 6
-text = "Left"
-
-[node name="Right" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=701101853]
-layout_mode = 2
-size_flags_vertical = 6
-text = "Right"
-
-[node name="LightAttack" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=954978006]
-layout_mode = 2
-size_flags_vertical = 6
-text = "Light Attack"
-
-[node name="HeavyAttack" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1861734261]
-layout_mode = 2
-size_flags_vertical = 6
-text = "Heavy Attack"
-
-[node name="Dash_Parry" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1427954518]
-layout_mode = 2
-text = "Dash/Parry"
-
-[node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1392728479]
-layout_mode = 2
-
-[node name="Jump" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1117502991 instance=ExtResource("3_wwsa2")]
+[node name="Down" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/GridContainer" unique_id=1042691870 instance=ExtResource("3_wwsa2")]
 layout_mode = 2
 size_flags_vertical = 7
-
-[node name="Down" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1042691870 instance=ExtResource("3_wwsa2")]
-layout_mode = 2
-size_flags_vertical = 7
+theme = ExtResource("2_1qvof")
 action = "down_1"
 
-[node name="Left" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1258386143 instance=ExtResource("3_wwsa2")]
+[node name="LeftLabel" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/GridContainer" unique_id=1890383203]
+layout_mode = 2
+size_flags_vertical = 6
+theme = ExtResource("10_wcfn6")
+text = "Left"
+
+[node name="Left" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/GridContainer" unique_id=1258386143 instance=ExtResource("3_wwsa2")]
 layout_mode = 2
 size_flags_vertical = 7
+theme = ExtResource("2_1qvof")
 action = "left_1"
 
-[node name="Right" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1374522992 instance=ExtResource("3_wwsa2")]
+[node name="RightLabel" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/GridContainer" unique_id=701101853]
+layout_mode = 2
+size_flags_vertical = 6
+theme = ExtResource("10_wcfn6")
+text = "Right"
+
+[node name="Right" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/GridContainer" unique_id=1374522992 instance=ExtResource("3_wwsa2")]
 layout_mode = 2
 size_flags_vertical = 7
+theme = ExtResource("2_1qvof")
 action = "right_1"
 
-[node name="Light" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1042614227 instance=ExtResource("3_wwsa2")]
+[node name="LightAttackLabel" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/GridContainer" unique_id=954978006]
+layout_mode = 2
+size_flags_vertical = 6
+theme = ExtResource("10_wcfn6")
+text = "Light Attack"
+
+[node name="Light" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/GridContainer" unique_id=1042614227 instance=ExtResource("3_wwsa2")]
 layout_mode = 2
 size_flags_vertical = 7
+theme = ExtResource("2_1qvof")
 action = "lightAttack_1"
 
-[node name="Heavy" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1080780580 instance=ExtResource("3_wwsa2")]
+[node name="HeavyAttackLabel" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/GridContainer" unique_id=1861734261]
+layout_mode = 2
+size_flags_vertical = 6
+theme = ExtResource("10_wcfn6")
+text = "Heavy Attack"
+
+[node name="Heavy" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/GridContainer" unique_id=1080780580 instance=ExtResource("3_wwsa2")]
 layout_mode = 2
 size_flags_vertical = 7
+theme = ExtResource("2_1qvof")
 action = "heavyAttack_1"
 
-[node name="Dash_Parry" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1231230941 instance=ExtResource("3_wwsa2")]
+[node name="Dash_ParryLabel" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/GridContainer" unique_id=1427954518]
+layout_mode = 2
+theme = ExtResource("10_wcfn6")
+text = "Dash/Parry"
+
+[node name="Dash_Parry" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/GridContainer" unique_id=1231230941 instance=ExtResource("3_wwsa2")]
 layout_mode = 2
 size_flags_vertical = 7
+theme = ExtResource("2_1qvof")
 action = "dash_1"
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer/Settings/Controls/HBoxContainer" unique_id=1470069964]
 layout_mode = 2
+theme_override_constants/separation = 20
 
 [node name="PlayerLabel" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2" unique_id=1065223389]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("1_dhncy")
+theme_override_font_sizes/font_size = 24
 text = "Player 2"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2" unique_id=1751057572]
+[node name="GridContainer" type="GridContainer" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2" unique_id=1013630814]
 layout_mode = 2
+theme_override_constants/v_separation = 10
+columns = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/HBoxContainer" unique_id=7072414]
-layout_mode = 2
-
-[node name="Jump" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer" unique_id=1282564945]
+[node name="JumpLabel" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/GridContainer" unique_id=1282564945]
 layout_mode = 2
 size_flags_vertical = 6
+theme = ExtResource("10_wcfn6")
 text = "Jump"
 
-[node name="Down" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer" unique_id=858716752]
-layout_mode = 2
-size_flags_vertical = 6
-text = "Down"
-
-[node name="Left" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer" unique_id=853233734]
-layout_mode = 2
-size_flags_vertical = 6
-text = "Left"
-
-[node name="Right" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer" unique_id=1498213984]
-layout_mode = 2
-size_flags_vertical = 6
-text = "Right"
-
-[node name="LightAttack" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer" unique_id=1286935826]
-layout_mode = 2
-size_flags_vertical = 6
-text = "Light Attack"
-
-[node name="HeavyAttack" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer" unique_id=2099215051]
-layout_mode = 2
-size_flags_vertical = 6
-text = "Heavy Attack"
-
-[node name="Dash_Parry" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer" unique_id=105624993]
-layout_mode = 2
-text = "Dash/Parry"
-
-[node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/HBoxContainer" unique_id=1490695377]
-layout_mode = 2
-
-[node name="Jump" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer2" unique_id=1756640330 instance=ExtResource("3_wwsa2")]
+[node name="Jump" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/GridContainer" unique_id=1756640330 instance=ExtResource("3_wwsa2")]
 layout_mode = 2
 size_flags_vertical = 7
+theme = ExtResource("2_1qvof")
 action = "jump_2"
 
-[node name="Down" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer2" unique_id=1703210936 instance=ExtResource("3_wwsa2")]
+[node name="DownLabel" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/GridContainer" unique_id=858716752]
+layout_mode = 2
+size_flags_vertical = 6
+theme = ExtResource("10_wcfn6")
+text = "Down"
+
+[node name="Down" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/GridContainer" unique_id=1703210936 instance=ExtResource("3_wwsa2")]
 layout_mode = 2
 size_flags_vertical = 7
+theme = ExtResource("2_1qvof")
 action = "down_2"
 
-[node name="Left" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer2" unique_id=426028322 instance=ExtResource("3_wwsa2")]
+[node name="LeftLabel" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/GridContainer" unique_id=853233734]
+layout_mode = 2
+size_flags_vertical = 6
+theme = ExtResource("10_wcfn6")
+text = "Left"
+
+[node name="Left" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/GridContainer" unique_id=426028322 instance=ExtResource("3_wwsa2")]
 layout_mode = 2
 size_flags_vertical = 7
+theme = ExtResource("2_1qvof")
 action = "left_2"
 
-[node name="Right" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer2" unique_id=16236314 instance=ExtResource("3_wwsa2")]
+[node name="RightLabel" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/GridContainer" unique_id=1498213984]
+layout_mode = 2
+size_flags_vertical = 6
+theme = ExtResource("10_wcfn6")
+text = "Right"
+
+[node name="Right" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/GridContainer" unique_id=16236314 instance=ExtResource("3_wwsa2")]
 layout_mode = 2
 size_flags_vertical = 7
+theme = ExtResource("2_1qvof")
 action = "right_2"
 
-[node name="Light" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer2" unique_id=171291194 instance=ExtResource("3_wwsa2")]
+[node name="LightAttackLabel" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/GridContainer" unique_id=1286935826]
+layout_mode = 2
+size_flags_vertical = 6
+theme = ExtResource("10_wcfn6")
+text = "Light Attack"
+
+[node name="Light" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/GridContainer" unique_id=171291194 instance=ExtResource("3_wwsa2")]
 layout_mode = 2
 size_flags_vertical = 7
+theme = ExtResource("2_1qvof")
 action = "lightAttack_2"
 
-[node name="Heavy" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer2" unique_id=1738344222 instance=ExtResource("3_wwsa2")]
+[node name="HeavyAttackLabel" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/GridContainer" unique_id=2099215051]
+layout_mode = 2
+size_flags_vertical = 6
+theme = ExtResource("10_wcfn6")
+text = "Heavy Attack"
+
+[node name="Heavy" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/GridContainer" unique_id=1738344222 instance=ExtResource("3_wwsa2")]
 layout_mode = 2
 size_flags_vertical = 7
+theme = ExtResource("2_1qvof")
 action = "heavyAttack_2"
 
-[node name="Dash_Parry" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer2" unique_id=1980227610 instance=ExtResource("3_wwsa2")]
+[node name="Dash_ParryLabel" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/GridContainer" unique_id=105624993]
+layout_mode = 2
+theme = ExtResource("10_wcfn6")
+text = "Dash/Parry"
+
+[node name="Dash_Parry" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/GridContainer" unique_id=1980227610 instance=ExtResource("3_wwsa2")]
 layout_mode = 2
 size_flags_vertical = 7
+theme = ExtResource("2_1qvof")
 action = "dash_2"
 
 [node name="Back" type="Button" parent="CanvasLayer/Settings/Controls" unique_id=1000687763]
@@ -424,18 +469,19 @@ anchor_bottom = 1.0
 offset_top = -43.0
 offset_right = 66.0
 grow_vertical = 0
+theme = ExtResource("2_1qvof")
 text = "Back"
 script = ExtResource("4_jsrd8")
 
 [connection signal="pressed" from="CanvasLayer/MainMenu/Play" to="CanvasLayer/MainMenu/Play" method="_on_pressed"]
 [connection signal="pressed" from="CanvasLayer/MainMenu/Options" to="CanvasLayer/MainMenu/Options" method="_on_pressed"]
 [connection signal="pressed" from="CanvasLayer/MainMenu/Quit" to="CanvasLayer/MainMenu/Quit" method="_on_pressed"]
-[connection signal="toggled" from="CanvasLayer/Settings/Video/HBoxContainer/VBoxContainer2/Fullscreen" to="CanvasLayer/Settings/Video" method="_on_fullscreen_toggled"]
-[connection signal="toggled" from="CanvasLayer/Settings/Video/HBoxContainer/VBoxContainer2/Borderless" to="CanvasLayer/Settings/Video" method="_on_borderless_toggled"]
-[connection signal="item_selected" from="CanvasLayer/Settings/Video/HBoxContainer/VBoxContainer2/Vsync" to="CanvasLayer/Settings/Video" method="_on_vsync_item_selected"]
 [connection signal="pressed" from="CanvasLayer/Settings/Video/Back" to="CanvasLayer/Settings/Video/Back" method="_on_pressed"]
-[connection signal="value_changed" from="CanvasLayer/Settings/Audio/HBoxContainer/VBoxContainer2/Master" to="CanvasLayer/Settings/Video" method="_on_master_value_changed"]
-[connection signal="value_changed" from="CanvasLayer/Settings/Audio/HBoxContainer/VBoxContainer2/Music" to="CanvasLayer/Settings/Video" method="_on_music_value_changed"]
-[connection signal="value_changed" from="CanvasLayer/Settings/Audio/HBoxContainer/VBoxContainer2/SFX" to="CanvasLayer/Settings/Video" method="_on_sfx_value_changed"]
+[connection signal="toggled" from="CanvasLayer/Settings/Video/GridContainer/Fullscreen" to="CanvasLayer/Settings/Video" method="_on_fullscreen_toggled"]
+[connection signal="toggled" from="CanvasLayer/Settings/Video/GridContainer/Borderless" to="CanvasLayer/Settings/Video" method="_on_borderless_toggled"]
+[connection signal="item_selected" from="CanvasLayer/Settings/Video/GridContainer/Vsync" to="CanvasLayer/Settings/Video" method="_on_vsync_item_selected"]
 [connection signal="pressed" from="CanvasLayer/Settings/Audio/Back" to="CanvasLayer/Settings/Audio/Back" method="_on_pressed"]
+[connection signal="value_changed" from="CanvasLayer/Settings/Audio/GridContainer/Master" to="CanvasLayer/Settings/Video" method="_on_master_value_changed"]
+[connection signal="value_changed" from="CanvasLayer/Settings/Audio/GridContainer/Music" to="CanvasLayer/Settings/Video" method="_on_music_value_changed"]
+[connection signal="value_changed" from="CanvasLayer/Settings/Audio/GridContainer/SFX" to="CanvasLayer/Settings/Video" method="_on_sfx_value_changed"]
 [connection signal="pressed" from="CanvasLayer/Settings/Controls/Back" to="CanvasLayer/Settings/Controls/Back" method="_on_pressed"]

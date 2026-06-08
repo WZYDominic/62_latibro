@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://dnx5imm1q5fdt"]
+
+[ext_resource type="FontFile" uid="uid://drlwx6tttn50y" path="res://UI/Fonts/PixelOperator8-Bold.ttf" id="1_l3v8d"]
+
+[resource]
+default_font = ExtResource("1_l3v8d")
+default_font_size = 20

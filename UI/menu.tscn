@@ -16,6 +16,21 @@ default_font_size = 25
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2008131351]
 
+[node name="GameTitle" type="Label" parent="CanvasLayer" unique_id=1846665914]
+unique_name_in_owner = true
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -166.0
+offset_top = 175.0
+offset_right = 166.0
+offset_bottom = 207.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("1_dhncy")
+theme_override_font_sizes/font_size = 32
+text = "Out of Orbit"
+horizontal_alignment = 1
+
 [node name="MainMenu" type="VBoxContainer" parent="CanvasLayer" unique_id=469939006]
 unique_name_in_owner = true
 anchors_preset = 8

@@ -24,6 +24,11 @@ enum State {
 	STUN
 }
 
+# Input Buffer
+const BUFFER_TIME = 0.1
+var input_buffer = {}
+var buffered_actions: Array[String] = []
+
 # Tracking States
 var current_state = State.IDLE
 var previous_state = State.IDLE
@@ -91,6 +96,10 @@ var spawn_location : Vector2
 signal player_died(id: int)
 
 func _ready():
+	# Populate Actions that should be Buffered Dyanmically from Input Map
+	var action_prefixes = ["jump_", "dash_", "lightAttack_","heavyAttack_"]
+	for prefix in action_prefixes:
+		buffered_actions.append(prefix + str(player_id))
 	
 	# Popuplate attacks array
 	for attack in attacks:
@@ -125,6 +134,15 @@ func _ready():
 
 # MAIN LOOP
 func _physics_process(delta: float) -> void:
+	# Record Inputs into Buffer
+	for action in buffered_actions:
+		if Input.is_action_just_pressed(action):
+			input_buffer[action] = BUFFER_TIME
+	# Tick Down Buffer Timers
+	for action in input_buffer.keys():
+		input_buffer[action] -= delta
+		if input_buffer[action] <= 0:
+			input_buffer.erase(action)
 	
 	# === Matches Current Player State ===
 	match current_state:
@@ -167,7 +185,7 @@ func change_state(new_state):
 	previous_state = current_state
 	current_state = new_state
 	#print("Player " + str(player_id) + " Previous State: " + State.keys()[previous_state])
-	print("Player " + str(player_id) + " Current State: " + State.keys()[current_state])
+	#print("Player " + str(player_id) + " Current State: " + State.keys()[current_state])
 	enter_state(current_state)
 
 # Upon Leaving States
@@ -181,6 +199,7 @@ func exit_state(state):
 			hurtbox.monitorable = true
 			hurtbox.visible = true
 			dash_chain_ready = false
+			sprite.modulate = Color(1,1,1)
 		State.ATTACK:
 			update_direction()
 
@@ -208,6 +227,7 @@ func enter_state(state):
 				hurtbox.monitorable = false
 				hurtbox.visible = false
 				dashes_remain -= 1
+				sprite.modulate = Color(3.0,3.0,3.0)
 			velocity.x = direction * SPEED * X_DASH_SPEED
 			velocity.y = vertical_direction * SPEED * Y_DASH_SPEED
 			dash_timer = DASH_TIME
@@ -230,9 +250,11 @@ func state_idle(delta):
 		return
 	
 	# Jump
-	if Input.is_action_just_pressed("jump_" + str(player_id)):
-		change_state(State.JUMP)
+	if input_jump():
 		return
+	#if Input.is_action_just_pressed("jump_" + str(player_id)):
+		#change_state(State.JUMP)
+		#return
 		
 	# Fall
 	if !is_on_floor():
@@ -254,9 +276,11 @@ func state_run(delta):
 		return
 
 	# Jump
-	if Input.is_action_just_pressed("jump_" + str(player_id)):
-		change_state(State.JUMP)
+	if input_jump():
 		return
+	#if Input.is_action_just_pressed("jump_" + str(player_id)):
+		#change_state(State.JUMP)
+		#return
 
 	# Fall
 	if !is_on_floor():
@@ -275,13 +299,16 @@ func state_jump(delta):
 		return
 
 	# Dash Input
-	if input_dash():
-		return
+	if dashes_remain > 0:
+		if input_dash():
+			return
 
 	# Double Jump
-	if Input.is_action_just_pressed("jump_" + str(player_id)) and jumps_remain > 0:
-		change_state(State.JUMP)
-		return
+	if jumps_remain > 0:
+		if input_jump(): return
+	#if Input.is_action_just_pressed("jump_" + str(player_id)) and jumps_remain > 0:
+		#change_state(State.JUMP)
+		#return
 
 	# Fast Fall
 	if Input.is_action_just_pressed("down_" + str(player_id)):
@@ -300,13 +327,16 @@ func state_fall(delta):
 		return
 
 	# Dash Input
-	if input_dash():
-		return
+	if dashes_remain > 0:
+		if input_dash():
+			return
 
 	# Double Jump
-	if Input.is_action_just_pressed("jump_" + str(player_id)) and jumps_remain > 0:
-		change_state(State.JUMP)
-		return
+	if jumps_remain > 0:
+		if input_jump(): return
+	#if Input.is_action_just_pressed("jump_" + str(player_id)) and jumps_remain > 0:
+		#change_state(State.JUMP)
+		#return
 
 	# Fast Fall
 	if Input.is_action_pressed("down_" + str(player_id)):
@@ -330,14 +360,16 @@ func state_fall(delta):
 		return
 
 func state_dash(delta):
-	input_attack()
+	if input_attack(): return
 	
 	if dash_chain_ready and is_on_floor():
-		input_dash()
+		if input_dash(): return
 	
-	if Input.is_action_just_pressed("jump_" + str(player_id)) and jumps_remain > 0:
-		change_state(State.JUMP)
-		return
+	if jumps_remain > 0:
+		if input_jump(): return
+	#if Input.is_action_just_pressed("jump_" + str(player_id)) and jumps_remain > 0:
+		#change_state(State.JUMP)
+		#return
 	
 	if Input.is_action_just_pressed("down_" + str(player_id)):
 		velocity.y = 0.0
@@ -394,21 +426,33 @@ func state_attack(delta):
 			update_direction()
 		handle_x_movement(delta)
 
-# Handle Dashing Input
+# Checking Jump Inputs
+func input_jump():
+	if is_buffered("jump_"):
+		consume_buffer("jump_")
+		change_state(State.JUMP)
+		return true
+	return false
+
+# Checking Dash Inputs
 func input_dash():
-	if Input.is_action_just_pressed("dash_" + str(player_id)):
+	#if Input.is_action_just_pressed("dash_" + str(player_id)):
+	if is_buffered("dash_"):
+		consume_buffer("dash_")
 		update_direction()
-		if is_on_floor():
-			change_state(State.DASH)
-			return true
-		else:
-			if dashes_remain > 0:
-				change_state(State.DASH)
-				return true
+		change_state(State.DASH)
+		return true
+		#if is_on_floor():
+			#change_state(State.DASH)
+			#return true
+		#else:
+			#if dashes_remain > 0:
+				#change_state(State.DASH)
+				#return true
 
 	return false
 
-# Handle Attack Inputs in Inheritors
+# Checking Attack Inputs in Inheritors
 func input_attack(): pass
 
 func _on_animation_finished(anim_name: String) -> void:
@@ -481,6 +525,13 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 		target.take_damage(current_damage, global_position.x)
 
 # HELPERS
+func is_buffered(action_prefix: String) -> bool:
+	var action = action_prefix + str(player_id)
+	return input_buffer.has(action) and input_buffer[action] > 0
+
+func consume_buffer(action_prefix: String):
+	input_buffer.erase(action_prefix + str(player_id)) 
+
 func _drop_through_platform():
 	#print("platform toggled")
 	set_collision_mask_value(PLATFORM_LAYER, false)
@@ -531,6 +582,7 @@ func curr_facing_direction() -> int:
 		#direction = 1
 
 func respawn():
+	input_buffer.clear()
 	change_state(State.IDLE)
 	player_died.emit(player_id)
 	global_position = spawn_location

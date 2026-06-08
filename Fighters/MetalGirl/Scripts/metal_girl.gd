@@ -357,8 +357,9 @@ func _physics_process(delta: float) -> void:
 func input_attack():
 	update_direction()
 	# LIGHT ATTACK
-	if Input.is_action_just_pressed("lightAttack_" + str(player_id)):
-		
+	#if Input.is_action_just_pressed("lightAttack_" + str(player_id)):
+	if is_buffered("lightAttack_"):
+		consume_buffer("lightAttack_")
 		if is_on_floor():
 			if direction != 0:
 				current_damage = attack_lookup["lightSide"]
@@ -371,8 +372,9 @@ func input_attack():
 		return true
 
 	# HEAVY ATTACK
-	if Input.is_action_just_pressed("heavyAttack_" + str(player_id)):
-
+	#if Input.is_action_just_pressed("heavyAttack_" + str(player_id)):
+	if is_buffered("heavyAttack_"):
+		consume_buffer("heavyAttack_")
 		if is_on_floor():
 			if direction != 0:
 				current_damage = attack_lookup["heavySide"]

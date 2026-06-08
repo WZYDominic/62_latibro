@@ -4,6 +4,7 @@
 [ext_resource type="FontFile" uid="uid://drlwx6tttn50y" path="res://UI/Fonts/PixelOperator8-Bold.ttf" id="2_6ono6"]
 [ext_resource type="Texture2D" uid="uid://lpkeewpitvvq" path="res://Maps/MapPicture/map_01.png" id="3_biwpy"]
 [ext_resource type="Texture2D" uid="uid://bdx3fscqm6g0w" path="res://Maps/MapPicture/practiceMapPicture.png" id="4_1uqc1"]
+[ext_resource type="Script" uid="uid://whoah5eqydjr" path="res://UI/Scripts/carousel_container.gd" id="5_6ono6"]
 
 [node name="MapSelection" type="Control" unique_id=106705575]
 layout_mode = 3
@@ -32,58 +33,6 @@ theme_override_fonts/font = ExtResource("2_6ono6")
 theme_override_font_sizes/font_size = 24
 text = "Stage Selection"
 
-[node name="Maps" type="HBoxContainer" parent="." unique_id=1819319525]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Column1" type="VBoxContainer" parent="Maps" unique_id=254206821]
-layout_mode = 2
-
-[node name="Map1" type="VBoxContainer" parent="Maps/Column1" unique_id=2066718934]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="Maps/Column1/Map1" unique_id=275185753]
-layout_mode = 2
-text = "Space"
-horizontal_alignment = 1
-
-[node name="spaceMapBut" type="TextureButton" parent="Maps/Column1/Map1" unique_id=1985744927]
-custom_minimum_size = Vector2(320, 180)
-layout_mode = 2
-texture_normal = ExtResource("3_biwpy")
-texture_hover = ExtResource("3_biwpy")
-ignore_texture_size = true
-stretch_mode = 5
-
-[node name="Column2" type="VBoxContainer" parent="Maps" unique_id=866901203]
-layout_mode = 2
-
-[node name="Map2" type="VBoxContainer" parent="Maps/Column2" unique_id=160090713]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="Maps/Column2/Map2" unique_id=1631548311]
-layout_mode = 2
-text = "Practice"
-horizontal_alignment = 1
-
-[node name="pracMapBut" type="TextureButton" parent="Maps/Column2/Map2" unique_id=1186222650]
-custom_minimum_size = Vector2(320, 180)
-layout_mode = 2
-texture_normal = ExtResource("4_1uqc1")
-texture_hover = ExtResource("4_1uqc1")
-ignore_texture_size = true
-stretch_mode = 5
-
 [node name="BackButton" type="Button" parent="." unique_id=516103163]
 layout_mode = 1
 anchors_preset = 2
@@ -95,6 +44,82 @@ grow_vertical = 0
 theme_override_font_sizes/font_size = 24
 text = "Back"
 
-[connection signal="pressed" from="Maps/Column1/Map1/spaceMapBut" to="." method="_on_space_map_but_pressed"]
-[connection signal="pressed" from="Maps/Column2/Map2/pracMapBut" to="." method="_on_prac_map_but_pressed"]
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1729713398]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -248.0
+offset_right = 20.0
+offset_bottom = -217.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 147
+alignment = 1
+
+[node name="LeftButton" type="Button" parent="HBoxContainer" unique_id=2119294477]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_6ono6")
+theme_override_font_sizes/font_size = 32
+text = "<"
+
+[node name="RightButton" type="Button" parent="HBoxContainer" unique_id=720783852]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_6ono6")
+theme_override_font_sizes/font_size = 32
+text = ">"
+
+[node name="CarouselContainer" type="Control" parent="." unique_id=393064422 node_paths=PackedStringArray("position_offset_node")]
+physics_interpolation_mode = 0
+anchors_preset = 0
+offset_left = 556.0
+offset_top = 292.0
+offset_right = 556.0
+offset_bottom = 292.0
+script = ExtResource("5_6ono6")
+position_offset_node = NodePath("Control")
+metadata/_custom_type_script = "uid://whoah5eqydjr"
+
+[node name="Control" type="Control" parent="CarouselContainer" unique_id=647395631]
+anchors_preset = 0
+offset_left = -160.0
+offset_right = -120.0
+offset_bottom = 40.0
+
+[node name="SpaceMap" type="TextureButton" parent="CarouselContainer/Control" unique_id=723869468]
+z_index = 1
+custom_minimum_size = Vector2(320, 180)
+layout_mode = 0
+offset_top = -90.0
+offset_right = 320.0
+offset_bottom = 90.0
+pivot_offset = Vector2(160, 90)
+texture_normal = ExtResource("3_biwpy")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="PracticeMap" type="TextureButton" parent="CarouselContainer/Control" unique_id=452808553]
+modulate = Color(1, 1, 1, 0.65)
+z_index = -1
+custom_minimum_size = Vector2(320, 180)
+layout_mode = 0
+offset_left = 340.0
+offset_top = -90.0
+offset_right = 660.0
+offset_bottom = 90.0
+scale = Vector2(0.75, 0.75)
+pivot_offset = Vector2(160, 90)
+focus_mode = 0
+mouse_filter = 2
+texture_normal = ExtResource("4_1uqc1")
+ignore_texture_size = true
+stretch_mode = 5
+
 [connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/LeftButton" to="." method="_on_left_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/RightButton" to="." method="_on_right_button_pressed"]
+[connection signal="pressed" from="CarouselContainer/Control/SpaceMap" to="." method="_on_space_map_pressed"]
+[connection signal="pressed" from="CarouselContainer/Control/PracticeMap" to="." method="_on_practice_map_pressed"]

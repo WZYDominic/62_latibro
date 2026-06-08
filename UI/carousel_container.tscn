@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bb02iswmh8pmi"]
+
+[ext_resource type="Script" uid="uid://whoah5eqydjr" path="res://UI/Scripts/carousel_container.gd" id="1_sjc1j"]
+
+[node name="CarouselContainer" type="Control" unique_id=265063309]
+layout_mode = 3
+anchors_preset = 0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_sjc1j")

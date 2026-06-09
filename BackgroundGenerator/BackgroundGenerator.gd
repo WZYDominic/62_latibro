@@ -198,6 +198,8 @@ func get_random_background():
 	set_background_color(background_color)
 	global_scheme.gradient.colors = gradient_colors
 	
+	toggle_reduce_background()
+	
 	generate_new()
 # =========================================================
 

@@ -69,11 +69,13 @@ func _on_fight_pressed() -> void:
 	actual_map_instance.p1_incoming_fighter = p1_fighter
 	actual_map_instance.p2_incoming_fighter = p2_fighter
 	
-	get_tree().root.add_child(actual_map_instance)
+	TransitionManager.squares_to_instance(actual_map_instance)
 	
-	get_tree().current_scene = actual_map_instance
-	
-	self.queue_free()
+	#get_tree().root.add_child(actual_map_instance)
+	#
+	#get_tree().current_scene = actual_map_instance
+	#
+	#self.queue_free()
 
 func _on_back_pressed() -> void:
-	get_tree().change_scene_to_file(map_select_scene)
+	TransitionManager.fade_to_file(map_select_scene)

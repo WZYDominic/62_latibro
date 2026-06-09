@@ -19,13 +19,15 @@ func map_selected(map_path: String, thumb_texture: Texture2D, map_name: String) 
 	char_select_instance.passed_map_thumbnail = thumb_texture
 	char_select_instance.passed_map_name = map_name
 	
-	get_tree().root.add_child(char_select_instance)
+	TransitionManager.fade_to_instance(char_select_instance)
 	
-	get_tree().current_scene = char_select_instance
-	self.queue_free()
+	#get_tree().root.add_child(char_select_instance)
+	#
+	#get_tree().current_scene = char_select_instance
+	#self.queue_free()
 
 func _on_back_button_pressed() -> void:
-	get_tree().change_scene_to_file(main_menu_scene)
+	TransitionManager.fade_to_file(main_menu_scene)
 
 
 func _on_left_button_pressed() -> void:

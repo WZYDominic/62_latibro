@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://bxqgqpg55mj70"]
+
+[ext_resource type="Script" uid="uid://crn6pgwhaul1v" path="res://UI/Scripts/transition_manager.gd" id="1_ataiv"]
+[ext_resource type="Shader" uid="uid://dvy5hsahwrybd" path="res://UI/Fonts/transition.gdshader" id="2_lh881"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fs12g"]
+shader = ExtResource("2_lh881")
+shader_parameter/use_sprite_alpha = true
+shader_parameter/use_transition_texture = false
+shader_parameter/transition_type = 0
+shader_parameter/position = Vector2(0.5, 0.5)
+shader_parameter/invert = false
+shader_parameter/grid_size = Vector2(5, 5)
+shader_parameter/rotation_angle = 0.0
+shader_parameter/global_x_mirror = false
+shader_parameter/global_y_mirror = false
+shader_parameter/local_x_mirror = false
+shader_parameter/local_y_mirror = false
+shader_parameter/stagger = Vector2(0, 0)
+shader_parameter/cumulative_stagger_flip = false
+shader_parameter/cumulative_stagger = Vector2(0, 0)
+shader_parameter/stagger_frequency = Vector2i(2, 2)
+shader_parameter/flip_frequency = Vector2i(1, 1)
+shader_parameter/basic_feather = 0.0
+shader_parameter/use_mask_size = false
+shader_parameter/mask_size = Vector2(100, 100)
+shader_parameter/edges = 6
+shader_parameter/shape_feather = 0.1
+shader_parameter/sectors = 1
+shader_parameter/clock_feather = 0.0
+shader_parameter/progress = 25.0
+shader_parameter/progress_bias = Vector2(0, 0)
+
+[node name="TransitionManager" type="CanvasLayer" unique_id=1347100943]
+layer = 100
+script = ExtResource("1_ataiv")
+
+[node name="ShaderRect" type="ColorRect" parent="." unique_id=1612543194]
+material = SubResource("ShaderMaterial_fs12g")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.00023342072, 0, 0.0010913926, 1)
+
+[node name="FadeRect" type="ColorRect" parent="." unique_id=1981272526]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)

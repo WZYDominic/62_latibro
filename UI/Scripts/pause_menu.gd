@@ -9,4 +9,4 @@ func _on_resume_pressed() -> void:
 
 func _on_exit_pressed() -> void:
 	get_tree().paused = false
-	get_tree().change_scene_to_file(MAIN_MENU_PATH)
+	TransitionManager.fade_to_file(MAIN_MENU_PATH)

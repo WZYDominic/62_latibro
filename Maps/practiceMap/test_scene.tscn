@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bl5fhtfsbvqt5" path="res://Maps/practiceMap/test_scene.gd" id="1_10ces"]
 [ext_resource type="PackedScene" uid="uid://ba6o585olttpi" path="res://UI/battle_ui.tscn" id="2_3w3lf"]
+[ext_resource type="Theme" uid="uid://dnx5imm1q5fdt" path="res://UI/Fonts/button1.tres" id="5_k82u6"]
 [ext_resource type="Script" uid="uid://kn2t428u0g86" path="res://UI/Scripts/camera_2d.gd" id="5_w3p8a"]
 [ext_resource type="PackedScene" uid="uid://b0jmivvpwqn23" path="res://Maps/Elements/killzone.tscn" id="6_qf753"]
 
@@ -31,23 +32,6 @@ collision_mask = 0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/StaticBody2D2" unique_id=467812381]
 position = Vector2(2, 46)
 shape = SubResource("RectangleShape2D_u6nl2")
-
-[node name="StaticBody2D3" type="StaticBody2D" parent="Walls" unique_id=341555679]
-collision_mask = 0
-
-[node name="StaticBody2D4" type="StaticBody2D" parent="Walls" unique_id=1733774815]
-collision_mask = 0
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=49035708]
-zoom = Vector2(2, 2)
-limit_left = -500
-limit_top = -300
-limit_right = 500
-limit_bottom = 300
-position_smoothing_enabled = true
-script = ExtResource("5_w3p8a")
-maxZoom = 3.0
-minZoom = 1.5
 
 [node name="Respawns" type="Node2D" parent="." unique_id=250726357]
 unique_name_in_owner = true
@@ -108,3 +92,29 @@ color = Color(1, 0.09019608, 0.05490196, 0.48235294)
 
 [node name="Players" type="Node2D" parent="." unique_id=929323899]
 unique_name_in_owner = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=49035708]
+zoom = Vector2(2, 2)
+limit_left = -500
+limit_top = -300
+limit_right = 500
+limit_bottom = 300
+position_smoothing_enabled = true
+script = ExtResource("5_w3p8a")
+maxZoom = 3.0
+minZoom = 1.5
+
+[node name="CountDown" type="Label" parent="Camera2D" unique_id=1883648031]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -16.0
+offset_right = 20.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("5_k82u6")
+theme_override_font_sizes/font_size = 32

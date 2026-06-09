@@ -7,6 +7,7 @@
 [ext_resource type="Theme" uid="uid://dnx5imm1q5fdt" path="res://UI/Fonts/button1.tres" id="2_1qvof"]
 [ext_resource type="PackedScene" uid="uid://c44u5g0iuf311" path="res://BackgroundGenerator/BackgroundGenerator.tscn" id="2_22gd7"]
 [ext_resource type="Script" uid="uid://ciecnaq5t8n3t" path="res://UI/Scripts/audio.gd" id="2_158mb"]
+[ext_resource type="Script" uid="uid://toobduj4ndsr" path="res://Planets/PlanetGenerator.gd" id="2_vso1l"]
 [ext_resource type="Script" uid="uid://dctoccvncdo3d" path="res://UI/Scripts/quit.gd" id="2_wwsa2"]
 [ext_resource type="PackedScene" uid="uid://buixmcurr0hsg" path="res://UI/action_button.tscn" id="3_wwsa2"]
 [ext_resource type="Script" uid="uid://b6ninueirc6pd" path="res://UI/Scripts/back.gd" id="4_jsrd8"]
@@ -22,6 +23,7 @@ default_font_size = 25
 
 [node name="BackgroundGenerator" parent="CanvasLayer" unique_id=607530536 instance=ExtResource("2_22gd7")]
 visible = false
+z_index = -5
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -30,20 +32,30 @@ offset_bottom = 0.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="PlanetGenerator" type="Control" parent="CanvasLayer" unique_id=1652184646]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_vso1l")
+
 [node name="GameTitle" type="Label" parent="CanvasLayer" unique_id=1846665914]
 unique_name_in_owner = true
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -166.0
-offset_top = 175.0
-offset_right = 166.0
-offset_bottom = 207.0
+offset_left = -207.5
+offset_top = 112.0
+offset_right = 207.5
+offset_bottom = 240.0
 grow_horizontal = 2
 theme_override_fonts/font = ExtResource("1_dhncy")
 theme_override_font_sizes/font_size = 40
 text = "Out of Orbit"
 horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="MainMenu" type="VBoxContainer" parent="CanvasLayer" unique_id=469939006]
 unique_name_in_owner = true
@@ -52,10 +64,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -4.0
-offset_top = -16.0
-offset_right = 4.0
-offset_bottom = 16.0
+offset_left = -70.5
+offset_top = 116.0
+offset_right = 70.5
+offset_bottom = 211.0
 grow_horizontal = 2
 grow_vertical = 2
 

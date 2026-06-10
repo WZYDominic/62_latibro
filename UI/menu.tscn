@@ -12,10 +12,18 @@
 [ext_resource type="Script" uid="uid://dctoccvncdo3d" path="res://UI/Scripts/quit.gd" id="2_wwsa2"]
 [ext_resource type="PackedScene" uid="uid://buixmcurr0hsg" path="res://UI/action_button.tscn" id="3_wwsa2"]
 [ext_resource type="Script" uid="uid://b6ninueirc6pd" path="res://UI/Scripts/back.gd" id="4_jsrd8"]
+[ext_resource type="Shader" uid="uid://ddby8806xr6qo" path="res://UI/curve_text.gdshader" id="4_xbecv"]
 [ext_resource type="FontFile" uid="uid://doucxa74w161n" path="res://UI/Fonts/PixelOperator8.ttf" id="6_cvc1e"]
 [ext_resource type="Theme" uid="uid://c6dmvka1fx8a8" path="res://UI/Fonts/normal_text.tres" id="10_wcfn6"]
 [ext_resource type="AudioStream" uid="uid://ta7p3e18uxxw" path="res://Assets/Sounds/sfx/button/button_fx_mid_002_01_cc0_avr.wav" id="15_xbecv"]
 [ext_resource type="AudioStream" uid="uid://bt467h62o36r1" path="res://Assets/Sounds/sfx/button/button_fx_verse_011_cc0_avr.wav" id="16_emkvv"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_emkvv"]
+shader = ExtResource("4_xbecv")
+shader_parameter/wave_amplitude = 30.0
+shader_parameter/wave_frequency = 132.0
+shader_parameter/movement_speed = 2.0
+shader_parameter/movement_amplitude = 5.0
 
 [sub_resource type="Theme" id="Theme_jsrd8"]
 default_font_size = 25
@@ -47,6 +55,7 @@ script = ExtResource("2_vso1l")
 
 [node name="GameTitle" type="Label" parent="CanvasLayer" unique_id=1846665914]
 unique_name_in_owner = true
+material = SubResource("ShaderMaterial_emkvv")
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -55,7 +64,7 @@ offset_top = 112.0
 offset_right = 207.5
 offset_bottom = 240.0
 grow_horizontal = 2
-theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_colors/font_color = Color(1, 0.8521765, 0.63866264, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 10
 theme_override_fonts/font = ExtResource("1_dhncy")

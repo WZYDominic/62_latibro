@@ -1,6 +1,6 @@
 extends Control
 
-const PIXELS_SIZE = 210.0
+const PIXELS_SIZE = 230.0
 const PLANET_SCALE = 2.5
 
 const PLANET_SCENES = {

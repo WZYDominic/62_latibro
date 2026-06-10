@@ -4,8 +4,10 @@
 [ext_resource type="Script" uid="uid://cd8b44l6p8ew2" path="res://UI/Scripts/battle_ui.gd" id="1_xs5rh"]
 [ext_resource type="Texture2D" uid="uid://ehhmm0d0pw4e" path="res://UI/Fonts/cross.png" id="2_lffpg"]
 [ext_resource type="PackedScene" uid="uid://dyxdb6bxohdoe" path="res://UI/pause_menu.tscn" id="2_xs5rh"]
-[ext_resource type="Texture2D" uid="uid://d2tosiuwk5rm8" path="res://UI/Fonts/box.png" id="5_6lemi"]
+[ext_resource type="Texture2D" uid="uid://d2tosiuwk5rm8" path="res://UI/Fonts/Box.png" id="5_6lemi"]
 [ext_resource type="PackedScene" uid="uid://deqa53g55oq6e" path="res://UI/end_game_screen.tscn" id="6_8vay6"]
+[ext_resource type="AudioStream" uid="uid://ta7p3e18uxxw" path="res://Assets/Sounds/sfx/button/button_fx_mid_002_01_cc0_avr.wav" id="7_8vay6"]
+[ext_resource type="AudioStream" uid="uid://bt467h62o36r1" path="res://Assets/Sounds/sfx/button/button_fx_verse_011_cc0_avr.wav" id="8_d7hjq"]
 
 [node name="GUI" type="CanvasLayer" unique_id=824994884]
 process_mode = 3
@@ -112,5 +114,17 @@ offset_right = 20.0
 offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="Sounds" type="Node2D" parent="." unique_id=1840300480]
+
+[node name="Click" type="AudioStreamPlayer2D" parent="Sounds" unique_id=1128552475]
+unique_name_in_owner = true
+stream = ExtResource("7_8vay6")
+bus = &"SFX"
+
+[node name="Hover" type="AudioStreamPlayer2D" parent="Sounds" unique_id=1643501405]
+unique_name_in_owner = true
+stream = ExtResource("8_d7hjq")
+bus = &"SFX"
 
 [connection signal="pressed" from="PauseButton" to="." method="_on_pause_button_pressed"]

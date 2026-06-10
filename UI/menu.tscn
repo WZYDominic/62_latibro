@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://domhd05gjdlgp" path="res://UI/Scripts/options.gd" id="1_158mb"]
 [ext_resource type="Script" uid="uid://dpksums6xdtki" path="res://UI/Scripts/video.gd" id="1_cayip"]
 [ext_resource type="FontFile" uid="uid://drlwx6tttn50y" path="res://UI/Fonts/PixelOperator8-Bold.ttf" id="1_dhncy"]
+[ext_resource type="Script" uid="uid://b1783u71jmk03" path="res://UI/Scripts/menu.gd" id="1_k0tp0"]
 [ext_resource type="Script" uid="uid://craufw37wpl17" path="res://UI/Scripts/play.gd" id="1_wbdvm"]
 [ext_resource type="Theme" uid="uid://dnx5imm1q5fdt" path="res://UI/Fonts/button1.tres" id="2_1qvof"]
 [ext_resource type="PackedScene" uid="uid://c44u5g0iuf311" path="res://BackgroundGenerator/BackgroundGenerator.tscn" id="2_22gd7"]
@@ -13,11 +14,14 @@
 [ext_resource type="Script" uid="uid://b6ninueirc6pd" path="res://UI/Scripts/back.gd" id="4_jsrd8"]
 [ext_resource type="FontFile" uid="uid://doucxa74w161n" path="res://UI/Fonts/PixelOperator8.ttf" id="6_cvc1e"]
 [ext_resource type="Theme" uid="uid://c6dmvka1fx8a8" path="res://UI/Fonts/normal_text.tres" id="10_wcfn6"]
+[ext_resource type="AudioStream" uid="uid://ta7p3e18uxxw" path="res://Assets/Sounds/sfx/button/button_fx_mid_002_01_cc0_avr.wav" id="15_xbecv"]
+[ext_resource type="AudioStream" uid="uid://bt467h62o36r1" path="res://Assets/Sounds/sfx/button/button_fx_verse_011_cc0_avr.wav" id="16_emkvv"]
 
 [sub_resource type="Theme" id="Theme_jsrd8"]
 default_font_size = 25
 
 [node name="Menu" type="Node2D" unique_id=1917520560]
+script = ExtResource("1_k0tp0")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2008131351]
 
@@ -51,6 +55,9 @@ offset_top = 112.0
 offset_right = 207.5
 offset_bottom = 240.0
 grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
 theme_override_fonts/font = ExtResource("1_dhncy")
 theme_override_font_sizes/font_size = 40
 text = "Out of Orbit"
@@ -495,6 +502,18 @@ grow_vertical = 0
 theme = ExtResource("2_1qvof")
 text = "Back"
 script = ExtResource("4_jsrd8")
+
+[node name="Sounds" type="Node2D" parent="." unique_id=1624105931]
+
+[node name="Click" type="AudioStreamPlayer2D" parent="Sounds" unique_id=1888861016]
+unique_name_in_owner = true
+stream = ExtResource("15_xbecv")
+bus = &"SFX"
+
+[node name="Hover" type="AudioStreamPlayer2D" parent="Sounds" unique_id=1651110615]
+unique_name_in_owner = true
+stream = ExtResource("16_emkvv")
+bus = &"SFX"
 
 [connection signal="pressed" from="CanvasLayer/MainMenu/Play" to="CanvasLayer/MainMenu/Play" method="_on_pressed"]
 [connection signal="pressed" from="CanvasLayer/MainMenu/Options" to="CanvasLayer/MainMenu/Options" method="_on_pressed"]

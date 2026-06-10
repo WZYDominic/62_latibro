@@ -1,5 +1,8 @@
 extends Control
 
+@onready var click: AudioStreamPlayer2D = %Click
+@onready var hover: AudioStreamPlayer2D = %Hover
+
 var character_select_scene: String = "res://UI/character_selection.tscn"
 
 var main_menu_scene: String = "res://UI/menu.tscn"
@@ -9,6 +12,9 @@ var passed_background: Texture2D
 #var chosen_map_scene: PackedScene
 
 @onready var carousel: CarouselContainer = $CarouselContainer
+
+func _ready() -> void:
+	connect_all_buttons(self)
 
 func map_selected(map_path: String, thumb_texture: Texture2D, map_name: String) -> void:
 	var character_select_resource = load(character_select_scene)
@@ -46,3 +52,19 @@ func _on_space_map_pressed() -> void:
 func _on_practice_map_pressed() -> void:
 	var prac_texture = $CarouselContainer/Control/PracticeMap.texture_normal
 	map_selected("res://Maps/practiceMap/test_scene.tscn", prac_texture, "Practice Arena")
+
+func connect_all_buttons(root_node: Node) -> void:
+	for child in root_node.get_children():
+		if child is BaseButton:
+			if not child.mouse_entered.is_connected(play_hover_sound):
+				child.mouse_entered.connect(play_hover_sound)
+			if not child.pressed.is_connected(play_click_sound):
+				child.pressed.connect(play_click_sound)
+		if child.get_child_count() > 0:
+			connect_all_buttons(child)
+
+func play_hover_sound() -> void:
+	hover.play()
+
+func play_click_sound() -> void:
+	click.play()

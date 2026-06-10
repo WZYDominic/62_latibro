@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://lpkeewpitvvq" path="res://Maps/MapPicture/map_01.png" id="3_biwpy"]
 [ext_resource type="Texture2D" uid="uid://bdx3fscqm6g0w" path="res://Maps/MapPicture/practiceMapPicture.png" id="4_1uqc1"]
 [ext_resource type="Script" uid="uid://whoah5eqydjr" path="res://UI/Scripts/carousel_container.gd" id="5_6ono6"]
+[ext_resource type="AudioStream" uid="uid://ta7p3e18uxxw" path="res://Assets/Sounds/sfx/button/button_fx_mid_002_01_cc0_avr.wav" id="6_1uqc1"]
+[ext_resource type="AudioStream" uid="uid://bt467h62o36r1" path="res://Assets/Sounds/sfx/button/button_fx_verse_011_cc0_avr.wav" id="7_q6qa7"]
 
 [node name="MapSelection" type="Control" unique_id=106705575]
 layout_mode = 3
@@ -120,6 +122,18 @@ mouse_filter = 2
 texture_normal = ExtResource("4_1uqc1")
 ignore_texture_size = true
 stretch_mode = 5
+
+[node name="Sounds" type="Node2D" parent="." unique_id=265817407]
+
+[node name="Click" type="AudioStreamPlayer2D" parent="Sounds" unique_id=2131128516]
+unique_name_in_owner = true
+stream = ExtResource("6_1uqc1")
+bus = &"SFX"
+
+[node name="Hover" type="AudioStreamPlayer2D" parent="Sounds" unique_id=1425435020]
+unique_name_in_owner = true
+stream = ExtResource("7_q6qa7")
+bus = &"SFX"
 
 [connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]
 [connection signal="pressed" from="HBoxContainer/LeftButton" to="." method="_on_left_button_pressed"]

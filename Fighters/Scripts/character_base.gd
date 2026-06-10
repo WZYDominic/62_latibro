@@ -3,6 +3,7 @@
 extends CharacterBody2D
 class_name CharacterBase
 
+#region Initialisations
 # Movement Stats
 const SPEED: float = 200.0
 const ACCELERATION: float = 5.5
@@ -22,6 +23,8 @@ enum State {
 	ATTACK,
 	DASH,
 	STUN
+	#LEDGE,
+	#PARRY
 }
 
 # Input Buffer
@@ -59,6 +62,13 @@ var DASH_DOWN_ACCEL = 1.0
 const MAX_DASHES = 2
 var dashes_remain = MAX_DASHES
 
+# Hitlag, applied right before Stun, scales based on Damage
+var hitlag_multiplier = 0.01
+var hitlag_timer = 0.0
+var is_in_hitlag = false
+var pending_damage : Damage = null
+var pending_attacker_x : float = 0.0
+
 # Stun Timer using Damage.stunTime
 var stun_timer = 0.0
 
@@ -95,6 +105,8 @@ var spawn_location : Vector2
 # For Stock Trading
 signal player_died(id: int)
 
+#endregion
+
 func _ready():
 	# Populate Actions that should be Buffered Dyanmically from Input Map
 	var action_prefixes = ["jump_", "dash_", "lightAttack_","heavyAttack_"]
@@ -130,7 +142,6 @@ func _ready():
 			#push_error("P" + str(player_id) + " marker not found")
 	#else:
 		#push_error("No respawn folder")
-	
 
 # MAIN LOOP
 func _physics_process(delta: float) -> void:
@@ -138,6 +149,20 @@ func _physics_process(delta: float) -> void:
 	for action in buffered_actions:
 		if Input.is_action_just_pressed(action):
 			input_buffer[action] = BUFFER_TIME
+	
+	# Hitlag Freeze - Skips all processing
+	if is_in_hitlag:
+		hitlag_timer -= delta
+		if hitlag_timer <= 0:
+			is_in_hitlag = false
+			animation_player.speed_scale = 1
+			if pending_damage: # Applies Damage using stored data after hitlag ends
+				var dmg = pending_damage
+				var attacker = pending_attacker_x
+				pending_damage = null
+				take_damage(dmg, attacker)
+		return
+	
 	# Tick Down Buffer Timers
 	for action in input_buffer.keys():
 		input_buffer[action] -= delta
@@ -480,7 +505,6 @@ func take_damage(damage : Damage, attacker_x: float = 0.0):
 	change_state(State.STUN)
 
 	sprite.modulate = Color(1,0,0)
-	#animated_sprite.modulate = Color(1,0,0)
 
 	var push_direction = sign(global_position.x - attacker_x)
 
@@ -522,8 +546,24 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 	#print(current_damage.amount)
 	
 	var target = area.get_parent()
-	if target.has_method("take_damage"):
-		target.take_damage(current_damage, global_position.x)
+	
+	# Apply Hitlag to both players
+	is_in_hitlag = true
+	hitlag_timer = hitlag_multiplier * current_damage.amount
+	animation_player.speed_scale = 0
+	target.is_in_hitlag = true
+	target.hitlag_timer = hitlag_timer
+	target.animation_player.speed_scale = 0
+	target.sprite.modulate = Color(15,15,15)
+	
+	# Stores current_damage & global_position.x
+	# Applies damage after hitlag_timer is over in physics_process
+	target.pending_damage = current_damage
+	target.pending_attacker_x = global_position.x
+	
+	# Apply Damage to target
+	#if target.has_method("take_damage"):
+		#target.take_damage(current_damage, global_position.x)
 
 # HELPERS
 func is_buffered(action_prefix: String) -> bool:

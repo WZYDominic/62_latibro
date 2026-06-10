@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://cc1n6orvnm2c"]
+
+[ext_resource type="PackedScene" uid="uid://ba6o585olttpi" path="res://UI/battle_ui.tscn" id="1_8yff0"]
+[ext_resource type="Script" uid="uid://wsqh3euguyxy" path="res://Maps/Elements/Scripts/parallax_offset.gd" id="2_58wij"]
+[ext_resource type="PackedScene" uid="uid://b0jmivvpwqn23" path="res://Maps/Elements/killzone.tscn" id="5_jkttk"]
+[ext_resource type="Script" uid="uid://kn2t428u0g86" path="res://UI/Scripts/camera_2d.gd" id="6_sev1m"]
+[ext_resource type="Theme" uid="uid://dnx5imm1q5fdt" path="res://UI/Fonts/button1.tres" id="7_jkttk"]
+
+[node name="Map03" type="Node2D" unique_id=1834549679]
+
+[node name="GUI" parent="." unique_id=824994884 instance=ExtResource("1_8yff0")]
+
+[node name="Backgrounds" type="Node2D" parent="." unique_id=1416587471]
+z_index = -5
+script = ExtResource("2_58wij")
+
+[node name="ParallaxSpace" type="Parallax2D" parent="Backgrounds" unique_id=2025326473]
+scroll_scale = Vector2(0.1, 0.1)
+
+[node name="SpriteSpace" type="Sprite2D" parent="Backgrounds/ParallaxSpace" unique_id=1695291744]
+scale = Vector2(2.5, 2.5)
+
+[node name="ParallaxPlanet" type="Parallax2D" parent="Backgrounds" unique_id=159535540]
+scroll_scale = Vector2(0.5, 0.5)
+
+[node name="SpritePlanet" type="Sprite2D" parent="Backgrounds/ParallaxPlanet" unique_id=171330140]
+position = Vector2(0, -49)
+
+[node name="Killzones" type="Node2D" parent="." unique_id=210823776]
+
+[node name="Killzone" parent="Killzones" unique_id=1095052439 instance=ExtResource("5_jkttk")]
+position = Vector2(0, 400)
+collision_layer = 16
+
+[node name="Killzone2" parent="Killzones" unique_id=356602830 instance=ExtResource("5_jkttk")]
+position = Vector2(-600, 0)
+rotation = 1.5707964
+collision_layer = 16
+
+[node name="Killzone3" parent="Killzones" unique_id=766110867 instance=ExtResource("5_jkttk")]
+position = Vector2(600, 0)
+rotation = -1.5707964
+collision_layer = 16
+
+[node name="Respawns" type="Node2D" parent="." unique_id=779055181]
+unique_name_in_owner = true
+
+[node name="1Respawn" type="Marker2D" parent="Respawns" unique_id=1903132374]
+position = Vector2(-94, -79)
+
+[node name="2Respawn" type="Marker2D" parent="Respawns" unique_id=1921709810]
+position = Vector2(99, -82)
+
+[node name="Players" type="Node2D" parent="." unique_id=1564960830]
+unique_name_in_owner = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1105365014]
+zoom = Vector2(2, 2)
+limit_left = -500
+limit_top = -300
+limit_right = 500
+limit_bottom = 300
+position_smoothing_enabled = true
+script = ExtResource("6_sev1m")
+maxZoom = 3.0
+minZoom = 1.5
+
+[node name="CountDown" type="Label" parent="Camera2D" unique_id=131865653]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -18.5
+offset_right = 20.0
+offset_bottom = 18.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("7_jkttk")
+theme_override_font_sizes/font_size = 32

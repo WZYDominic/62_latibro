@@ -59,6 +59,7 @@ script = ExtResource("1_k0tp0")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2008131351]
 
 [node name="BackgroundGenerator" parent="CanvasLayer" unique_id=607530536 instance=ExtResource("2_22gd7")]
+unique_name_in_owner = true
 visible = false
 z_index = -5
 anchors_preset = 15

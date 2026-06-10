@@ -17,10 +17,14 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_jbn6b")
 
-[node name="Background" type="TextureRect" parent="." unique_id=207381889]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="BlurOverlay" type="ColorRect" parent="." unique_id=1232275127]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.49747366, 0.49747366, 0.49747366, 0.42745098)
 
 [node name="Label" type="Label" parent="." unique_id=126631912]
 layout_mode = 1

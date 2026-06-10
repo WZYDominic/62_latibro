@@ -22,6 +22,8 @@ var p2_fighter: PackedScene
 @onready var click: AudioStreamPlayer2D = %Click
 @onready var hover: AudioStreamPlayer2D = %Hover
 
+@onready var blur_overlay: ColorRect = %BlurOverlay
+
 func _ready() -> void:
 	if passed_map_thumbnail:
 		map_preview.texture = passed_background
@@ -37,6 +39,7 @@ func _ready() -> void:
 	p2CGhighlight.hide()
 	
 	connect_all_buttons(self)
+	apply_blur()
 
 # P1 Selections
 func _on_p_1_metal_girl_pressed() -> void:
@@ -100,3 +103,7 @@ func play_hover_sound() -> void:
 
 func play_click_sound() -> void:
 	click.play()
+
+func apply_blur() -> void:
+	blur_overlay.show()
+	blur_overlay.modulate.a = 1.0

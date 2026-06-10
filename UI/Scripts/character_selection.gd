@@ -19,6 +19,9 @@ var p2_fighter: PackedScene
 @onready var p2MGhighlight: ReferenceRect = $VBoxContainer/HBoxContainer/p2/p2MetalGirl/Highlight
 @onready var p2CGhighlight: ReferenceRect = $VBoxContainer/HBoxContainer/p2/p2CrystalGuy/Highlight
 
+@onready var click: AudioStreamPlayer2D = %Click
+@onready var hover: AudioStreamPlayer2D = %Hover
+
 func _ready() -> void:
 	if passed_map_thumbnail:
 		map_preview.texture = passed_background
@@ -32,6 +35,8 @@ func _ready() -> void:
 	p1CGhighlight.hide()
 	p2MGhighlight.hide()
 	p2CGhighlight.hide()
+	
+	connect_all_buttons(self)
 
 # P1 Selections
 func _on_p_1_metal_girl_pressed() -> void:
@@ -79,3 +84,19 @@ func _on_fight_pressed() -> void:
 
 func _on_back_pressed() -> void:
 	TransitionManager.fade_to_file(map_select_scene)
+
+func connect_all_buttons(root_node: Node) -> void:
+	for child in root_node.get_children():
+		if child is BaseButton:
+			if not child.mouse_entered.is_connected(play_hover_sound):
+				child.mouse_entered.connect(play_hover_sound)
+			if not child.pressed.is_connected(play_click_sound):
+				child.pressed.connect(play_click_sound)
+		if child.get_child_count() > 0:
+			connect_all_buttons(child)
+
+func play_hover_sound() -> void:
+	hover.play()
+
+func play_click_sound() -> void:
+	click.play()

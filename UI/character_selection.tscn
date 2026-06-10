@@ -4,7 +4,7 @@
 [ext_resource type="FontFile" uid="uid://drlwx6tttn50y" path="res://UI/Fonts/PixelOperator8-Bold.ttf" id="2_hhfm1"]
 [ext_resource type="Texture2D" uid="uid://k4lnnwnu4ox" path="res://Assets/Character Sprites/MetalGirl/metal_bladekeeper.png" id="3_fmww8"]
 [ext_resource type="Texture2D" uid="uid://b40iifror5byo" path="res://Assets/Character Sprites/CrystalGuy/crystal_mauler.png" id="4_b3w26"]
-[ext_resource type="AudioStream" uid="uid://ikqn3y705178" path="res://Assets/Sounds/sfx/button/button_fx_low_007_cc0_avr.wav" id="5_fmww8"]
+[ext_resource type="AudioStream" uid="uid://diete66ojjw62" path="res://Assets/Sounds/sfx/button/button_fx_verse_006_cc0_avr.wav" id="5_fmww8"]
 [ext_resource type="AudioStream" uid="uid://bt467h62o36r1" path="res://Assets/Sounds/sfx/button/button_fx_verse_011_cc0_avr.wav" id="6_b3w26"]
 
 [node name="CharacterSelection" type="Control" unique_id=281899095]

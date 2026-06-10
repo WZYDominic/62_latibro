@@ -13,8 +13,11 @@ var passed_background: Texture2D
 
 @onready var carousel: CarouselContainer = $CarouselContainer
 
+@onready var blur_overlay: ColorRect = $BlurOverlay
+
 func _ready() -> void:
 	connect_all_buttons(self)
+	apply_blur()
 
 func map_selected(map_path: String, thumb_texture: Texture2D, map_name: String) -> void:
 	var character_select_resource = load(character_select_scene)
@@ -25,6 +28,12 @@ func map_selected(map_path: String, thumb_texture: Texture2D, map_name: String) 
 	char_select_instance.passed_map_thumbnail = thumb_texture
 	char_select_instance.passed_map_name = map_name
 	
+	if has_node("BackgroundGenerator"):
+		var background = $BackgroundGenerator
+		remove_child(background)
+		char_select_instance.add_child(background)
+		char_select_instance.move_child(background, 0)
+	
 	TransitionManager.fade_to_instance(char_select_instance)
 	
 	#get_tree().root.add_child(char_select_instance)
@@ -34,7 +43,6 @@ func map_selected(map_path: String, thumb_texture: Texture2D, map_name: String) 
 
 func _on_back_button_pressed() -> void:
 	TransitionManager.fade_to_file(main_menu_scene)
-
 
 func _on_left_button_pressed() -> void:
 	carousel._left()
@@ -68,3 +76,7 @@ func play_hover_sound() -> void:
 
 func play_click_sound() -> void:
 	click.play()
+
+func apply_blur() -> void:
+	blur_overlay.show()
+	blur_overlay.modulate.a = 1.0

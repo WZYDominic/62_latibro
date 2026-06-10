@@ -11,6 +11,7 @@ var p2_incoming_fighter: PackedScene
 @onready var count_down: Label = $Camera2D/CountDown
 
 func _ready() -> void:
+	TransitionManager.can_pause = false
 	count_down.hide()
 	spawn_fighter()
 	start_match_sequence()
@@ -47,3 +48,5 @@ func start_match_sequence() -> void:
 	
 	await get_tree().create_timer(1.0).timeout
 	count_down.hide()
+	
+	TransitionManager.can_pause = true

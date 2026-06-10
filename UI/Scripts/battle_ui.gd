@@ -27,7 +27,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	# 1. Listen for pause keyboard inputs
-	if Input.is_action_just_pressed("pause"):
+	if Input.is_action_just_pressed("pause") and TransitionManager.can_pause:
 		toggle_pause()
 		
 	# 2. Continually update the player HUD values
@@ -58,7 +58,8 @@ func update_hud() -> void:
 
 
 func _on_pause_button_pressed() -> void:
-	toggle_pause()
+	if TransitionManager.can_pause:
+		toggle_pause()
 
 func _on_fighter_died(dead_player_id: int) -> void:
 	if dead_player_id == 1:

@@ -3,6 +3,7 @@ extends CanvasLayer
 @onready var fade_rect: ColorRect = $FadeRect
 @onready var shader_rect: ColorRect = $ShaderRect
 
+var can_pause: bool = true
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

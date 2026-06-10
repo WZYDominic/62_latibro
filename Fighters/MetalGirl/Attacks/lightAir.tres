@@ -2,13 +2,6 @@
 
 [ext_resource type="Script" uid="uid://bshp0wfaen843" path="res://Fighters/Scripts/Damage.gd" id="1_ysqv6"]
 
-[sub_resource type="Curve" id="Curve_ysqv6"]
-
-[sub_resource type="Curve" id="Curve_j4a4j"]
-_limits = [-1.0, 1.0, 0.0, 1.0]
-_data = [Vector2(0.19093539, -0.017966151), 0.0, 0.0, 0, 0]
-point_count = 1
-
 [resource]
 script = ExtResource("1_ysqv6")
 attack_id = "lightAir"
@@ -18,7 +11,4 @@ stunTime = 0.3
 knock_x = 20.0
 knock_y = 50.0
 knock_scaling = 0.6
-move_x = SubResource("Curve_ysqv6")
-move_y = SubResource("Curve_j4a4j")
-lock_movement = true
 metadata/_custom_type_script = "uid://bshp0wfaen843"

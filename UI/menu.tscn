@@ -15,9 +15,9 @@
 [ext_resource type="Shader" uid="uid://ddby8806xr6qo" path="res://UI/curve_text.gdshader" id="4_xbecv"]
 [ext_resource type="FontFile" uid="uid://doucxa74w161n" path="res://UI/Fonts/PixelOperator8.ttf" id="6_cvc1e"]
 [ext_resource type="Theme" uid="uid://c6dmvka1fx8a8" path="res://UI/Fonts/normal_text.tres" id="10_wcfn6"]
-[ext_resource type="AudioStream" uid="uid://ta7p3e18uxxw" path="res://Assets/Sounds/sfx/button/button_fx_mid_002_01_cc0_avr.wav" id="15_xbecv"]
 [ext_resource type="AudioStream" uid="uid://bt467h62o36r1" path="res://Assets/Sounds/sfx/button/button_fx_verse_011_cc0_avr.wav" id="16_emkvv"]
 [ext_resource type="Shader" path="res://UI/crt_effect.gdshader" id="16_l308b"]
+[ext_resource type="AudioStream" uid="uid://ikqn3y705178" path="res://Assets/Sounds/sfx/button/button_fx_low_007_cc0_avr.wav" id="17_emkvv"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_emkvv"]
 shader = ExtResource("4_xbecv")
@@ -550,7 +550,7 @@ mouse_filter = 2
 
 [node name="Click" type="AudioStreamPlayer2D" parent="Sounds" unique_id=1888861016]
 unique_name_in_owner = true
-stream = ExtResource("15_xbecv")
+stream = ExtResource("17_emkvv")
 bus = &"SFX"
 
 [node name="Hover" type="AudioStreamPlayer2D" parent="Sounds" unique_id=1651110615]

@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dyxdb6bxohdoe" path="res://UI/pause_menu.tscn" id="2_xs5rh"]
 [ext_resource type="Texture2D" uid="uid://d2tosiuwk5rm8" path="res://UI/Fonts/Box.png" id="5_6lemi"]
 [ext_resource type="PackedScene" uid="uid://deqa53g55oq6e" path="res://UI/end_game_screen.tscn" id="6_8vay6"]
-[ext_resource type="AudioStream" uid="uid://ta7p3e18uxxw" path="res://Assets/Sounds/sfx/button/button_fx_mid_002_01_cc0_avr.wav" id="7_8vay6"]
+[ext_resource type="AudioStream" uid="uid://ikqn3y705178" path="res://Assets/Sounds/sfx/button/button_fx_low_007_cc0_avr.wav" id="7_8vay6"]
 [ext_resource type="AudioStream" uid="uid://bt467h62o36r1" path="res://Assets/Sounds/sfx/button/button_fx_verse_011_cc0_avr.wav" id="8_d7hjq"]
 
 [node name="GUI" type="CanvasLayer" unique_id=824994884]

@@ -62,6 +62,12 @@ var DASH_DOWN_ACCEL = 1.0
 const MAX_DASHES = 2
 var dashes_remain = MAX_DASHES
 
+# Dashing Trails
+var trail_timer = 0.0
+const TRAIL_INTERVAL = 0.05 # Seconds between Trail Spawns
+const TRAIL_FADE_TIME = 0.25 # How long each Trail lasts
+const TRAIL_OFFSET = 0.05 # Distance the Trail Spawns away from Character
+
 # Hitlag, applied right before Stun, scales based on Damage
 var hitlag_multiplier = 0.01
 var hitlag_timer = 0.0
@@ -221,9 +227,10 @@ func exit_state(state):
 			curr_max_fall_speed = MAX_NORMAL_FALL_SPEED
 			set_collision_mask_value(PLATFORM_LAYER, true)
 		State.DASH:
-			hurtbox.monitorable = true
+			hurtbox.set_deferred("monitorable", true)
 			hurtbox.visible = true
 			dash_chain_ready = false
+			trail_timer = 0.0
 			sprite.modulate = Color(1,1,1)
 		State.ATTACK:
 			update_direction()
@@ -251,7 +258,7 @@ func enter_state(state):
 			update_direction()
 			toggle_flip_sprite()
 			if !is_on_floor():
-				hurtbox.monitorable = false
+				hurtbox.set_deferred("monitorable", false)
 				hurtbox.visible = false
 				dashes_remain -= 1
 				sprite.modulate = Color(3.0,3.0,3.0)
@@ -259,6 +266,7 @@ func enter_state(state):
 			velocity.y = vertical_direction * SPEED * Y_DASH_SPEED
 			dash_timer = DASH_TIME
 			dash_chain_ready = false
+			trail_timer = 0.0
 			animation_player.play("dash")
 		State.STUN:
 			animation_player.play("stun")
@@ -410,6 +418,11 @@ func state_dash(delta):
 	
 	if dash_timer <= DASH_TIME - DASH_CHAIN_DELAY:
 		dash_chain_ready = true
+	
+	trail_timer += delta
+	if trail_timer >= TRAIL_INTERVAL:
+		trail_timer = 0.0
+		spawn_trail()
 	
 	if dash_timer <= 0:
 		update_direction()
@@ -621,6 +634,32 @@ func curr_facing_direction() -> int:
 		#direction = -1
 	#else:
 		#direction = 1
+
+func spawn_trail():
+	var trail = Sprite2D.new()
+	trail.texture = sprite.texture
+	trail.hframes = sprite.hframes
+	trail.vframes = sprite.vframes
+	trail.frame = sprite.frame
+	trail.centered = sprite.centered
+	trail.offset = sprite.offset
+	trail.scale = sprite.scale
+	trail.flip_h = sprite.flip_h
+	if is_on_floor():
+		trail.modulate = Color(1.0,1.0,1.0,0.7)
+	else:
+		trail.modulate = Color(3.0,3.0,3.0,0.7)
+
+	var offset = -velocity * TRAIL_OFFSET
+	trail.global_position = global_position + offset
+
+	get_tree().root.add_child(trail)
+
+	var tween = trail.create_tween().set_parallel(true)
+	tween.tween_property(trail, "modulate:a", 0.0, TRAIL_FADE_TIME)
+	tween.tween_property(trail, "scale", trail.scale * 0.9, TRAIL_FADE_TIME)
+	await tween.finished
+	trail.queue_free()
 
 func respawn():
 	input_buffer.clear()

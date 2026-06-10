@@ -16,7 +16,7 @@
 [ext_resource type="FontFile" uid="uid://doucxa74w161n" path="res://UI/Fonts/PixelOperator8.ttf" id="6_cvc1e"]
 [ext_resource type="Theme" uid="uid://c6dmvka1fx8a8" path="res://UI/Fonts/normal_text.tres" id="10_wcfn6"]
 [ext_resource type="AudioStream" uid="uid://bt467h62o36r1" path="res://Assets/Sounds/sfx/button/button_fx_verse_011_cc0_avr.wav" id="16_emkvv"]
-[ext_resource type="Shader" path="res://UI/crt_effect.gdshader" id="16_l308b"]
+[ext_resource type="Shader" uid="uid://qymcp7a5eban" path="res://UI/crt_effect.gdshader" id="16_l308b"]
 [ext_resource type="AudioStream" uid="uid://diete66ojjw62" path="res://Assets/Sounds/sfx/button/button_fx_verse_006_cc0_avr.wav" id="17_emkvv"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_emkvv"]
@@ -32,24 +32,24 @@ default_font_size = 25
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_e3ygf"]
 shader = ExtResource("16_l308b")
 shader_parameter/overlay = true
-shader_parameter/scanlines_opacity = 0.4
-shader_parameter/scanlines_width = 0.25
-shader_parameter/grille_opacity = 0.3
-shader_parameter/resolution = Vector2(1152, 648)
+shader_parameter/scanlines_opacity = 0.10000000475
+shader_parameter/scanlines_width = 0.10000000475
+shader_parameter/grille_opacity = 0.10000000475
+shader_parameter/resolution = Vector2(640, 480)
 shader_parameter/pixelate = false
 shader_parameter/roll = true
-shader_parameter/roll_speed = 8.0
-shader_parameter/roll_size = 15.0000007125
-shader_parameter/roll_variation = 1.8
-shader_parameter/distort_intensity = 0.05
-shader_parameter/noise_opacity = 0.4
+shader_parameter/roll_speed = 1.9
+shader_parameter/roll_size = 30.000001425
+shader_parameter/roll_variation = 0.50000002049012
+shader_parameter/distort_intensity = 0.010000000475
+shader_parameter/noise_opacity = 0.30000001425
 shader_parameter/noise_speed = 5.0
 shader_parameter/static_noise_intensity = 0.06
-shader_parameter/aberration = 0.03
+shader_parameter/aberration = 4.7499999933364734e-08
 shader_parameter/brightness = 1.4
 shader_parameter/discolor = false
 shader_parameter/warp_amount = 0.0
-shader_parameter/clip_warp = false
+shader_parameter/clip_warp = true
 shader_parameter/vignette_intensity = 0.4
 shader_parameter/vignette_opacity = 0.5
 

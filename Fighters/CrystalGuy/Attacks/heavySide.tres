@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bshp0wfaen843" path="res://Fighters/Scripts/Damage.gd" id="1_1v2cx"]
 
 [sub_resource type="Curve" id="Curve_1v2cx"]
-_data = [Vector2(0.27499998, 0.056179762), 0.0, 0.0, 0, 0, Vector2(0.51, 1), 0.0, 0.0, 0, 0]
+_data = [Vector2(0.27499998, 0.056179762), 0.0, 0.0, 0, 0, Vector2(0.57, 0.3595506), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [resource]
@@ -12,8 +12,9 @@ attack_id = "heavySide"
 animation = "heavySide"
 amount = 15.0
 stunTime = 0.3
-knock_x = 200.0
+knock_x = 300.0
 knock_y = -100.0
+knock_scaling = 0.3
 move_x = SubResource("Curve_1v2cx")
 lock_movement = true
 metadata/_custom_type_script = "uid://bshp0wfaen843"

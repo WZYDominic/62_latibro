@@ -22,8 +22,8 @@ enum State {
 	FALL,
 	ATTACK,
 	DASH,
-	STUN
-	#LEDGE,
+	STUN,
+	WALLSLIDE
 	#PARRY
 }
 
@@ -67,6 +67,7 @@ var trail_timer = 0.0
 const TRAIL_INTERVAL = 0.05 # Seconds between Trail Spawns
 const TRAIL_FADE_TIME = 0.25 # How long each Trail lasts
 const TRAIL_OFFSET = 0.05 # Distance the Trail Spawns away from Character
+var trail_is_on_floor = true
 
 # Hitlag, applied right before Stun, scales based on Damage
 var hitlag_multiplier = 0.01
@@ -151,6 +152,7 @@ func _ready():
 
 # MAIN LOOP
 func _physics_process(delta: float) -> void:
+	# =============== Priority =================
 	# Record Inputs into Buffer
 	for action in buffered_actions:
 		if Input.is_action_just_pressed(action):
@@ -174,8 +176,9 @@ func _physics_process(delta: float) -> void:
 		input_buffer[action] -= delta
 		if input_buffer[action] <= 0:
 			input_buffer.erase(action)
+	# ==========================================
 	
-	# === Matches Current Player State ===
+	# ====== Matches Current Player State ======
 	match current_state:
 		State.IDLE: state_idle(delta)
 		State.RUN: state_run(delta)
@@ -184,6 +187,8 @@ func _physics_process(delta: float) -> void:
 		State.DASH: state_dash(delta)
 		State.STUN: state_stun(delta)
 		State.ATTACK: state_attack(delta)
+		State.WALLSLIDE: state_wallslide(delta)
+	# ==========================================
 	
 	# === Global Function Handlers, Gating which State can call them if needed ===
 	# Updates Input Direction
@@ -231,6 +236,7 @@ func exit_state(state):
 			hurtbox.visible = true
 			dash_chain_ready = false
 			trail_timer = 0.0
+			trail_is_on_floor = true
 			sprite.modulate = Color(1,1,1)
 		State.ATTACK:
 			update_direction()
@@ -261,6 +267,7 @@ func enter_state(state):
 				hurtbox.set_deferred("monitorable", false)
 				hurtbox.visible = false
 				dashes_remain -= 1
+				trail_is_on_floor = false
 				sprite.modulate = Color(3.0,3.0,3.0)
 			velocity.x = direction * SPEED * X_DASH_SPEED
 			velocity.y = vertical_direction * SPEED * Y_DASH_SPEED
@@ -466,6 +473,9 @@ func state_attack(delta):
 			update_direction()
 		handle_x_movement(delta)
 
+func state_wallslide(delta):
+	pass
+
 # Checking Jump Inputs
 func input_jump():
 	if is_buffered("jump_"):
@@ -645,7 +655,7 @@ func spawn_trail():
 	trail.offset = sprite.offset
 	trail.scale = sprite.scale
 	trail.flip_h = sprite.flip_h
-	if is_on_floor():
+	if trail_is_on_floor:
 		trail.modulate = Color(1.0,1.0,1.0,0.7)
 	else:
 		trail.modulate = Color(3.0,3.0,3.0,0.7)

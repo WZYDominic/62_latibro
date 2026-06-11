@@ -2,11 +2,31 @@
 
 [ext_resource type="Script" uid="uid://cn2qs5m8jovoo" path="res://UI/Scripts/pause_menu.gd" id="1_8rf44"]
 [ext_resource type="FontFile" uid="uid://drlwx6tttn50y" path="res://UI/Fonts/PixelOperator8-Bold.ttf" id="1_rrvs5"]
-[ext_resource type="Shader" uid="uid://bhn1uy1b8nw1o" path="res://UI/pause_menu.gdshader" id="2_r2i2h"]
+[ext_resource type="Shader" uid="uid://qymcp7a5eban" path="res://UI/crt_effect.gdshader" id="2_03fe5"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_oykix"]
-shader = ExtResource("2_r2i2h")
-shader_parameter/amount = 2.8690001362775
+shader = ExtResource("2_03fe5")
+shader_parameter/overlay = false
+shader_parameter/scanlines_opacity = 0.4
+shader_parameter/scanlines_width = 0.25
+shader_parameter/grille_opacity = 0.3
+shader_parameter/resolution = Vector2(640, 480)
+shader_parameter/pixelate = false
+shader_parameter/roll = false
+shader_parameter/roll_speed = 8.0
+shader_parameter/roll_size = 15.0
+shader_parameter/roll_variation = 1.8
+shader_parameter/distort_intensity = 0.05
+shader_parameter/noise_opacity = 0.4
+shader_parameter/noise_speed = 3.0
+shader_parameter/static_noise_intensity = 0.030000001425
+shader_parameter/aberration = 0.010000047974999982
+shader_parameter/brightness = 1.4
+shader_parameter/discolor = false
+shader_parameter/warp_amount = 0.50000002375
+shader_parameter/clip_warp = false
+shader_parameter/vignette_intensity = 0.4
+shader_parameter/vignette_opacity = 0.5
 
 [sub_resource type="Theme" id="Theme_8rf44"]
 default_font = ExtResource("1_rrvs5")
@@ -29,18 +49,11 @@ script = ExtResource("1_8rf44")
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1410851851]
 material = SubResource("ShaderMaterial_oykix")
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -93405.0
-offset_top = -49019.0
-offset_right = -49698.25
-offset_bottom = -21892.5
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(4, 4)
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=882115273]
 layout_mode = 1

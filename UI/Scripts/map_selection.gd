@@ -13,11 +13,11 @@ var passed_background: Texture2D
 
 @onready var carousel: CarouselContainer = $CarouselContainer
 
-@onready var blur_overlay: ColorRect = $BlurOverlay
+#@onready var blur_overlay: ColorRect = $BlurOverlay
 
 func _ready() -> void:
 	connect_all_buttons(self)
-	apply_blur()
+	#apply_blur()
 
 func map_selected(map_path: String, thumb_texture: Texture2D, map_name: String) -> void:
 	var character_select_resource = load(character_select_scene)
@@ -77,6 +77,6 @@ func play_hover_sound() -> void:
 func play_click_sound() -> void:
 	click.play()
 
-func apply_blur() -> void:
-	blur_overlay.show()
-	blur_overlay.modulate.a = 1.0
+#func apply_blur() -> void:
+	#blur_overlay.show()
+	#blur_overlay.modulate.a = 1.0

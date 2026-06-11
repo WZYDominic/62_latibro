@@ -39,7 +39,7 @@ func _ready() -> void:
 	p2CGhighlight.hide()
 	
 	connect_all_buttons(self)
-	apply_blur()
+	#apply_blur()
 
 # P1 Selections
 func _on_p_1_metal_girl_pressed() -> void:
@@ -86,7 +86,15 @@ func _on_fight_pressed() -> void:
 	#self.queue_free()
 
 func _on_back_pressed() -> void:
-	TransitionManager.fade_to_file(map_select_scene)
+	#TransitionManager.fade_to_file(map_select_scene)
+	var map_scene = load(map_select_scene)
+	var map_scene_instance = map_scene.instantiate()
+	if has_node("BackgroundGenerator"):
+		var background = $BackgroundGenerator
+		remove_child(background)
+		map_scene_instance.add_child(background)
+		map_scene_instance.move_child(background, 0)
+	TransitionManager.fade_to_instance(map_scene_instance)
 
 func connect_all_buttons(root_node: Node) -> void:
 	for child in root_node.get_children():
@@ -104,6 +112,6 @@ func play_hover_sound() -> void:
 func play_click_sound() -> void:
 	click.play()
 
-func apply_blur() -> void:
-	blur_overlay.show()
-	blur_overlay.modulate.a = 1.0
+#func apply_blur() -> void:
+	#blur_overlay.show()
+	#blur_overlay.modulate.a = 1.0

@@ -61,6 +61,10 @@ func _on_practice_map_pressed() -> void:
 	var prac_texture = $CarouselContainer/Control/PracticeMap.texture_normal
 	map_selected("res://Maps/practiceMap/test_scene.tscn", prac_texture, "Practice Arena")
 
+func _on_forest_map_pressed() -> void:
+	var for_texture = $CarouselContainer/Control/ForestMap.texture_normal
+	map_selected("res://Maps/map03/map_03.tscn", for_texture, "Forest")
+
 func connect_all_buttons(root_node: Node) -> void:
 	for child in root_node.get_children():
 		if child is BaseButton:

@@ -251,6 +251,7 @@ position_smoothing_enabled = true
 script = ExtResource("8_w1ptq")
 maxZoom = 3.0
 minZoom = 1.5
+metadata/_edit_group_ = true
 
 [node name="CountDown" type="Label" parent="Camera2D" unique_id=2053390007]
 anchors_preset = 8

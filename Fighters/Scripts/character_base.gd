@@ -22,8 +22,8 @@ enum State {
 	FALL,
 	ATTACK,
 	DASH,
-	STUN
-	#LEDGE,
+	STUN,
+	WALLSLIDE
 	#PARRY
 }
 
@@ -187,6 +187,8 @@ func _physics_process(delta: float) -> void:
 		State.DASH: state_dash(delta)
 		State.STUN: state_stun(delta)
 		State.ATTACK: state_attack(delta)
+		State.WALLSLIDE: state_wallslide(delta)
+	# ==========================================
 	
 	# === Global Function Handlers, Gating which State can call them if needed ===
 	# Updates Input Direction
@@ -470,6 +472,9 @@ func state_attack(delta):
 		if !current_damage.lock_movement:
 			update_direction()
 		handle_x_movement(delta)
+
+func state_wallslide(delta):
+	pass
 
 # Checking Jump Inputs
 func input_jump():

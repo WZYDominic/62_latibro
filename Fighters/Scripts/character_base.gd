@@ -69,6 +69,11 @@ const TRAIL_FADE_TIME = 0.25 # How long each Trail lasts
 const TRAIL_OFFSET = 0.05 # Distance the Trail Spawns away from Character
 var trail_is_on_floor = true
 
+# Wall Sliding
+var INIT_WALL_SLIDE_SPEED = 10.0
+var WALL_SLIDE_FRICTION = 800.0
+var MAX_WALL_SLIDE_SPEED = 200.0
+
 # Hitlag, applied right before Stun, scales based on Damage
 var hitlag_multiplier = 0.01
 var hitlag_timer = 0.0
@@ -202,11 +207,11 @@ func _physics_process(delta: float) -> void:
 		handle_x_movement(delta)
 	
 	# Handle Y-Axis Movement / Gravity
-	if current_state not in [State.IDLE, State.RUN, State.DASH, State.ATTACK]:
+	if current_state not in [State.IDLE, State.RUN, State.DASH, State.ATTACK, State.WALLSLIDE]:
 		handle_y_movement(delta)
 	
 	# Flip Sprites based on Direction
-	if current_state not in [State.ATTACK, State.STUN, State.DASH]:
+	if current_state not in [State.ATTACK, State.STUN, State.DASH, State.WALLSLIDE]:
 		toggle_flip_sprite()
 
 	# Drop Through Platforms
@@ -280,6 +285,13 @@ func enter_state(state):
 		State.ATTACK:
 			attack_facing = curr_facing_direction()
 			animation_player.play(current_damage.animation)
+		State.WALLSLIDE:
+			jumps_remain = MAX_JUMPS
+			dashes_remain = MAX_DASHES
+			recoveries_remain = MAX_RECOVERIES
+			velocity.y = INIT_WALL_SLIDE_SPEED
+			velocity.x = 0
+			animation_player.play("fall")
 
 # Constantly Update States
 func state_idle(delta):
@@ -358,6 +370,11 @@ func state_jump(delta):
 		change_state(State.FALL)
 		return
 
+	# Wall Slide
+	if is_on_wall_only():
+		change_state(State.WALLSLIDE)
+		return
+
 	# Start Falling
 	if velocity.y > 0:
 		change_state(State.FALL)
@@ -392,6 +409,11 @@ func state_fall(delta):
 			is_fast_falling = false
 			set_collision_mask_value(PLATFORM_LAYER, true)
 			curr_max_fall_speed = MAX_NORMAL_FALL_SPEED
+
+	# Wall Slide
+	if is_on_wall_only():
+		change_state(State.WALLSLIDE)
+		return
 
 	# Landed
 	if is_on_floor():
@@ -474,7 +496,19 @@ func state_attack(delta):
 		handle_x_movement(delta)
 
 func state_wallslide(delta):
-	pass
+	velocity.y += (get_gravity().y - WALL_SLIDE_FRICTION) * delta
+	velocity.y = min(velocity.y, MAX_WALL_SLIDE_SPEED)
+	
+	if !is_on_wall_only():
+		if is_on_floor():
+			if direction == 0:
+				change_state(State.IDLE)
+			else:
+				change_state(State.RUN)
+			return
+		else:
+			change_state(State.FALL)
+			return
 
 # Checking Jump Inputs
 func input_jump():

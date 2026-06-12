@@ -361,7 +361,7 @@ physics_layer_0/collision_mask = 0
 sources/3 = SubResource("TileSetAtlasSource_hcykv")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gsmtk"]
-size = Vector2(94, 7)
+size = Vector2(94, 0.5)
 
 [node name="Log" type="AnimatableBody2D" unique_id=1163074345]
 collision_layer = 2
@@ -393,5 +393,5 @@ collision_layer = 8
 collision_mask = 16
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=225422979]
-position = Vector2(-216, 40)
+position = Vector2(-216, 34.25)
 shape = SubResource("RectangleShape2D_gsmtk")

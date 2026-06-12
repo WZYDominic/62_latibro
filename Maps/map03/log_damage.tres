@@ -6,5 +6,6 @@
 script = ExtResource("1_p7yx2")
 amount = 30.0
 stunTime = 0.6
-knock_y = 50.0
+knock_y = 20.0
+knock_scaling = 1.5
 metadata/_custom_type_script = "uid://bshp0wfaen843"

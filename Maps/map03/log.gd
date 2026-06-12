@@ -16,21 +16,17 @@ func _ready() -> void:
 	trigger_zone.body_entered.connect(_on_trigger_zone_body_entered)
 	#hit_box.body_entered.connect(_on_lethal_hitbox_body_entered)
 
-#func _on_lethal_hitbox_body_entered(body: Node2D) -> void:
-	#print("Hitbox overlapped with: ", body.name)
-	#if is_falling and "player_id" in body:
-		#if body.has_method("take_damage"):
-			#body.take_damage(log_damage_stats, global_position.x)
-			#
-
 func _physics_process(delta: float) -> void:
 	if is_falling:
-		var bodies = hit_box.get_overlapping_bodies()
-		for body in bodies:
-			if "player_id":
-				players_hit_this_drop.append(body)
-				if body.has_method("take_damage"):
-					body.take_damage(log_damage_stats, global_position.x)
+		var areas = hit_box.get_overlapping_areas()
+		
+		for area in areas:
+			var player = area.get_parent()
+			if "player_id" in player and player not in players_hit_this_drop:
+				players_hit_this_drop.append(player)
+				if player.has_method("take_damage"):
+					player.take_damage(log_damage_stats, global_position.x)
+					print("SMASH! Player ", player.player_id, " hit!")
 
 func _on_trigger_zone_body_entered(body: Node2D) -> void:
 	if is_triggered:
@@ -57,6 +53,7 @@ func start_fall_sequence() -> void:
 	var drop_tween = create_tween()
 	var target_pos = Vector2(position.x, position.y + 2000)
 	drop_tween.tween_property(self, "position", target_pos, 1.5).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_EXPO)
+	
 	
 	
 	await get_tree().create_timer(15.0).timeout

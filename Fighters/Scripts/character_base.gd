@@ -70,9 +70,9 @@ const TRAIL_OFFSET = 0.05 # Distance the Trail Spawns away from Character
 var trail_is_on_floor = true
 
 # Wall Sliding & Wall Jump
-var WALL_SLIDE_ACCEL = 300.0
-var WALL_FRICTION = 800.0
-var TARGET_WALL_SLIDE_SPEED = 100.0
+var WALL_SLIDE_ACCEL = 75.0
+var WALL_FRICTION = 1300.0
+var TARGET_WALL_SLIDE_SPEED = 150.0
 const WALL_JUMP_VELOCITY_X = 250.0
 const WALL_JUMP_VELOCITY_Y = -350.0
 var wall_normal_x = 0.0

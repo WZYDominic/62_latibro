@@ -371,7 +371,7 @@ func state_jump(delta):
 		return
 
 	# Wall Slide
-	if is_on_wall_only():
+	if is_on_wall_only() and direction != 0:
 		change_state(State.WALLSLIDE)
 		return
 
@@ -411,7 +411,7 @@ func state_fall(delta):
 			curr_max_fall_speed = MAX_NORMAL_FALL_SPEED
 
 	# Wall Slide
-	if is_on_wall_only():
+	if is_on_wall_only() and direction != 0:
 		change_state(State.WALLSLIDE)
 		return
 
@@ -499,7 +499,7 @@ func state_wallslide(delta):
 	velocity.y += (get_gravity().y - WALL_SLIDE_FRICTION) * delta
 	velocity.y = min(velocity.y, MAX_WALL_SLIDE_SPEED)
 	
-	if !is_on_wall_only():
+	if !is_on_wall_only() or direction == 0:
 		if is_on_floor():
 			if direction == 0:
 				change_state(State.IDLE)

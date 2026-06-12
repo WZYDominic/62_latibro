@@ -922,7 +922,7 @@ animations = [{
 }],
 "loop": true,
 "name": &"earth",
-"speed": 8.0
+"speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -1077,7 +1077,7 @@ animations = [{
 }],
 "loop": true,
 "name": &"gasgiant",
-"speed": 12.0
+"speed": 9.0
 }]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_p4wqd"]

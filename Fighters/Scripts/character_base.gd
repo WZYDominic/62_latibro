@@ -69,10 +69,13 @@ const TRAIL_FADE_TIME = 0.25 # How long each Trail lasts
 const TRAIL_OFFSET = 0.05 # Distance the Trail Spawns away from Character
 var trail_is_on_floor = true
 
-# Wall Sliding
-var INIT_WALL_SLIDE_SPEED = 10.0
-var WALL_SLIDE_FRICTION = 800.0
-var MAX_WALL_SLIDE_SPEED = 200.0
+# Wall Sliding & Wall Jump
+var WALL_SLIDE_ACCEL = 300.0
+var WALL_FRICTION = 800.0
+var TARGET_WALL_SLIDE_SPEED = 100.0
+const WALL_JUMP_VELOCITY_X = 250.0
+const WALL_JUMP_VELOCITY_Y = -350.0
+var wall_normal_x = 0.0
 
 # Hitlag, applied right before Stun, scales based on Damage
 var hitlag_multiplier = 0.01
@@ -258,8 +261,9 @@ func enter_state(state):
 			recoveries_remain = MAX_RECOVERIES
 			animation_player.play("run")
 		State.JUMP:
-			velocity.y = JUMP_VELOCITY
-			jumps_remain -= 1
+			if previous_state != State.WALLSLIDE:
+				velocity.y = JUMP_VELOCITY
+				jumps_remain -= 1
 			animation_player.play("jump")
 		State.FALL:
 			animation_player.play("fall")
@@ -289,8 +293,11 @@ func enter_state(state):
 			jumps_remain = MAX_JUMPS
 			dashes_remain = MAX_DASHES
 			recoveries_remain = MAX_RECOVERIES
-			velocity.y = INIT_WALL_SLIDE_SPEED
+			if velocity.y < 0:
+				velocity.y = 0
 			velocity.x = 0
+			wall_normal_x = sign(get_wall_normal().x)
+			toggle_flip_sprite_wall()
 			animation_player.play("fall")
 
 # Constantly Update States
@@ -371,7 +378,7 @@ func state_jump(delta):
 		return
 
 	# Wall Slide
-	if is_on_wall_only() and direction != 0:
+	if is_on_wall_only():
 		change_state(State.WALLSLIDE)
 		return
 
@@ -411,7 +418,7 @@ func state_fall(delta):
 			curr_max_fall_speed = MAX_NORMAL_FALL_SPEED
 
 	# Wall Slide
-	if is_on_wall_only() and direction != 0:
+	if is_on_wall_only():
 		change_state(State.WALLSLIDE)
 		return
 
@@ -496,10 +503,18 @@ func state_attack(delta):
 		handle_x_movement(delta)
 
 func state_wallslide(delta):
-	velocity.y += (get_gravity().y - WALL_SLIDE_FRICTION) * delta
-	velocity.y = min(velocity.y, MAX_WALL_SLIDE_SPEED)
+	if velocity.y > TARGET_WALL_SLIDE_SPEED:
+		velocity.y = move_toward(velocity.y, TARGET_WALL_SLIDE_SPEED, WALL_FRICTION * delta)
+	else:
+		velocity.y = move_toward(velocity.y, TARGET_WALL_SLIDE_SPEED, WALL_SLIDE_ACCEL * delta)
 	
-	if !is_on_wall_only() or direction == 0:
+	if direction != 0 and sign(direction) == wall_normal_x:
+		velocity.x = wall_normal_x * WALL_JUMP_VELOCITY_X
+		velocity.y = WALL_JUMP_VELOCITY_Y
+		change_state(State.JUMP)
+		return
+	
+	if !is_on_wall_only():
 		if is_on_floor():
 			if direction == 0:
 				change_state(State.IDLE)
@@ -642,11 +657,20 @@ func toggle_flip_sprite():
 		sprite.flip_h = false
 		hurtbox.scale.x = 1
 		hitbox.scale.x = 1
-		
 	elif direction < 0:
 		sprite.flip_h = true
 		hurtbox.scale.x = -1
 		hitbox.scale.x = -1
+
+func toggle_flip_sprite_wall():
+	if wall_normal_x > 0:
+		sprite.flip_h = true
+		hurtbox.scale.x = -1
+		hitbox.scale.x = -1
+	elif wall_normal_x < 0:
+		sprite.flip_h = false
+		hurtbox.scale.x = 1
+		hitbox.scale.x = 1
 
 func update_direction():
 	direction = Input.get_axis(

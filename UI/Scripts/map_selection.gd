@@ -13,10 +13,13 @@ var passed_background: Texture2D
 
 @onready var carousel: CarouselContainer = $CarouselContainer
 
-#@onready var blur_overlay: ColorRect = $BlurOverlay
+var map_names: Array[String] = ["Forest", "Space", "Practice Arena"]
+var current_map_index: int = 0
+@onready var map_name: Label = $MapName
 
 func _ready() -> void:
 	connect_all_buttons(self)
+	update_map_label()
 	#apply_blur()
 
 func map_selected(map_path: String, thumb_texture: Texture2D, map_name: String) -> void:
@@ -46,11 +49,13 @@ func _on_back_button_pressed() -> void:
 
 func _on_left_button_pressed() -> void:
 	carousel._left()
-
+	current_map_index = (current_map_index - 1 + map_names.size()) % map_names.size()
+	update_map_label()
 
 func _on_right_button_pressed() -> void:
 	carousel._right()
-
+	current_map_index = (current_map_index + 1) % map_names.size()
+	update_map_label()
 
 func _on_space_map_pressed() -> void:
 	var space_texture = $CarouselContainer/Control/SpaceMap.texture_normal
@@ -81,6 +86,6 @@ func play_hover_sound() -> void:
 func play_click_sound() -> void:
 	click.play()
 
-#func apply_blur() -> void:
-	#blur_overlay.show()
-	#blur_overlay.modulate.a = 1.0
+func update_map_label() -> void:
+	map_name.text = map_names[current_map_index]
+	

@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://bnmbvnodcdya2"]
 
 [ext_resource type="PackedScene" uid="uid://ba6o585olttpi" path="res://UI/battle_ui.tscn" id="1_hbqbj"]
+[ext_resource type="Script" uid="uid://sf88p1125oav" path="res://Maps/map02/map_02.gd" id="1_tye84"]
 [ext_resource type="Script" uid="uid://wsqh3euguyxy" path="res://Maps/Elements/Scripts/parallax_offset.gd" id="2_85ok5"]
 [ext_resource type="Texture2D" uid="uid://cgpcnr2irt6om" path="res://Assets/World/Map2/1.png" id="3_7wtkq"]
 [ext_resource type="Texture2D" uid="uid://btukjub6lbmvp" path="res://Assets/World/Map2/tileset.png" id="3_v75cp"]
@@ -545,6 +546,7 @@ physics_layer_1/collision_mask = 0
 sources/0 = SubResource("TileSetAtlasSource_lbumj")
 
 [node name="Map02" type="Node2D" unique_id=256060941]
+script = ExtResource("1_tye84")
 
 [node name="GUI" parent="." unique_id=824994884 instance=ExtResource("1_hbqbj")]
 
@@ -607,10 +609,10 @@ collision_layer = 16
 unique_name_in_owner = true
 
 [node name="1Respawn" type="Marker2D" parent="Respawns" unique_id=125085128]
-position = Vector2(-94, -79)
+position = Vector2(-165, 30)
 
 [node name="2Respawn" type="Marker2D" parent="Respawns" unique_id=1414324290]
-position = Vector2(99, -82)
+position = Vector2(167, -70)
 
 [node name="Players" type="Node2D" parent="." unique_id=1344117600]
 unique_name_in_owner = true

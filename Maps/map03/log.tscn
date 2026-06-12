@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c4ts12d6q2rmp" path="res://Maps/map03/log.gd" id="1_yxtma"]
 [ext_resource type="Texture2D" uid="uid://ceg8rs1f6aqcv" path="res://Assets/World/Map3/Terrain_and_Props.png" id="2_gsmtk"]
+[ext_resource type="Resource" uid="uid://db7eppdiyo8x7" path="res://Maps/map03/log_damage.tres" id="2_hcykv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r3u3q"]
 size = Vector2(94, 11)
@@ -359,10 +360,14 @@ physics_layer_0/collision_layer = 1
 physics_layer_0/collision_mask = 0
 sources/3 = SubResource("TileSetAtlasSource_hcykv")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gsmtk"]
+size = Vector2(94, 7)
+
 [node name="Log" type="AnimatableBody2D" unique_id=1163074345]
 collision_layer = 2
 collision_mask = 0
 script = ExtResource("1_yxtma")
+log_damage_stats = ExtResource("2_hcykv")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=909785308]
 position = Vector2(-216, 28.5)
@@ -382,3 +387,11 @@ debug_color = Color(0.98627216, 0, 0.33007783, 0.41960785)
 position = Vector2(40, 7)
 tile_map_data = PackedByteArray("AADt/wEAAwAFAAoAAADy/wEAAwAJAAoAAADx/wEAAwAIAAoAAADw/wEAAwAHAAoAAADv/wEAAwAGAAoAAADu/wEAAwAHAAoAAAA=")
 tile_set = SubResource("TileSet_5mgcp")
+
+[node name="HitBox" type="Area2D" parent="." unique_id=2143553097]
+collision_layer = 8
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=225422979]
+position = Vector2(-216, 40)
+shape = SubResource("RectangleShape2D_gsmtk")

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Damage" format=3 uid="uid://db7eppdiyo8x7"]
+
+[ext_resource type="Script" uid="uid://bshp0wfaen843" path="res://Fighters/Scripts/Damage.gd" id="1_p7yx2"]
+
+[resource]
+script = ExtResource("1_p7yx2")
+amount = 30.0
+stunTime = 0.6
+knock_y = 50.0
+metadata/_custom_type_script = "uid://bshp0wfaen843"

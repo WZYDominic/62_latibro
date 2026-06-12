@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://whoah5eqydjr" path="res://UI/Scripts/carousel_container.gd" id="5_6ono6"]
 [ext_resource type="AudioStream" uid="uid://diete66ojjw62" path="res://Assets/Sounds/sfx/button/button_fx_verse_006_cc0_avr.wav" id="6_1uqc1"]
 [ext_resource type="Texture2D" uid="uid://umlsga4k3lfx" path="res://Maps/map03/ForestMapPicture.png" id="6_q6qa7"]
+[ext_resource type="Texture2D" uid="uid://s0akxxoo5pxf" path="res://Maps/map02/CloudsMapPicture.png" id="6_wkiqc"]
 [ext_resource type="AudioStream" uid="uid://bt467h62o36r1" path="res://Assets/Sounds/sfx/button/button_fx_verse_011_cc0_avr.wav" id="7_q6qa7"]
 
 [node name="MapSelection" type="Control" unique_id=106705575]
@@ -139,24 +140,31 @@ texture_normal = ExtResource("6_q6qa7")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="SpaceMap" type="TextureButton" parent="CarouselContainer/Control" unique_id=723869468]
+[node name="CloudsMap" type="TextureButton" parent="CarouselContainer/Control" unique_id=623114765]
 modulate = Color(1, 1, 1, 0.65)
 z_index = -1
 custom_minimum_size = Vector2(320, 180)
-layout_mode = 0
-offset_left = 340.0
-offset_top = -90.0
-offset_right = 660.0
-offset_bottom = 90.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 320.0
+offset_top = -110.0
+offset_right = 640.0
+offset_bottom = 70.0
+grow_horizontal = 2
+grow_vertical = 2
 scale = Vector2(0.75, 0.75)
 pivot_offset = Vector2(160, 90)
 focus_mode = 0
 mouse_filter = 2
-texture_normal = ExtResource("3_biwpy")
+texture_normal = ExtResource("6_wkiqc")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="PracticeMap" type="TextureButton" parent="CarouselContainer/Control" unique_id=452808553]
+[node name="SpaceMap" type="TextureButton" parent="CarouselContainer/Control" unique_id=723869468]
 modulate = Color(1, 1, 1, 0.3)
 z_index = -2
 custom_minimum_size = Vector2(320, 180)
@@ -166,6 +174,23 @@ offset_top = -90.0
 offset_right = 1000.0
 offset_bottom = 90.0
 scale = Vector2(0.5, 0.5)
+pivot_offset = Vector2(160, 90)
+focus_mode = 0
+mouse_filter = 2
+texture_normal = ExtResource("3_biwpy")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="PracticeMap" type="TextureButton" parent="CarouselContainer/Control" unique_id=452808553]
+modulate = Color(1, 1, 1, 0)
+z_index = -3
+custom_minimum_size = Vector2(320, 180)
+layout_mode = 0
+offset_left = 1020.0
+offset_top = -90.0
+offset_right = 1340.0
+offset_bottom = 90.0
+scale = Vector2(0.25, 0.25)
 pivot_offset = Vector2(160, 90)
 focus_mode = 0
 mouse_filter = 2
@@ -189,5 +214,6 @@ bus = &"SFX"
 [connection signal="pressed" from="HBoxContainer/LeftButton" to="." method="_on_left_button_pressed"]
 [connection signal="pressed" from="HBoxContainer/RightButton" to="." method="_on_right_button_pressed"]
 [connection signal="pressed" from="CarouselContainer/Control/ForestMap" to="." method="_on_forest_map_pressed"]
+[connection signal="pressed" from="CarouselContainer/Control/CloudsMap" to="." method="_on_clouds_pressed"]
 [connection signal="pressed" from="CarouselContainer/Control/SpaceMap" to="." method="_on_space_map_pressed"]
 [connection signal="pressed" from="CarouselContainer/Control/PracticeMap" to="." method="_on_practice_map_pressed"]

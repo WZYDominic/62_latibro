@@ -61,6 +61,9 @@ func _on_space_map_pressed() -> void:
 	var space_texture = $CarouselContainer/Control/SpaceMap.texture_normal
 	map_selected("res://Maps/map01/map_01.tscn", space_texture, "Space")
 
+func _on_clouds_pressed() -> void:
+	var clouds_texture = $CarouselContainer/Control/CloudsMap.texture_normal
+	map_selected("res://Maps/map02/map_02.tscn", clouds_texture, "Clouds")
 
 func _on_practice_map_pressed() -> void:
 	var prac_texture = $CarouselContainer/Control/PracticeMap.texture_normal

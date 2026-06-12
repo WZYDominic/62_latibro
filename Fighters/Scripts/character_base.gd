@@ -243,8 +243,6 @@ func exit_state(state):
 			trail_timer = 0.0
 			trail_is_on_floor = true
 			sprite.modulate = Color(1,1,1)
-		State.ATTACK:
-			update_direction()
 
 # Upon Entering States
 func enter_state(state):
@@ -283,6 +281,8 @@ func enter_state(state):
 		State.STUN:
 			animation_player.play("stun")
 		State.ATTACK:
+			update_direction()
+			toggle_flip_sprite()
 			attack_facing = curr_facing_direction()
 			animation_player.play(current_damage.animation)
 		State.WALLSLIDE:

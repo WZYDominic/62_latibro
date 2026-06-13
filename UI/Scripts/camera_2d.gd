@@ -7,7 +7,7 @@ extends Camera2D
 # For Camera Shake Effect
 var shake_strength = 0.0
 var shake_duration = 0.0
-const SHAKE_DECAY = 5.0
+const SHAKE_DECAY = 10.0
 
 func _ready() -> void:
 	add_to_group("MainCamera")

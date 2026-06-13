@@ -568,7 +568,7 @@ func take_damage(damage : Damage, attacker_x: float = 0.0):
 	#prints(damage.attack_id)
 	
 	# Camera Shake Effect, Projectiles Included
-	_trigger_camera_shake(damage.amount * 0.1, 0.5)
+	_trigger_camera_shake(damage.amount * 0.4, 0.3)
 
 	# Handle Taking Damage
 	if (damage_accumulate + damage.amount) <= 200:
@@ -738,7 +738,7 @@ func _trigger_camera_shake(strength: float, duration: float):
 
 func respawn():
 	# Camera Shake Effect
-	_trigger_camera_shake(3.5, 0.5)
+	_trigger_camera_shake(4.5, 0.5)
 	
 	# Handle Respawn
 	input_buffer.clear()

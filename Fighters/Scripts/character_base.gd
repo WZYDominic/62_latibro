@@ -566,7 +566,11 @@ func _on_animation_finished(anim_name: String) -> void:
 func take_damage(damage : Damage, attacker_x: float = 0.0):
 	#prints(damage.amount)
 	#prints(damage.attack_id)
+	
+	# Camera Shake Effect, Projectiles Included
+	_trigger_camera_shake(damage.amount * 0.1, 0.5)
 
+	# Handle Taking Damage
 	if (damage_accumulate + damage.amount) <= 200:
 		damage_accumulate += damage.amount
 	else:
@@ -728,6 +732,9 @@ func spawn_trail():
 	tween.tween_property(trail, "scale", trail.scale * 0.9, TRAIL_FADE_TIME)
 	await tween.finished
 	trail.queue_free()
+
+func _trigger_camera_shake(strength: float, duration: float):
+	get_tree().call_group("MainCamera", "shake", strength, duration)
 
 func respawn():
 	input_buffer.clear()

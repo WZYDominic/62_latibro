@@ -4,11 +4,20 @@ extends Camera2D
 @export var maxZoom = 5.0
 @export var minZoom = 1.0
 
-func _process(_delta: float) -> void:
-	_refresh_camera()
+# For Camera Shake Effect
+var shake_strength = 0.0
+var shake_duration = 0.0
+const SHAKE_DECAY = 5.0
 
-func _refresh_camera():
+func _ready() -> void:
+	add_to_group("MainCamera")
+
+func _process(delta: float) -> void:
+	_refresh_camera(delta)
+
+func _refresh_camera(delta: float):
 	global_position = _calculate_position()
+	offset = _calculate_shake_offset(delta)
 	
 	zoom = _calculate_zoom()
 
@@ -42,3 +51,20 @@ func _get_max_player_distance():
 			if distance > maxDistance:
 				maxDistance = distance
 	return maxDistance
+
+func _calculate_shake_offset(delta: float) -> Vector2:
+	if shake_duration <= 0:
+		shake_strength = 0.0
+		return Vector2.ZERO
+	
+	shake_duration -= delta
+	shake_strength = move_toward(shake_strength, 0.0, SHAKE_DECAY * delta)
+	
+	return Vector2(
+		randf_range(-1,1),
+		randf_range(-1,1)
+	) * shake_strength
+
+func shake(strength: float, duration: float):
+	shake_strength = max(shake_strength, strength)
+	shake_duration = max(shake_duration, duration)

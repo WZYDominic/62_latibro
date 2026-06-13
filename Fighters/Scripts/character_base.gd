@@ -737,11 +737,14 @@ func spawn_trail():
 	trail.queue_free()
 
 func _trigger_camera_shake(strength: float, duration: float):
-	get_tree().call_group("MainCamera", "shake", strength, duration)
+	var camera = get_tree().current_scene.get_node_or_null("Camera2D")
+	if camera:
+		camera.shake(strength, duration)
 
 func die():
 	# Camera Shake Effect
 	_trigger_camera_shake(4.5, 0.5)
+	
 	# Handle Die
 	input_buffer.clear()
 	velocity = Vector2.ZERO

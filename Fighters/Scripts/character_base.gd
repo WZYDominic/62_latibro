@@ -117,6 +117,9 @@ var attack_facing = 1.0
 var spawn_location : Vector2
 @export var spawn_marker: Marker2D
 
+# Respawn Timer
+const RESPAWN_TIMER = 1.5
+
 # For Stock Trading
 signal player_died(id: int)
 
@@ -736,17 +739,47 @@ func spawn_trail():
 func _trigger_camera_shake(strength: float, duration: float):
 	get_tree().call_group("MainCamera", "shake", strength, duration)
 
-func respawn():
+func die():
 	# Camera Shake Effect
 	_trigger_camera_shake(4.5, 0.5)
-	
-	# Handle Respawn
+	# Handle Die
 	input_buffer.clear()
-	change_state(State.IDLE)
+	velocity = Vector2.ZERO
+	hitbox.monitoring = false
+	hitbox.visible = false
+	hurtbox.set_deferred("monitorable", false)
+	hurtbox.visible = false
+	set_physics_process(false)
+	visible = false
+	
 	player_died.emit(player_id)
+	
+	await get_tree().create_timer(RESPAWN_TIMER).timeout
+	
+	respawn()
+
+func respawn():
+	# Handle Respawn
 	global_position = spawn_location
 	sprite.modulate = Color(1,1,1)
 	damage_accumulate = 0.0
 	velocity = Vector2.ZERO
+	visible = true
 	hitbox.monitoring = false
 	hitbox.visible = false
+	hurtbox.set_deferred("monitorable", true)
+	hurtbox.visible = true
+	input_buffer.clear()
+	change_state(State.IDLE)
+	set_physics_process(true)
+
+#func respawn():
+	#input_buffer.clear()
+	#change_state(State.IDLE)
+	#player_died.emit(player_id)
+	#global_position = spawn_location
+	#sprite.modulate = Color(1,1,1)
+	#damage_accumulate = 0.0
+	#velocity = Vector2.ZERO
+	#hitbox.monitoring = false
+	#hitbox.visible = false

@@ -73,6 +73,7 @@ extends CharacterBase
 
 func _ready():
 	super._ready()
+	TRAIL_AIR_COLOR = Color("#5CE1FFE6")
 	## Popuplate attacks array
 	#for attack in attacks:
 		#attack_lookup[attack.attack_id] = attack

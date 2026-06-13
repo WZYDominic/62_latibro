@@ -64,10 +64,15 @@ var dashes_remain = MAX_DASHES
 
 # Ghost Trail Effect
 var trail_timer = 0.0
-const TRAIL_INTERVAL = 0.05 # Seconds between Trail Spawns
+const TRAIL_GROUND_INTERVAL = 0.08 # Seconds between Trail Spawns
+const TRAIL_AIR_INTERVAL = 0.05
 const TRAIL_FADE_TIME = 0.1 # How long each Trail lasts
 const TRAIL_OFFSET = 0.05 # Distance the Trail Spawns away from Character
 var trail_is_on_floor = true
+const TRAIL_SHADER = preload("res://Fighters/Shaders/solid_color.gdshader")
+# Default Trail Colors, can change in Inheritors
+var TRAIL_GROUND_COLOR = Color(1.0,1.0,1.0,0.9)
+var TRAIL_AIR_COLOR = Color(1.0,1.0,1.0,0.9)
 
 # Wall Sliding & Wall Jump
 var WALL_SLIDE_ACCEL = 75.0
@@ -248,7 +253,9 @@ func exit_state(state):
 			dash_chain_ready = false
 			trail_timer = 0.0
 			trail_is_on_floor = true
-			sprite.modulate = Color(1,1,1)
+			#sprite.modulate = Color(1,1,1)
+		State.ATTACK:
+			z_index = 0
 
 # Upon Entering States
 func enter_state(state):
@@ -278,7 +285,7 @@ func enter_state(state):
 				hurtbox.visible = false
 				dashes_remain -= 1
 				trail_is_on_floor = false
-				sprite.modulate = Color(3.0,3.0,3.0)
+				#sprite.modulate = Color(3.0,3.0,3.0)
 			velocity.x = direction * SPEED * X_DASH_SPEED
 			velocity.y = vertical_direction * SPEED * Y_DASH_SPEED
 			dash_timer = DASH_TIME
@@ -459,9 +466,14 @@ func state_dash(delta):
 		dash_chain_ready = true
 	
 	trail_timer += delta
-	if trail_timer >= TRAIL_INTERVAL:
-		trail_timer = 0.0
-		spawn_trail()
+	if trail_is_on_floor:
+		if trail_timer >= TRAIL_GROUND_INTERVAL:
+			trail_timer = 0.0
+			spawn_trail()
+	else:
+		if trail_timer >= TRAIL_AIR_INTERVAL:
+			trail_timer = 0.0
+			spawn_trail()
 	
 	if dash_timer <= 0:
 		update_direction()
@@ -486,6 +498,9 @@ func state_stun(delta):
 		return
 
 func state_attack(delta):
+	# Prevents Attack from Covering Opponent
+	z_index = -1
+	
 	var progress = animation_player.current_animation_position / animation_player.current_animation_length
 	
 	# Y-Movement
@@ -720,10 +735,16 @@ func spawn_trail():
 	trail.offset = sprite.offset
 	trail.scale = sprite.scale
 	trail.flip_h = sprite.flip_h
+	trail.z_index = -1
+	
+	var trail_material = ShaderMaterial.new()
+	trail_material.shader = TRAIL_SHADER
+	
 	if trail_is_on_floor:
-		trail.modulate = Color(1.0,1.0,1.0,0.7)
+		trail_material.set_shader_parameter("set_color", TRAIL_GROUND_COLOR)
 	else:
-		trail.modulate = Color(3.0,3.0,3.0,0.7)
+		trail_material.set_shader_parameter("set_color", TRAIL_AIR_COLOR)
+	trail.material = trail_material
 
 	var offset = -velocity * TRAIL_OFFSET
 	trail.global_position = global_position + offset
@@ -731,7 +752,7 @@ func spawn_trail():
 	get_tree().root.add_child(trail)
 
 	var tween = trail.create_tween().set_parallel(true)
-	tween.tween_property(trail, "modulate:a", 0.0, TRAIL_FADE_TIME)
+	tween.tween_property(trail_material, "shader_parameter/set_color:a", 0.0, TRAIL_FADE_TIME)
 	tween.tween_property(trail, "scale", trail.scale * 0.9, TRAIL_FADE_TIME)
 	await tween.finished
 	trail.queue_free()

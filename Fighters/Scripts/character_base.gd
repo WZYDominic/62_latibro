@@ -487,7 +487,8 @@ func state_stun(delta):
 	stun_timer -= delta
 
 	if stun_timer <= 0:
-		sprite.modulate = Color(1,1,1)
+		#sprite.modulate = Color(1,1,1)
+		sprite.material.set_shader_parameter("modulate_tint", Color(1,1,1))
 		if is_on_floor():
 			if direction == 0:
 				change_state(State.IDLE)
@@ -598,7 +599,8 @@ func take_damage(damage : Damage, attacker_x: float = 0.0):
 
 	change_state(State.STUN)
 
-	sprite.modulate = Color(1,0,0)
+	#sprite.modulate = Color(1,0,0)
+	sprite.material.set_shader_parameter("modulate_tint", Color(1,0,0))
 
 	var push_direction = sign(global_position.x - attacker_x)
 
@@ -648,7 +650,8 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 	target.is_in_hitlag = true
 	target.hitlag_timer = hitlag_timer
 	target.animation_player.speed_scale = 0
-	target.sprite.modulate = Color(15,15,15)
+	#target.sprite.modulate = Color(15,15,15)
+	target.sprite.material.set_shader_parameter("modulate_tint", Color(15,15,15))
 	
 	# Stores current_damage & global_position.x
 	# Applies damage after hitlag_timer is over in physics_process
@@ -785,7 +788,8 @@ func die():
 func respawn():
 	# Handle Respawn
 	global_position = spawn_location
-	sprite.modulate = Color(1,1,1)
+	#sprite.modulate = Color(1,1,1)
+	sprite.material.set_shader_parameter("modulate_tint", Color(1,1,1))
 	damage_accumulate = 0.0
 	velocity = Vector2.ZERO
 	visible = true

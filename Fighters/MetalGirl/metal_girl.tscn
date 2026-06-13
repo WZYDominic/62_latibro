@@ -12,6 +12,21 @@
 [ext_resource type="Resource" uid="uid://cpwycc5wumr1d" path="res://Fighters/MetalGirl/Attacks/heavyAir.tres" id="6_vapln"]
 [ext_resource type="Resource" uid="uid://cqbo6beyt6shw" path="res://Fighters/MetalGirl/Attacks/lightSide.tres" id="7_qmqnh"]
 [ext_resource type="Resource" uid="uid://c6g60ooi7si4h" path="res://Fighters/MetalGirl/Attacks/heavySide.tres" id="8_6l6dd"]
+[ext_resource type="Shader" uid="uid://byjp38a4814cd" path="res://Fighters/Shaders/outline.gdshader" id="12_nuhy0"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lv3fw"]
+resource_local_to_scene = true
+shader = ExtResource("12_nuhy0")
+shader_parameter/thickness = 0.50000002375
+shader_parameter/ring_count = 16
+shader_parameter/ring_offset = 0.0
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/border_clipping_fix = true
+shader_parameter/aspect_ratio = 1.0
+shader_parameter/square_border = false
+shader_parameter/offset = Vector2(0, 0)
+shader_parameter/max_or_add = false
+shader_parameter/modulate_tint = Color(1, 1, 1, 1)
 
 [sub_resource type="Animation" id="Animation_eprmn"]
 length = 0.001
@@ -685,6 +700,7 @@ horizontal_alignment = 1
 script = ExtResource("3_v8j40")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=513132770]
+material = SubResource("ShaderMaterial_lv3fw")
 texture = ExtResource("4_j18x1")
 offset = Vector2(0, -63)
 hframes = 20

@@ -13,7 +13,7 @@ var passed_background: Texture2D
 
 @onready var carousel: CarouselContainer = $CarouselContainer
 
-var map_names: Array[String] = ["Forest", "Space", "Practice Arena"]
+var map_names: Array[String] = ["Forest", "Clouds", "Space", "Practice Arena"]
 var current_map_index: int = 0
 @onready var map_name: Label = $MapName
 

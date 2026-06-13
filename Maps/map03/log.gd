@@ -26,7 +26,7 @@ func _physics_process(delta: float) -> void:
 				players_hit_this_drop.append(player)
 				if player.has_method("take_damage"):
 					player.take_damage(log_damage_stats, global_position.x)
-					print("SMASH! Player ", player.player_id, " hit!")
+					#print("SMASH! Player ", player.player_id, " hit!")
 
 func _on_trigger_zone_body_entered(body: Node2D) -> void:
 	if is_triggered:

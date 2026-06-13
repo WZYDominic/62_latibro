@@ -19,10 +19,14 @@ var p2_fighter: PackedScene
 @onready var p2MGhighlight: ReferenceRect = $VBoxContainer/HBoxContainer/p2/p2MetalGirl/Highlight
 @onready var p2CGhighlight: ReferenceRect = $VBoxContainer/HBoxContainer/p2/p2CrystalGuy/Highlight
 
+
+
 @onready var click: AudioStreamPlayer2D = %Click
 @onready var hover: AudioStreamPlayer2D = %Hover
 
 @onready var blur_overlay: ColorRect = %BlurOverlay
+
+@onready var fight_button: Button = $VBoxContainer/Fight
 
 func _ready() -> void:
 	if passed_map_thumbnail:
@@ -38,30 +42,58 @@ func _ready() -> void:
 	p2MGhighlight.hide()
 	p2CGhighlight.hide()
 	
+	fight_button.hide()
+	
 	connect_all_buttons(self)
 	#apply_blur()
 
+func check_fight_ready() -> void:
+	if p1_fighter != null and p2_fighter != null:
+		fight_button.show()
+	else:
+		fight_button.hide()
+
 # P1 Selections
 func _on_p_1_metal_girl_pressed() -> void:
-	p1_fighter = load("res://Fighters/MetalGirl/metal_girl.tscn")
-	p1MGhighlight.show()
-	p1CGhighlight.hide()
-	
+	if p1MGhighlight.visible:
+		p1_fighter = null
+		p1MGhighlight.hide()
+	else:
+		p1_fighter = load("res://Fighters/MetalGirl/metal_girl.tscn")
+		p1MGhighlight.show()
+		p1CGhighlight.hide()
+	check_fight_ready()
+
 func _on_p_1_crystal_guy_pressed() -> void:
-	p1_fighter = load("res://Fighters/CrystalGuy/crystal_guy.tscn")
-	p1MGhighlight.hide()
-	p1CGhighlight.show()
+	if p1CGhighlight.visible:
+		p1_fighter = null
+		p1CGhighlight.hide()
+	else:
+		p1_fighter = load("res://Fighters/CrystalGuy/crystal_guy.tscn")
+		p1MGhighlight.hide()
+		p1CGhighlight.show()
+	check_fight_ready()
 
 # P2 Selections
 func _on_p_2_metal_girl_pressed() -> void:
-	p2_fighter = load("res://Fighters/MetalGirl/metal_girl.tscn")
-	p2MGhighlight.show()
-	p2CGhighlight.hide()
+	if p2MGhighlight.visible:
+		p2_fighter = null
+		p2MGhighlight.hide()
+	else:
+		p2_fighter = load("res://Fighters/MetalGirl/metal_girl.tscn")
+		p2MGhighlight.show()
+		p2CGhighlight.hide()
+	check_fight_ready()
 
 func _on_p_2_crystal_guy_pressed() -> void:
-	p2_fighter = load("res://Fighters/CrystalGuy/crystal_guy.tscn")
-	p2MGhighlight.hide()
-	p2CGhighlight.show()
+	if p2CGhighlight.visible:
+		p2_fighter = null
+		p2CGhighlight.hide()
+	else:
+		p2_fighter = load("res://Fighters/CrystalGuy/crystal_guy.tscn")
+		p2MGhighlight.hide()
+		p2CGhighlight.show()
+	check_fight_ready()
 
 # entering game
 func _on_fight_pressed() -> void:

@@ -737,6 +737,10 @@ func _trigger_camera_shake(strength: float, duration: float):
 	get_tree().call_group("MainCamera", "shake", strength, duration)
 
 func respawn():
+	# Camera Shake Effect
+	_trigger_camera_shake(3.5, 0.5)
+	
+	# Handle Respawn
 	input_buffer.clear()
 	change_state(State.IDLE)
 	player_died.emit(player_id)

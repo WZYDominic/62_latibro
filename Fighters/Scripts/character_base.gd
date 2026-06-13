@@ -62,10 +62,10 @@ var DASH_DOWN_ACCEL = 1.0
 const MAX_DASHES = 2
 var dashes_remain = MAX_DASHES
 
-# Dashing Trails
+# Ghost Trail Effect
 var trail_timer = 0.0
 const TRAIL_INTERVAL = 0.05 # Seconds between Trail Spawns
-const TRAIL_FADE_TIME = 0.25 # How long each Trail lasts
+const TRAIL_FADE_TIME = 0.1 # How long each Trail lasts
 const TRAIL_OFFSET = 0.05 # Distance the Trail Spawns away from Character
 var trail_is_on_floor = true
 

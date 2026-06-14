@@ -295,8 +295,8 @@ func enter_state(state):
 		State.STUN:
 			animation_player.play("stun")
 		State.ATTACK:
-			update_direction()
-			toggle_flip_sprite()
+			#update_direction()
+			#toggle_flip_sprite()
 			attack_facing = curr_facing_direction()
 			animation_player.play(current_damage.animation)
 		State.WALLSLIDE:

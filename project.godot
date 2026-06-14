@@ -24,6 +24,10 @@ TransitionManager="*uid://bxqgqpg55mj70"
 
 window/stretch/mode="canvas_items"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/BurstParticles2D/plugin.cfg")
+
 [input]
 
 jump_1={

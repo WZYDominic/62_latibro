@@ -62,12 +62,17 @@ var DASH_DOWN_ACCEL = 1.0
 const MAX_DASHES = 2
 var dashes_remain = MAX_DASHES
 
-# Dashing Trails
+# Ghost Trail Effect
 var trail_timer = 0.0
-const TRAIL_INTERVAL = 0.05 # Seconds between Trail Spawns
-const TRAIL_FADE_TIME = 0.25 # How long each Trail lasts
+const TRAIL_GROUND_INTERVAL = 0.08 # Seconds between Trail Spawns
+const TRAIL_AIR_INTERVAL = 0.05
+const TRAIL_FADE_TIME = 0.1 # How long each Trail lasts
 const TRAIL_OFFSET = 0.05 # Distance the Trail Spawns away from Character
 var trail_is_on_floor = true
+const TRAIL_SHADER = preload("res://Fighters/Shaders/solid_color.gdshader")
+# Default Trail Colors, can change in Inheritors
+var TRAIL_GROUND_COLOR = Color(1.0,1.0,1.0,0.9)
+var TRAIL_AIR_COLOR = Color(1.0,1.0,1.0,0.9)
 
 # Wall Sliding & Wall Jump
 var WALL_SLIDE_ACCEL = 75.0
@@ -116,6 +121,9 @@ var attack_facing = 1.0
 # Set Spawn/Respawn
 var spawn_location : Vector2
 @export var spawn_marker: Marker2D
+
+# Respawn Timer
+const RESPAWN_TIMER = 1.5
 
 # For Stock Trading
 signal player_died(id: int)
@@ -245,7 +253,9 @@ func exit_state(state):
 			dash_chain_ready = false
 			trail_timer = 0.0
 			trail_is_on_floor = true
-			sprite.modulate = Color(1,1,1)
+			#sprite.modulate = Color(1,1,1)
+		State.ATTACK:
+			z_index = 0
 
 # Upon Entering States
 func enter_state(state):
@@ -275,7 +285,7 @@ func enter_state(state):
 				hurtbox.visible = false
 				dashes_remain -= 1
 				trail_is_on_floor = false
-				sprite.modulate = Color(3.0,3.0,3.0)
+				#sprite.modulate = Color(3.0,3.0,3.0)
 			velocity.x = direction * SPEED * X_DASH_SPEED
 			velocity.y = vertical_direction * SPEED * Y_DASH_SPEED
 			dash_timer = DASH_TIME
@@ -285,8 +295,8 @@ func enter_state(state):
 		State.STUN:
 			animation_player.play("stun")
 		State.ATTACK:
-			update_direction()
-			toggle_flip_sprite()
+			#update_direction()
+			#toggle_flip_sprite()
 			attack_facing = curr_facing_direction()
 			animation_player.play(current_damage.animation)
 		State.WALLSLIDE:
@@ -456,9 +466,14 @@ func state_dash(delta):
 		dash_chain_ready = true
 	
 	trail_timer += delta
-	if trail_timer >= TRAIL_INTERVAL:
-		trail_timer = 0.0
-		spawn_trail()
+	if trail_is_on_floor:
+		if trail_timer >= TRAIL_GROUND_INTERVAL:
+			trail_timer = 0.0
+			spawn_trail()
+	else:
+		if trail_timer >= TRAIL_AIR_INTERVAL:
+			trail_timer = 0.0
+			spawn_trail()
 	
 	if dash_timer <= 0:
 		update_direction()
@@ -472,7 +487,8 @@ func state_stun(delta):
 	stun_timer -= delta
 
 	if stun_timer <= 0:
-		sprite.modulate = Color(1,1,1)
+		#sprite.modulate = Color(1,1,1)
+		sprite.material.set_shader_parameter("modulate_tint", Color(1,1,1))
 		if is_on_floor():
 			if direction == 0:
 				change_state(State.IDLE)
@@ -483,6 +499,9 @@ func state_stun(delta):
 		return
 
 func state_attack(delta):
+	# Prevents Attack from Covering Opponent
+	z_index = -1
+	
 	var progress = animation_player.current_animation_position / animation_player.current_animation_length
 	
 	# Y-Movement
@@ -566,7 +585,11 @@ func _on_animation_finished(anim_name: String) -> void:
 func take_damage(damage : Damage, attacker_x: float = 0.0):
 	#prints(damage.amount)
 	#prints(damage.attack_id)
+	
+	# Camera Shake Effect, Projectiles Included
+	_trigger_camera_shake(damage.amount * 0.4, 0.3)
 
+	# Handle Taking Damage
 	if (damage_accumulate + damage.amount) <= 200:
 		damage_accumulate += damage.amount
 	else:
@@ -576,7 +599,8 @@ func take_damage(damage : Damage, attacker_x: float = 0.0):
 
 	change_state(State.STUN)
 
-	sprite.modulate = Color(1,0,0)
+	#sprite.modulate = Color(1,0,0)
+	sprite.material.set_shader_parameter("modulate_tint", Color(1,0,0))
 
 	var push_direction = sign(global_position.x - attacker_x)
 
@@ -626,7 +650,8 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 	target.is_in_hitlag = true
 	target.hitlag_timer = hitlag_timer
 	target.animation_player.speed_scale = 0
-	target.sprite.modulate = Color(15,15,15)
+	#target.sprite.modulate = Color(15,15,15)
+	target.sprite.material.set_shader_parameter("modulate_tint", Color(15,15,15))
 	
 	# Stores current_damage & global_position.x
 	# Applies damage after hitlag_timer is over in physics_process
@@ -713,10 +738,16 @@ func spawn_trail():
 	trail.offset = sprite.offset
 	trail.scale = sprite.scale
 	trail.flip_h = sprite.flip_h
+	trail.z_index = -1
+	
+	var trail_material = ShaderMaterial.new()
+	trail_material.shader = TRAIL_SHADER
+	
 	if trail_is_on_floor:
-		trail.modulate = Color(1.0,1.0,1.0,0.7)
+		trail_material.set_shader_parameter("set_color", TRAIL_GROUND_COLOR)
 	else:
-		trail.modulate = Color(3.0,3.0,3.0,0.7)
+		trail_material.set_shader_parameter("set_color", TRAIL_AIR_COLOR)
+	trail.material = trail_material
 
 	var offset = -velocity * TRAIL_OFFSET
 	trail.global_position = global_position + offset
@@ -724,18 +755,59 @@ func spawn_trail():
 	get_tree().root.add_child(trail)
 
 	var tween = trail.create_tween().set_parallel(true)
-	tween.tween_property(trail, "modulate:a", 0.0, TRAIL_FADE_TIME)
+	tween.tween_property(trail_material, "shader_parameter/set_color:a", 0.0, TRAIL_FADE_TIME)
 	tween.tween_property(trail, "scale", trail.scale * 0.9, TRAIL_FADE_TIME)
 	await tween.finished
 	trail.queue_free()
 
-func respawn():
+func _trigger_camera_shake(strength: float, duration: float):
+	var camera = get_tree().current_scene.get_node_or_null("Camera2D")
+	if camera:
+		camera.shake(strength, duration)
+
+func die():
+	# Camera Shake Effect
+	_trigger_camera_shake(4.5, 0.5)
+	
+	# Handle Die
 	input_buffer.clear()
-	change_state(State.IDLE)
-	player_died.emit(player_id)
-	global_position = spawn_location
-	sprite.modulate = Color(1,1,1)
-	damage_accumulate = 0.0
 	velocity = Vector2.ZERO
 	hitbox.monitoring = false
 	hitbox.visible = false
+	hurtbox.set_deferred("monitorable", false)
+	hurtbox.visible = false
+	set_physics_process(false)
+	visible = false
+	
+	player_died.emit(player_id)
+	
+	await get_tree().create_timer(RESPAWN_TIMER).timeout
+	
+	respawn()
+
+func respawn():
+	# Handle Respawn
+	global_position = spawn_location
+	#sprite.modulate = Color(1,1,1)
+	sprite.material.set_shader_parameter("modulate_tint", Color(1,1,1))
+	damage_accumulate = 0.0
+	velocity = Vector2.ZERO
+	visible = true
+	hitbox.monitoring = false
+	hitbox.visible = false
+	hurtbox.set_deferred("monitorable", true)
+	hurtbox.visible = true
+	input_buffer.clear()
+	change_state(State.IDLE)
+	set_physics_process(true)
+
+#func respawn():
+	#input_buffer.clear()
+	#change_state(State.IDLE)
+	#player_died.emit(player_id)
+	#global_position = spawn_location
+	#sprite.modulate = Color(1,1,1)
+	#damage_accumulate = 0.0
+	#velocity = Vector2.ZERO
+	#hitbox.monitoring = false
+	#hitbox.visible = false

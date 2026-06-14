@@ -29,8 +29,10 @@ func _ready() -> void:
 	
 	if direction < 0: 
 		sprite_2d.flip_h = true
+		hit_box.scale.x = -1
 	else: 
 		sprite_2d.flip_h = false
+		hit_box.scale.x = 1
 	
 	if is_trap:
 		var angle = deg_to_rad(55.0)

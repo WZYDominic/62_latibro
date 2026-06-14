@@ -367,19 +367,6 @@ script = ExtResource("1_r3u3q")
 
 [node name="GUI" parent="." unique_id=824994884 instance=ExtResource("1_8yff0")]
 
-[node name="Platforms" type="Node2D" parent="." unique_id=2023505848]
-
-[node name="Bridge" type="AnimatableBody2D" parent="Platforms" unique_id=138893596]
-collision_layer = 2
-collision_mask = 0
-
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Platforms/Bridge" unique_id=655173469]
-polygon = PackedVector2Array(3, -24, 3, -25, 136, -25, 152, -41, 152, -40, 136, -24)
-one_way_collision = true
-one_way_collision_margin = 5.0
-
-[node name="Log" parent="Platforms" unique_id=1163074345 instance=ExtResource("3_ekrv8")]
-
 [node name="Backgrounds" type="Node2D" parent="." unique_id=1416587471]
 z_index = -5
 script = ExtResource("2_58wij")
@@ -414,6 +401,19 @@ offset_top = 256.0
 offset_right = 1386.0
 offset_bottom = 453.0
 color = Color(0.19215687, 0.16078432, 0.21960784, 1)
+
+[node name="Platforms" type="Node2D" parent="." unique_id=2023505848]
+
+[node name="Bridge" type="AnimatableBody2D" parent="Platforms" unique_id=138893596]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Platforms/Bridge" unique_id=655173469]
+polygon = PackedVector2Array(3, -24, 3, -25, 136, -25, 152, -41, 152, -40, 136, -24)
+one_way_collision = true
+one_way_collision_margin = 5.0
+
+[node name="Log" parent="Platforms" unique_id=1163074345 instance=ExtResource("3_ekrv8")]
 
 [node name="TileMap" type="TileMap" parent="." unique_id=894414543]
 z_index = -3

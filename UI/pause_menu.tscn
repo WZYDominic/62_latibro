@@ -2,7 +2,10 @@
 
 [ext_resource type="Script" uid="uid://cn2qs5m8jovoo" path="res://UI/Scripts/pause_menu.gd" id="1_8rf44"]
 [ext_resource type="FontFile" uid="uid://drlwx6tttn50y" path="res://UI/Fonts/PixelOperator8-Bold.ttf" id="1_rrvs5"]
-[ext_resource type="Shader" uid="uid://qymcp7a5eban" path="res://UI/crt_effect.gdshader" id="2_03fe5"]
+[ext_resource type="Shader" path="res://UI/crt_effect.gdshader" id="2_03fe5"]
+[ext_resource type="StyleBox" uid="uid://d2o4grngvmxei" path="res://UI/Buttons/Blue/blue_idle.tres" id="3_nben2"]
+[ext_resource type="StyleBox" uid="uid://brv4v2loqjukr" path="res://UI/Buttons/Blue/blue_pressed.tres" id="4_xv4gp"]
+[ext_resource type="StyleBox" uid="uid://bxth6w0pcsab2" path="res://UI/Buttons/Blue/blue_hover.tres" id="5_mxjhc"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_oykix"]
 shader = ExtResource("2_03fe5")
@@ -20,7 +23,7 @@ shader_parameter/distort_intensity = 0.05
 shader_parameter/noise_opacity = 0.4
 shader_parameter/noise_speed = 3.0
 shader_parameter/static_noise_intensity = 0.030000001425
-shader_parameter/aberration = 0.010000047974999982
+shader_parameter/aberration = 0.01000004797499998
 shader_parameter/brightness = 1.4
 shader_parameter/discolor = false
 shader_parameter/warp_amount = 0.50000002375
@@ -62,25 +65,32 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -53.0
-offset_top = -26.0
-offset_right = 53.0
-offset_bottom = 26.0
+offset_left = -73.5
+offset_top = -36.5
+offset_right = 73.5
+offset_bottom = 36.5
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1340114273]
 layout_mode = 2
+theme_override_constants/separation = 25
 
 [node name="Resume" type="Button" parent="MarginContainer/VBoxContainer" unique_id=240111884]
 layout_mode = 2
 theme = SubResource("Theme_8rf44")
 theme_override_fonts/font = ExtResource("1_rrvs5")
+theme_override_styles/normal = ExtResource("3_nben2")
+theme_override_styles/pressed = ExtResource("4_xv4gp")
+theme_override_styles/hover = ExtResource("5_mxjhc")
 text = "Resume"
 
 [node name="Exit" type="Button" parent="MarginContainer/VBoxContainer" unique_id=849037992]
 layout_mode = 2
 theme = SubResource("Theme_r2i2h")
+theme_override_styles/normal = ExtResource("3_nben2")
+theme_override_styles/pressed = ExtResource("4_xv4gp")
+theme_override_styles/hover = ExtResource("5_mxjhc")
 text = "Exit"
 
 [connection signal="pressed" from="MarginContainer/VBoxContainer/Resume" to="." method="_on_resume_pressed"]

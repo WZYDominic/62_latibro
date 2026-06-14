@@ -1,0 +1,8 @@
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://dbfg5kcosvsms"]
+
+[ext_resource type="Texture2D" uid="uid://cdquah8j5u5kx" path="res://UI/Buttons/Silver/[3] Hover.png" id="1_o6x6y"]
+
+[resource]
+texture = ExtResource("1_o6x6y")
+expand_margin_top = 4.0
+expand_margin_bottom = 4.0

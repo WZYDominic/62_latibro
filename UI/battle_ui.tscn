@@ -7,24 +7,15 @@
 [ext_resource type="Texture2D" uid="uid://d2tosiuwk5rm8" path="res://UI/Fonts/Box.png" id="5_6lemi"]
 [ext_resource type="PackedScene" uid="uid://deqa53g55oq6e" path="res://UI/end_game_screen.tscn" id="6_8vay6"]
 [ext_resource type="AudioStream" uid="uid://diete66ojjw62" path="res://Assets/Sounds/sfx/button/button_fx_verse_006_cc0_avr.wav" id="7_8vay6"]
+[ext_resource type="StyleBox" uid="uid://d2o4grngvmxei" path="res://UI/Buttons/Blue/blue_idle.tres" id="7_ys477"]
 [ext_resource type="AudioStream" uid="uid://bt467h62o36r1" path="res://Assets/Sounds/sfx/button/button_fx_verse_011_cc0_avr.wav" id="8_d7hjq"]
+[ext_resource type="StyleBox" uid="uid://brv4v2loqjukr" path="res://UI/Buttons/Blue/blue_pressed.tres" id="8_fpsj8"]
+[ext_resource type="StyleBox" uid="uid://bxth6w0pcsab2" path="res://UI/Buttons/Blue/blue_hover.tres" id="9_2t1ms"]
 
 [node name="GUI" type="CanvasLayer" unique_id=824994884]
 process_mode = 3
 script = ExtResource("1_xs5rh")
 depleted_icon = ExtResource("2_lffpg")
-
-[node name="PauseButton" type="Button" parent="." unique_id=522698949]
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -28.0
-offset_right = 28.0
-offset_bottom = 40.0
-grow_horizontal = 2
-theme_override_fonts/font = ExtResource("1_w7saw")
-theme_override_font_sizes/font_size = 32
-text = "II"
 
 [node name="PauseMenu" parent="." unique_id=1468959148 instance=ExtResource("2_xs5rh")]
 unique_name_in_owner = true
@@ -114,6 +105,21 @@ offset_right = 20.0
 offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="PauseButton" type="Button" parent="." unique_id=522698949]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -28.0
+offset_right = 28.0
+offset_bottom = 40.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("1_w7saw")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = ExtResource("7_ys477")
+theme_override_styles/pressed = ExtResource("8_fpsj8")
+theme_override_styles/hover = ExtResource("9_2t1ms")
+text = "II"
 
 [node name="Sounds" type="Node2D" parent="." unique_id=1840300480]
 

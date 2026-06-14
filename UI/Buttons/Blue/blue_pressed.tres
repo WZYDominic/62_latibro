@@ -1,0 +1,11 @@
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://brv4v2loqjukr"]
+
+[ext_resource type="Texture2D" uid="uid://dvqg64rcc2vc6" path="res://UI/Buttons/Blue/[2] Clicked.png" id="1_18mgg"]
+
+[resource]
+content_margin_top = 10.0
+texture = ExtResource("1_18mgg")
+expand_margin_left = 10.0
+expand_margin_top = 6.0
+expand_margin_right = 10.0
+expand_margin_bottom = 13.0

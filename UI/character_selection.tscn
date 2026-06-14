@@ -3,8 +3,11 @@
 [ext_resource type="Script" uid="uid://wlmi60ece61l" path="res://UI/Scripts/character_selection.gd" id="1_4kxt3"]
 [ext_resource type="FontFile" uid="uid://drlwx6tttn50y" path="res://UI/Fonts/PixelOperator8-Bold.ttf" id="2_hhfm1"]
 [ext_resource type="Texture2D" uid="uid://k4lnnwnu4ox" path="res://Assets/Character Sprites/MetalGirl/metal_bladekeeper.png" id="3_fmww8"]
+[ext_resource type="StyleBox" uid="uid://d2o4grngvmxei" path="res://UI/Buttons/Blue/blue_idle.tres" id="3_nh1kw"]
 [ext_resource type="Texture2D" uid="uid://b40iifror5byo" path="res://Assets/Character Sprites/CrystalGuy/crystal_mauler.png" id="4_b3w26"]
+[ext_resource type="StyleBox" uid="uid://brv4v2loqjukr" path="res://UI/Buttons/Blue/blue_pressed.tres" id="4_xdvmd"]
 [ext_resource type="AudioStream" uid="uid://diete66ojjw62" path="res://Assets/Sounds/sfx/button/button_fx_verse_006_cc0_avr.wav" id="5_fmww8"]
+[ext_resource type="StyleBox" uid="uid://bxth6w0pcsab2" path="res://UI/Buttons/Blue/blue_hover.tres" id="5_ua5am"]
 [ext_resource type="AudioStream" uid="uid://bt467h62o36r1" path="res://Assets/Sounds/sfx/button/button_fx_verse_011_cc0_avr.wav" id="6_b3w26"]
 
 [node name="CharacterSelection" type="Control" unique_id=281899095]
@@ -31,11 +34,16 @@ layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_top = -31.0
-offset_right = 45.0
+offset_left = 10.0
+offset_top = -41.0
+offset_right = 90.0
+offset_bottom = -10.0
 grow_vertical = 0
 theme_override_fonts/font = ExtResource("2_hhfm1")
 theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = ExtResource("3_nh1kw")
+theme_override_styles/pressed = ExtResource("4_xdvmd")
+theme_override_styles/hover = ExtResource("5_ua5am")
 text = "Back
 "
 
@@ -71,12 +79,13 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -265.5
-offset_top = -111.0
+offset_top = -185.5
 offset_right = 265.5
-offset_bottom = 111.0
+offset_bottom = 185.5
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 83
+alignment = 1
 
 [node name="Label" type="Label" parent="VBoxContainer" unique_id=472155447]
 layout_mode = 2
@@ -175,8 +184,12 @@ metadata/_edit_use_anchors_ = true
 
 [node name="Fight" type="Button" parent="VBoxContainer" unique_id=1855997960]
 layout_mode = 2
+size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("2_hhfm1")
 theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = ExtResource("3_nh1kw")
+theme_override_styles/pressed = ExtResource("4_xdvmd")
+theme_override_styles/hover = ExtResource("5_ua5am")
 text = "Fight"
 
 [node name="Sounds" type="Node2D" parent="." unique_id=692772607]

@@ -23,8 +23,8 @@ enum State {
 	ATTACK,
 	DASH,
 	STUN,
-	WALLSLIDE
-	#PARRY
+	WALLSLIDE,
+	PARRY
 }
 
 # Input Buffer
@@ -92,6 +92,14 @@ var pending_attacker_x : float = 0.0
 # Stun Timer using Damage.stunTime
 var stun_timer = 0.0
 
+# Parry
+const PARRY_STUN_TIME = 0.8
+const PARRY_KNOCK_X = 75.0
+const PARRY_KNOCK_Y = -300.0
+const PARRY_HITLAG_TIME = 0.15
+var pending_parry = false
+var pending_parrier_x = 0.0
+
 # PLATFORM DROP
 const PLATFORM_LAYER = 2
 const DROP_TIME = 0.1
@@ -110,6 +118,7 @@ const MAX_FAST_FALL_SPEED = 1000.0
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var hurtbox: Area2D = $HurtBox
 @onready var hitbox: Area2D = $HitBox
+@onready var parrybox: Area2D = $ParryBox
 
 # ATTACKS & DAMAGE
 @export var attacks : Array[Damage]
@@ -184,7 +193,13 @@ func _physics_process(delta: float) -> void:
 				var dmg = pending_damage
 				var attacker = pending_attacker_x
 				pending_damage = null
+				_trigger_camera_shake(dmg.amount * 0.4, 0.3)
 				take_damage(dmg, attacker)
+			elif pending_parry:
+				pending_parry = false
+				var parrier_x = pending_parrier_x
+				_trigger_camera_shake(3.0, 0.3)
+				get_parried(parrier_x)
 		return
 	
 	# Tick Down Buffer Timers
@@ -204,17 +219,18 @@ func _physics_process(delta: float) -> void:
 		State.STUN: state_stun(delta)
 		State.ATTACK: state_attack(delta)
 		State.WALLSLIDE: state_wallslide(delta)
+		State.PARRY: state_parry(delta)
 	# ==========================================
 	
 	# === Global Function Handlers, Gating which State can call them if needed ===
 	# Updates Input Direction
-	if current_state not in [State.DASH, State.STUN, State.ATTACK]:
+	if current_state not in [State.DASH, State.STUN, State.ATTACK, State.PARRY]:
 		update_direction()
-	if current_state not in [State.DASH]:
+	if current_state not in [State.DASH, State.PARRY]:
 		update_vertical_direction()
 	
 	# Handle X-Axis Movement with Friction, Air Resistance & Acceleration
-	if current_state not in [State.DASH, State.ATTACK, State.STUN]:
+	if current_state not in [State.DASH, State.ATTACK, State.STUN, State.PARRY]:
 		handle_x_movement(delta)
 	
 	# Handle Y-Axis Movement / Gravity
@@ -222,7 +238,7 @@ func _physics_process(delta: float) -> void:
 		handle_y_movement(delta)
 	
 	# Flip Sprites based on Direction
-	if current_state not in [State.ATTACK, State.STUN, State.DASH, State.WALLSLIDE]:
+	if current_state not in [State.ATTACK, State.STUN, State.DASH, State.WALLSLIDE, State.PARRY]:
 		toggle_flip_sprite()
 
 	# Drop Through Platforms
@@ -256,6 +272,13 @@ func exit_state(state):
 			#sprite.modulate = Color(1,1,1)
 		State.ATTACK:
 			z_index = 0
+			hitbox.set_deferred("monitoring", false)
+			hitbox.visible = false
+		State.PARRY:
+			hurtbox.set_deferred("monitorable", true)
+			hurtbox.visible = true
+			parrybox.set_deferred("monitorable", false)
+			parrybox.visible = false
 
 # Upon Entering States
 func enter_state(state):
@@ -293,10 +316,9 @@ func enter_state(state):
 			trail_timer = 0.0
 			animation_player.play("dash")
 		State.STUN:
+			sprite.material.set_shader_parameter("modulate_tint", Color(1,0,0))
 			animation_player.play("stun")
 		State.ATTACK:
-			#update_direction()
-			#toggle_flip_sprite()
 			attack_facing = curr_facing_direction()
 			animation_player.play(current_damage.animation)
 		State.WALLSLIDE:
@@ -309,6 +331,9 @@ func enter_state(state):
 			wall_normal_x = sign(get_wall_normal().x)
 			toggle_flip_sprite_wall()
 			animation_player.play("fall")
+		State.PARRY:
+			velocity.x = 0
+			animation_player.play("parry")
 
 # Constantly Update States
 func state_idle(delta):
@@ -317,7 +342,7 @@ func state_idle(delta):
 		return
 
 	# Dash Input
-	if input_dash():
+	if input_dash_parry():
 		return
 	
 	# Jump
@@ -343,7 +368,7 @@ func state_run(delta):
 		return
 
 	# Dash Input
-	if input_dash():
+	if input_dash_parry():
 		return
 
 	# Jump
@@ -369,9 +394,8 @@ func state_jump(delta):
 	if input_attack():
 		return
 
-	# Dash Input
-	if dashes_remain > 0:
-		if input_dash():
+	# Dash / Parry Input
+	if input_dash_parry():
 			return
 
 	# Double Jump
@@ -402,9 +426,8 @@ func state_fall(delta):
 	if input_attack():
 		return
 
-	# Dash Input
-	if dashes_remain > 0:
-		if input_dash():
+	# Dash / Parry Input
+	if input_dash_parry():
 			return
 
 	# Double Jump
@@ -444,7 +467,7 @@ func state_dash(delta):
 	if input_attack(): return
 	
 	if dash_chain_ready and is_on_floor():
-		if input_dash(): return
+		if input_dash_parry(): return
 	
 	if jumps_remain > 0:
 		if input_jump(): return
@@ -544,6 +567,9 @@ func state_wallslide(delta):
 			change_state(State.FALL)
 			return
 
+func state_parry(delta):
+	pass
+
 # Checking Jump Inputs
 func input_jump():
 	if is_buffered("jump_"):
@@ -553,12 +579,23 @@ func input_jump():
 	return false
 
 # Checking Dash Inputs
-func input_dash():
+func input_dash_parry():
 	#if Input.is_action_just_pressed("dash_" + str(player_id)):
 	if is_buffered("dash_"):
-		consume_buffer("dash_")
-		change_state(State.DASH)
-		return true
+		update_direction()
+		update_vertical_direction()
+		if direction == 0 and vertical_direction == 0:
+			#TBD parry limitation
+			consume_buffer("dash_")
+			change_state(State.PARRY)
+			return true
+		else:
+			if is_on_floor() or dashes_remain > 0:
+				consume_buffer("dash_")
+				change_state(State.DASH)
+				return true
+			return false
+	return false
 		#if is_on_floor():
 			#change_state(State.DASH)
 			#return true
@@ -567,14 +604,12 @@ func input_dash():
 				#change_state(State.DASH)
 				#return true
 
-	return false
-
 # Checking Attack Inputs in Inheritors
 func input_attack(): pass
 
 func _on_animation_finished(anim_name: String) -> void:
 	
-	if current_state == State.ATTACK:
+	if current_state == State.ATTACK or current_state == State.PARRY:
 		update_direction()
 		if is_on_floor():
 			change_state(State.IDLE if direction == 0 else State.RUN)
@@ -585,9 +620,6 @@ func _on_animation_finished(anim_name: String) -> void:
 func take_damage(damage : Damage, attacker_x: float = 0.0):
 	#prints(damage.amount)
 	#prints(damage.attack_id)
-	
-	# Camera Shake Effect, Projectiles Included
-	_trigger_camera_shake(damage.amount * 0.4, 0.3)
 
 	# Handle Taking Damage
 	if (damage_accumulate + damage.amount) <= 200:
@@ -600,7 +632,7 @@ func take_damage(damage : Damage, attacker_x: float = 0.0):
 	change_state(State.STUN)
 
 	#sprite.modulate = Color(1,0,0)
-	sprite.material.set_shader_parameter("modulate_tint", Color(1,0,0))
+	#sprite.material.set_shader_parameter("modulate_tint", Color(1,0,0))
 
 	var push_direction = sign(global_position.x - attacker_x)
 
@@ -628,7 +660,7 @@ func take_damage(damage : Damage, attacker_x: float = 0.0):
 		#var collision = hitbox.get_node("CollisionShape2D")
 		#collision.set_deferred("disabled", true)
 
-# HITBOX SIGNALS
+# Hitbox Signal, Checks if area detected is Hurtbox or Parrybox
 func _on_hitbox_area_entered(area: Area2D) -> void:
 	
 	if area == hurtbox:
@@ -638,29 +670,41 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 	if current_damage == null:
 		return
 	
-	#print(current_damage.attack_id)
-	#print(current_damage.amount)
-	
 	var target = area.get_parent()
 	
-	# Apply Hitlag to both players
-	is_in_hitlag = true
-	hitlag_timer = hitlag_multiplier * current_damage.amount
-	animation_player.speed_scale = 0
-	target.is_in_hitlag = true
-	target.hitlag_timer = hitlag_timer
-	target.animation_player.speed_scale = 0
-	#target.sprite.modulate = Color(15,15,15)
-	target.sprite.material.set_shader_parameter("modulate_tint", Color(15,15,15))
+	# Hitlag carries out first, then take_damage and get_parried is called in physics process
 	
-	# Stores current_damage & global_position.x
-	# Applies damage after hitlag_timer is over in physics_process
+	# Check for Parry Successful and apply Hitlag, return if parried
+	if area == target.parrybox and target.current_state == State.PARRY:
+		_apply_hitlag(PARRY_HITLAG_TIME, target)
+		sprite.material.set_shader_parameter("modulate_tint", Color(15,15,15))
+		pending_parry = true
+		pending_parrier_x = target.global_position.x
+		return
+	
+	if area != target.hurtbox:
+		return
+	
+	# Check for Attack Hitting and apply Hitlag
+	_apply_hitlag(hitlag_multiplier * current_damage.amount, target)
+	target.sprite.material.set_shader_parameter("modulate_tint", Color(15,15,15))
 	target.pending_damage = current_damage
 	target.pending_attacker_x = global_position.x
 	
 	# Apply Damage to target
 	#if target.has_method("take_damage"):
 		#target.take_damage(current_damage, global_position.x)
+
+func get_parried(parrier_x: float):
+	var push_direction = sign(global_position.x - parrier_x)
+	if push_direction == 0:
+		push_direction = 1.0
+	
+	velocity.x = push_direction * PARRY_KNOCK_X
+	velocity.y = PARRY_KNOCK_Y
+	stun_timer = PARRY_STUN_TIME
+	
+	change_state(State.STUN)
 
 # HELPERS
 func is_buffered(action_prefix: String) -> bool:
@@ -759,6 +803,15 @@ func spawn_trail():
 	tween.tween_property(trail, "scale", trail.scale * 0.9, TRAIL_FADE_TIME)
 	await tween.finished
 	trail.queue_free()
+
+func _apply_hitlag(duration: float, target) -> void:
+	is_in_hitlag = true
+	hitlag_timer = duration
+	animation_player.speed_scale = 0
+	
+	target.is_in_hitlag = true
+	target.hitlag_timer = duration
+	target.animation_player.speed_scale = 0
 
 func _trigger_camera_shake(strength: float, duration: float):
 	var camera = get_tree().current_scene.get_node_or_null("Camera2D")

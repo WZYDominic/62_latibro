@@ -360,12 +360,12 @@ func _physics_process(delta: float) -> void:
 
 # Handle Attack inputs, and sets current attack
 func input_attack():
-	update_direction()
-	toggle_flip_sprite()
 	# LIGHT ATTACK
 	#if Input.is_action_just_pressed("lightAttack_" + str(player_id)):
 	if is_buffered("lightAttack_"):
 		consume_buffer("lightAttack_")
+		update_direction()
+		toggle_flip_sprite()
 		if is_on_floor():
 			if direction != 0:
 				current_damage = attack_lookup["lightSide"]
@@ -381,6 +381,8 @@ func input_attack():
 	#if Input.is_action_just_pressed("heavyAttack_" + str(player_id)):
 	if is_buffered("heavyAttack_"):
 		consume_buffer("heavyAttack_")
+		update_direction()
+		toggle_flip_sprite()
 		if is_on_floor():
 			if direction != 0:
 				current_damage = attack_lookup["heavySide"]

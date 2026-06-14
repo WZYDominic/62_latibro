@@ -22,7 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://dsdg7kotrjncg" path="res://UI/Tabs/tab_hover.png" id="14_5ccw6"]
 [ext_resource type="StyleBox" uid="uid://c3fwyrxkcai21" path="res://UI/Tabs/tab_active.tres" id="15_3lojv"]
 [ext_resource type="AudioStream" uid="uid://bt467h62o36r1" path="res://Assets/Sounds/sfx/button/button_fx_verse_011_cc0_avr.wav" id="16_emkvv"]
-[ext_resource type="Shader" path="res://UI/crt_effect.gdshader" id="16_l308b"]
+[ext_resource type="Shader" uid="uid://qymcp7a5eban" path="res://UI/crt_effect.gdshader" id="16_l308b"]
 [ext_resource type="AudioStream" uid="uid://diete66ojjw62" path="res://Assets/Sounds/sfx/button/button_fx_verse_006_cc0_avr.wav" id="17_emkvv"]
 [ext_resource type="Texture2D" uid="uid://docmhlxfie82d" path="res://UI/checkbox/checkbox_checked_1x.png" id="19_3lojv"]
 [ext_resource type="Texture2D" uid="uid://8wikwtstlson" path="res://UI/checkbox/checkbox_unchecked_1x.png" id="20_qclgv"]
@@ -83,6 +83,7 @@ script = ExtResource("1_k0tp0")
 
 [node name="BackgroundGenerator" parent="CanvasLayer" unique_id=607530536 instance=ExtResource("2_22gd7")]
 unique_name_in_owner = true
+visible = false
 z_index = -5
 anchors_preset = 15
 anchor_right = 1.0

@@ -5,8 +5,11 @@
 [ext_resource type="Texture2D" uid="uid://lpkeewpitvvq" path="res://Maps/MapPicture/map_01.png" id="3_biwpy"]
 [ext_resource type="Theme" uid="uid://dnx5imm1q5fdt" path="res://UI/Fonts/button1.tres" id="3_bso3i"]
 [ext_resource type="Texture2D" uid="uid://bdx3fscqm6g0w" path="res://Maps/MapPicture/practiceMapPicture.png" id="4_1uqc1"]
+[ext_resource type="StyleBox" uid="uid://d2o4grngvmxei" path="res://UI/Buttons/Blue/blue_idle.tres" id="4_imoku"]
 [ext_resource type="Script" uid="uid://whoah5eqydjr" path="res://UI/Scripts/carousel_container.gd" id="5_6ono6"]
+[ext_resource type="StyleBox" uid="uid://brv4v2loqjukr" path="res://UI/Buttons/Blue/blue_pressed.tres" id="5_o5ujq"]
 [ext_resource type="AudioStream" uid="uid://diete66ojjw62" path="res://Assets/Sounds/sfx/button/button_fx_verse_006_cc0_avr.wav" id="6_1uqc1"]
+[ext_resource type="StyleBox" uid="uid://bxth6w0pcsab2" path="res://UI/Buttons/Blue/blue_hover.tres" id="6_cyhdi"]
 [ext_resource type="Texture2D" uid="uid://umlsga4k3lfx" path="res://Maps/map03/ForestMapPicture.png" id="6_q6qa7"]
 [ext_resource type="Texture2D" uid="uid://s0akxxoo5pxf" path="res://Maps/map02/CloudsMapPicture.png" id="6_wkiqc"]
 [ext_resource type="AudioStream" uid="uid://bt467h62o36r1" path="res://Assets/Sounds/sfx/button/button_fx_verse_011_cc0_avr.wav" id="7_q6qa7"]
@@ -64,11 +67,16 @@ layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_top = -42.0
-offset_right = 63.0
+offset_left = 10.0
+offset_top = -41.0
+offset_right = 90.0
+offset_bottom = -10.0
 grow_vertical = 0
 theme_override_fonts/font = ExtResource("2_6ono6")
 theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = ExtResource("4_imoku")
+theme_override_styles/pressed = ExtResource("5_o5ujq")
+theme_override_styles/hover = ExtResource("6_cyhdi")
 text = "Back"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1729713398]
@@ -89,14 +97,24 @@ alignment = 1
 
 [node name="LeftButton" type="Button" parent="HBoxContainer" unique_id=2119294477]
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 theme_override_fonts/font = ExtResource("2_6ono6")
 theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = ExtResource("4_imoku")
+theme_override_styles/pressed = ExtResource("5_o5ujq")
+theme_override_styles/hover = ExtResource("6_cyhdi")
 text = "<"
 
 [node name="RightButton" type="Button" parent="HBoxContainer" unique_id=720783852]
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 theme_override_fonts/font = ExtResource("2_6ono6")
 theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = ExtResource("4_imoku")
+theme_override_styles/pressed = ExtResource("5_o5ujq")
+theme_override_styles/hover = ExtResource("6_cyhdi")
 text = ">"
 
 [node name="CarouselContainer" type="Control" parent="." unique_id=393064422 node_paths=PackedStringArray("position_offset_node")]

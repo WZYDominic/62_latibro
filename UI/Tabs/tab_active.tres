@@ -1,0 +1,10 @@
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://c3fwyrxkcai21"]
+
+[ext_resource type="Texture2D" uid="uid://djci2t42q5xxp" path="res://UI/Tabs/tab_active.png" id="1_634rm"]
+
+[resource]
+texture = ExtResource("1_634rm")
+texture_margin_left = 15.0
+texture_margin_top = 10.0
+texture_margin_right = 15.0
+texture_margin_bottom = 10.0

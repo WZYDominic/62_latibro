@@ -1,0 +1,6 @@
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://8k2u2qxm2moq"]
+
+[ext_resource type="Texture2D" uid="uid://da4rrstm3bn4t" path="res://UI/slider/slider_fill_1x.png" id="1_vtlaj"]
+
+[resource]
+texture = ExtResource("1_vtlaj")

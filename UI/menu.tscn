@@ -14,10 +14,23 @@
 [ext_resource type="Script" uid="uid://b6ninueirc6pd" path="res://UI/Scripts/back.gd" id="4_jsrd8"]
 [ext_resource type="Shader" uid="uid://ddby8806xr6qo" path="res://UI/curve_text.gdshader" id="4_xbecv"]
 [ext_resource type="FontFile" uid="uid://doucxa74w161n" path="res://UI/Fonts/PixelOperator8.ttf" id="6_cvc1e"]
+[ext_resource type="StyleBox" uid="uid://d2o4grngvmxei" path="res://UI/Buttons/Blue/blue_idle.tres" id="7_e3ygf"]
+[ext_resource type="StyleBox" uid="uid://brv4v2loqjukr" path="res://UI/Buttons/Blue/blue_pressed.tres" id="8_cbyaf"]
+[ext_resource type="StyleBox" uid="uid://bxth6w0pcsab2" path="res://UI/Buttons/Blue/blue_hover.tres" id="9_5ccw6"]
 [ext_resource type="Theme" uid="uid://c6dmvka1fx8a8" path="res://UI/Fonts/normal_text.tres" id="10_wcfn6"]
+[ext_resource type="StyleBox" uid="uid://ck0ug4t221hn4" path="res://UI/Tabs/tab_inactive.tres" id="13_cbyaf"]
+[ext_resource type="Texture2D" uid="uid://dsdg7kotrjncg" path="res://UI/Tabs/tab_hover.png" id="14_5ccw6"]
+[ext_resource type="StyleBox" uid="uid://c3fwyrxkcai21" path="res://UI/Tabs/tab_active.tres" id="15_3lojv"]
 [ext_resource type="AudioStream" uid="uid://bt467h62o36r1" path="res://Assets/Sounds/sfx/button/button_fx_verse_011_cc0_avr.wav" id="16_emkvv"]
-[ext_resource type="Shader" uid="uid://qymcp7a5eban" path="res://UI/crt_effect.gdshader" id="16_l308b"]
+[ext_resource type="Shader" path="res://UI/crt_effect.gdshader" id="16_l308b"]
 [ext_resource type="AudioStream" uid="uid://diete66ojjw62" path="res://Assets/Sounds/sfx/button/button_fx_verse_006_cc0_avr.wav" id="17_emkvv"]
+[ext_resource type="Texture2D" uid="uid://docmhlxfie82d" path="res://UI/checkbox/checkbox_checked_1x.png" id="19_3lojv"]
+[ext_resource type="Texture2D" uid="uid://8wikwtstlson" path="res://UI/checkbox/checkbox_unchecked_1x.png" id="20_qclgv"]
+[ext_resource type="Texture2D" uid="uid://bkc4kkuo1f2wm" path="res://UI/slider/slider_handle_1x.png" id="22_wh1w0"]
+[ext_resource type="Texture2D" uid="uid://6t7lgj74dju6" path="res://UI/slider/slider_handle_pressed_1x.png" id="23_lkn22"]
+[ext_resource type="Texture2D" uid="uid://da4rrstm3bn4t" path="res://UI/slider/slider_fill_1x.png" id="24_6m7h8"]
+[ext_resource type="StyleBox" uid="uid://bffoismb380d5" path="res://UI/slider/slider_track_unfilled.tres" id="24_lkn22"]
+[ext_resource type="StyleBox" uid="uid://8k2u2qxm2moq" path="res://UI/slider/slider_track_filled.tres" id="25_xafrf"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_emkvv"]
 shader = ExtResource("4_xbecv")
@@ -28,6 +41,16 @@ shader_parameter/movement_amplitude = 5.0
 
 [sub_resource type="Theme" id="Theme_jsrd8"]
 default_font_size = 25
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qclgv"]
+texture = ExtResource("14_5ccw6")
+texture_margin_left = 15.0
+texture_margin_top = 10.0
+texture_margin_right = 15.0
+texture_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lkn22"]
+texture = ExtResource("24_6m7h8")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_e3ygf"]
 shader = ExtResource("16_l308b")
@@ -60,7 +83,6 @@ script = ExtResource("1_k0tp0")
 
 [node name="BackgroundGenerator" parent="CanvasLayer" unique_id=607530536 instance=ExtResource("2_22gd7")]
 unique_name_in_owner = true
-visible = false
 z_index = -5
 anchors_preset = 15
 anchor_right = 1.0
@@ -112,12 +134,16 @@ offset_right = 70.5
 offset_bottom = 211.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 25
 
 [node name="Play" type="Button" parent="CanvasLayer/MainMenu" unique_id=752005742]
 layout_mode = 2
 theme = ExtResource("2_1qvof")
 theme_override_fonts/font = ExtResource("1_dhncy")
 theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = ExtResource("7_e3ygf")
+theme_override_styles/pressed = ExtResource("8_cbyaf")
+theme_override_styles/hover = ExtResource("9_5ccw6")
 text = "Play"
 script = ExtResource("1_wbdvm")
 metadata/_edit_lock_ = true
@@ -125,8 +151,12 @@ metadata/_edit_lock_ = true
 [node name="Options" type="Button" parent="CanvasLayer/MainMenu" unique_id=388352815]
 layout_mode = 2
 theme = ExtResource("2_1qvof")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("1_dhncy")
 theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = ExtResource("7_e3ygf")
+theme_override_styles/pressed = ExtResource("8_cbyaf")
+theme_override_styles/hover = ExtResource("9_5ccw6")
 text = "Options"
 script = ExtResource("1_158mb")
 
@@ -135,6 +165,9 @@ layout_mode = 2
 theme = ExtResource("2_1qvof")
 theme_override_fonts/font = ExtResource("1_dhncy")
 theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = ExtResource("7_e3ygf")
+theme_override_styles/pressed = ExtResource("8_cbyaf")
+theme_override_styles/hover = ExtResource("9_5ccw6")
 text = "Quit"
 script = ExtResource("2_wwsa2")
 
@@ -147,11 +180,16 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_jsrd8")
+theme_override_colors/font_unselected_color = Color(0.2520276, 0.25202766, 0.25202763, 1)
 theme_override_fonts/font = ExtResource("1_dhncy")
 theme_override_font_sizes/font_size = 24
-current_tab = 0
+theme_override_styles/tab_unselected = ExtResource("13_cbyaf")
+theme_override_styles/tab_hovered = SubResource("StyleBoxTexture_qclgv")
+theme_override_styles/tab_selected = ExtResource("15_3lojv")
+current_tab = 2
 
 [node name="Video" type="TabBar" parent="CanvasLayer/Settings" unique_id=888853604]
+visible = false
 layout_mode = 2
 script = ExtResource("1_cayip")
 metadata/_tab_index = 0
@@ -161,10 +199,15 @@ layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_top = -43.0
-offset_right = 66.0
+offset_left = 10.0
+offset_top = -53.0
+offset_right = 90.0
+offset_bottom = -10.0
 grow_vertical = 0
 theme = ExtResource("2_1qvof")
+theme_override_styles/normal = ExtResource("7_e3ygf")
+theme_override_styles/pressed = ExtResource("8_cbyaf")
+theme_override_styles/hover = ExtResource("9_5ccw6")
 text = "Back"
 script = ExtResource("4_jsrd8")
 
@@ -196,6 +239,9 @@ text = "Fullscreen"
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 7
+theme_override_font_sizes/font_size = 14
+theme_override_icons/checked = ExtResource("19_3lojv")
+theme_override_icons/unchecked = ExtResource("20_qclgv")
 
 [node name="BorderlessLabel" type="Label" parent="CanvasLayer/Settings/Video/GridContainer" unique_id=920085890]
 layout_mode = 2
@@ -208,6 +254,8 @@ text = "Borderless"
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 7
+theme_override_icons/checked = ExtResource("19_3lojv")
+theme_override_icons/unchecked = ExtResource("20_qclgv")
 
 [node name="VsyncLabel" type="Label" parent="CanvasLayer/Settings/Video/GridContainer" unique_id=1240377717]
 layout_mode = 2
@@ -221,8 +269,9 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 7
 theme_override_fonts/font = ExtResource("6_cvc1e")
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 13
 selected = 1
+fit_to_longest_item = false
 item_count = 4
 popup/item_0/text = "Disable"
 popup/item_0/id = 0
@@ -244,10 +293,15 @@ layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_top = -43.0
-offset_right = 66.0
+offset_left = 10.0
+offset_top = -53.0
+offset_right = 90.0
+offset_bottom = -10.0
 grow_vertical = 0
 theme = ExtResource("2_1qvof")
+theme_override_styles/normal = ExtResource("7_e3ygf")
+theme_override_styles/pressed = ExtResource("8_cbyaf")
+theme_override_styles/hover = ExtResource("9_5ccw6")
 text = "Back"
 script = ExtResource("4_jsrd8")
 
@@ -280,6 +334,11 @@ clip_contents = true
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 size_flags_vertical = 6
+theme_override_icons/grabber = ExtResource("22_wh1w0")
+theme_override_icons/grabber_highlight = ExtResource("23_lkn22")
+theme_override_styles/slider = ExtResource("24_lkn22")
+theme_override_styles/grabber_area = ExtResource("25_xafrf")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxTexture_lkn22")
 max_value = 1.0
 step = 0.05
 
@@ -293,6 +352,10 @@ text = "Music"
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 6
+theme_override_icons/grabber = ExtResource("22_wh1w0")
+theme_override_icons/grabber_highlight = ExtResource("23_lkn22")
+theme_override_styles/slider = ExtResource("24_lkn22")
+theme_override_styles/grabber_area = ExtResource("25_xafrf")
 max_value = 1.0
 step = 0.05
 
@@ -306,11 +369,14 @@ text = "SFX"
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 6
+theme_override_icons/grabber = ExtResource("22_wh1w0")
+theme_override_icons/grabber_highlight = ExtResource("23_lkn22")
+theme_override_styles/slider = ExtResource("24_lkn22")
+theme_override_styles/grabber_area = ExtResource("25_xafrf")
 max_value = 1.0
 step = 0.05
 
 [node name="Controls" type="TabBar" parent="CanvasLayer/Settings" unique_id=617880021]
-visible = false
 layout_mode = 2
 metadata/_tab_index = 2
 
@@ -341,7 +407,7 @@ text = "Player 1"
 
 [node name="GridContainer" type="GridContainer" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer" unique_id=753045138]
 layout_mode = 2
-theme_override_constants/v_separation = 10
+theme_override_constants/v_separation = 20
 columns = 2
 
 [node name="JumpLabel" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/GridContainer" unique_id=54358103]
@@ -356,6 +422,9 @@ text = "Jump"
 layout_mode = 2
 size_flags_vertical = 7
 theme = ExtResource("2_1qvof")
+theme_override_styles/normal = ExtResource("7_e3ygf")
+theme_override_styles/pressed = ExtResource("8_cbyaf")
+theme_override_styles/hover = ExtResource("9_5ccw6")
 
 [node name="DownLabel" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/GridContainer" unique_id=803488826]
 layout_mode = 2
@@ -367,6 +436,9 @@ text = "Down"
 layout_mode = 2
 size_flags_vertical = 7
 theme = ExtResource("2_1qvof")
+theme_override_styles/normal = ExtResource("7_e3ygf")
+theme_override_styles/pressed = ExtResource("8_cbyaf")
+theme_override_styles/hover = ExtResource("9_5ccw6")
 action = "down_1"
 
 [node name="LeftLabel" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/GridContainer" unique_id=1890383203]
@@ -379,6 +451,9 @@ text = "Left"
 layout_mode = 2
 size_flags_vertical = 7
 theme = ExtResource("2_1qvof")
+theme_override_styles/normal = ExtResource("7_e3ygf")
+theme_override_styles/pressed = ExtResource("8_cbyaf")
+theme_override_styles/hover = ExtResource("9_5ccw6")
 action = "left_1"
 
 [node name="RightLabel" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/GridContainer" unique_id=701101853]
@@ -391,6 +466,9 @@ text = "Right"
 layout_mode = 2
 size_flags_vertical = 7
 theme = ExtResource("2_1qvof")
+theme_override_styles/normal = ExtResource("7_e3ygf")
+theme_override_styles/pressed = ExtResource("8_cbyaf")
+theme_override_styles/hover = ExtResource("9_5ccw6")
 action = "right_1"
 
 [node name="LightAttackLabel" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/GridContainer" unique_id=954978006]
@@ -403,6 +481,9 @@ text = "Light Attack"
 layout_mode = 2
 size_flags_vertical = 7
 theme = ExtResource("2_1qvof")
+theme_override_styles/normal = ExtResource("7_e3ygf")
+theme_override_styles/pressed = ExtResource("8_cbyaf")
+theme_override_styles/hover = ExtResource("9_5ccw6")
 action = "lightAttack_1"
 
 [node name="HeavyAttackLabel" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/GridContainer" unique_id=1861734261]
@@ -415,6 +496,9 @@ text = "Heavy Attack"
 layout_mode = 2
 size_flags_vertical = 7
 theme = ExtResource("2_1qvof")
+theme_override_styles/normal = ExtResource("7_e3ygf")
+theme_override_styles/pressed = ExtResource("8_cbyaf")
+theme_override_styles/hover = ExtResource("9_5ccw6")
 action = "heavyAttack_1"
 
 [node name="Dash_ParryLabel" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer/GridContainer" unique_id=1427954518]
@@ -426,6 +510,9 @@ text = "Dash/Parry"
 layout_mode = 2
 size_flags_vertical = 7
 theme = ExtResource("2_1qvof")
+theme_override_styles/normal = ExtResource("7_e3ygf")
+theme_override_styles/pressed = ExtResource("8_cbyaf")
+theme_override_styles/hover = ExtResource("9_5ccw6")
 action = "dash_1"
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer/Settings/Controls/HBoxContainer" unique_id=1470069964]
@@ -440,7 +527,7 @@ text = "Player 2"
 
 [node name="GridContainer" type="GridContainer" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2" unique_id=1013630814]
 layout_mode = 2
-theme_override_constants/v_separation = 10
+theme_override_constants/v_separation = 17
 columns = 2
 
 [node name="JumpLabel" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/GridContainer" unique_id=1282564945]
@@ -453,6 +540,9 @@ text = "Jump"
 layout_mode = 2
 size_flags_vertical = 7
 theme = ExtResource("2_1qvof")
+theme_override_styles/normal = ExtResource("7_e3ygf")
+theme_override_styles/pressed = ExtResource("8_cbyaf")
+theme_override_styles/hover = ExtResource("9_5ccw6")
 action = "jump_2"
 
 [node name="DownLabel" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/GridContainer" unique_id=858716752]
@@ -465,6 +555,9 @@ text = "Down"
 layout_mode = 2
 size_flags_vertical = 7
 theme = ExtResource("2_1qvof")
+theme_override_styles/normal = ExtResource("7_e3ygf")
+theme_override_styles/pressed = ExtResource("8_cbyaf")
+theme_override_styles/hover = ExtResource("9_5ccw6")
 action = "down_2"
 
 [node name="LeftLabel" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/GridContainer" unique_id=853233734]
@@ -477,6 +570,9 @@ text = "Left"
 layout_mode = 2
 size_flags_vertical = 7
 theme = ExtResource("2_1qvof")
+theme_override_styles/normal = ExtResource("7_e3ygf")
+theme_override_styles/pressed = ExtResource("8_cbyaf")
+theme_override_styles/hover = ExtResource("9_5ccw6")
 action = "left_2"
 
 [node name="RightLabel" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/GridContainer" unique_id=1498213984]
@@ -489,6 +585,9 @@ text = "Right"
 layout_mode = 2
 size_flags_vertical = 7
 theme = ExtResource("2_1qvof")
+theme_override_styles/normal = ExtResource("7_e3ygf")
+theme_override_styles/pressed = ExtResource("8_cbyaf")
+theme_override_styles/hover = ExtResource("9_5ccw6")
 action = "right_2"
 
 [node name="LightAttackLabel" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/GridContainer" unique_id=1286935826]
@@ -501,6 +600,9 @@ text = "Light Attack"
 layout_mode = 2
 size_flags_vertical = 7
 theme = ExtResource("2_1qvof")
+theme_override_styles/normal = ExtResource("7_e3ygf")
+theme_override_styles/pressed = ExtResource("8_cbyaf")
+theme_override_styles/hover = ExtResource("9_5ccw6")
 action = "lightAttack_2"
 
 [node name="HeavyAttackLabel" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/GridContainer" unique_id=2099215051]
@@ -513,6 +615,9 @@ text = "Heavy Attack"
 layout_mode = 2
 size_flags_vertical = 7
 theme = ExtResource("2_1qvof")
+theme_override_styles/normal = ExtResource("7_e3ygf")
+theme_override_styles/pressed = ExtResource("8_cbyaf")
+theme_override_styles/hover = ExtResource("9_5ccw6")
 action = "heavyAttack_2"
 
 [node name="Dash_ParryLabel" type="Label" parent="CanvasLayer/Settings/Controls/HBoxContainer/VBoxContainer2/GridContainer" unique_id=105624993]
@@ -524,6 +629,9 @@ text = "Dash/Parry"
 layout_mode = 2
 size_flags_vertical = 7
 theme = ExtResource("2_1qvof")
+theme_override_styles/normal = ExtResource("7_e3ygf")
+theme_override_styles/pressed = ExtResource("8_cbyaf")
+theme_override_styles/hover = ExtResource("9_5ccw6")
 action = "dash_2"
 
 [node name="Back" type="Button" parent="CanvasLayer/Settings/Controls" unique_id=1000687763]
@@ -531,10 +639,15 @@ layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_top = -43.0
-offset_right = 66.0
+offset_left = 10.0
+offset_top = -53.0
+offset_right = 90.0
+offset_bottom = -10.0
 grow_vertical = 0
 theme = ExtResource("2_1qvof")
+theme_override_styles/normal = ExtResource("7_e3ygf")
+theme_override_styles/pressed = ExtResource("8_cbyaf")
+theme_override_styles/hover = ExtResource("9_5ccw6")
 text = "Back"
 script = ExtResource("4_jsrd8")
 

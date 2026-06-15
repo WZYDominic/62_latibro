@@ -1095,7 +1095,6 @@ frame = 301
 libraries/ = SubResource("AnimationLibrary_431mn")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=985249570]
-visible = false
 position = Vector2(0, -21)
 shape = SubResource("CapsuleShape2D_p3tld")
 
@@ -1130,7 +1129,6 @@ collision_mask = 0
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ParryBox" unique_id=2060471115]
-visible = false
 position = Vector2(0, -21)
 shape = SubResource("CapsuleShape2D_vh2lf")
 debug_color = Color(0.76282734, 0.17549953, 0.9999998, 0.41960785)

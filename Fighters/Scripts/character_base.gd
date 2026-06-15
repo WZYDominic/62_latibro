@@ -525,6 +525,13 @@ func state_attack(delta):
 	# Prevents Attack from Covering Opponent
 	z_index = -1
 	
+	# canceling of heavy down air when landing
+	if is_on_floor():
+		if current_damage.attack_id == "heavyDownAir":
+			update_direction()
+			change_state(State.IDLE if direction == 0 else State.RUN)
+			#return
+	
 	var progress = animation_player.current_animation_position / animation_player.current_animation_length
 	
 	# Y-Movement

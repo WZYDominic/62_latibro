@@ -99,6 +99,7 @@ const PARRY_KNOCK_Y = -300.0
 const PARRY_HITLAG_TIME = 0.15
 var pending_parry = false
 var pending_parrier_x = 0.0
+const PARRY_PARTICLE_EFFECT = preload("res://Fighters/VFX/ParrySuccess.tscn")
 
 # PLATFORM DROP
 const PLATFORM_LAYER = 2
@@ -692,9 +693,17 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 	
 	# Check for Parry Successful and apply Hitlag, return if parried
 	if area == target.parrybox and target.current_state == State.PARRY:
+		# Successful Parry in the right direction
 		if target.is_facing_parry_position(global_position.x):
-			# Successful Parry in the right direction
+			# Particle Effects
+			var effect = PARRY_PARTICLE_EFFECT.instantiate()
+			get_tree().current_scene.add_child(effect)
+			effect.global_position = target.global_position - Vector2(0,31.5)
+			effect.burst()
+			# Apply Hitlag
 			_apply_hitlag(PARRY_HITLAG_TIME, target)
+			#TBD Global Slowmo Effect?
+			# Handle Successful Parry
 			sprite.material.set_shader_parameter("modulate_tint", Color(15,15,15))
 			pending_parry = true
 			pending_parrier_x = target.global_position.x
@@ -708,7 +717,7 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 	
 	if area != target.hurtbox:
 		return
-	
+
 	# Apply Hit if Didnt Parry
 	_apply_hitlag(hitlag_multiplier * current_damage.amount, target)
 	target.sprite.material.set_shader_parameter("modulate_tint", Color(15,15,15))

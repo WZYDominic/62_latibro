@@ -133,18 +133,20 @@ _limits = [0.0, 5.89, 0.0, 1.0]
 _data = [Vector2(0, 0), 0.0, -1.37475, 0, 0, Vector2(0.127717, 0.749636), 5.86949, 0.0, 1, 0, Vector2(0.201087, 4.39073), 6.56824, 6.56824, 0, 0, Vector2(1, 5.89), 0.0, 0.0, 0, 0]
 point_count = 4
 
-[node name="MultiParticleExample2" type="Node2D"]
-scale = Vector2(0.052, 0.052)
+[node name="MultiParticleExample2" type="Node2D" unique_id=982458262]
+scale = Vector2(0.005, 0.005)
 script = ExtResource("1_i3n7f")
+repeat = false
+autostart = false
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=866282573]
 position = Vector2(6846.16, 557.691)
 
-[node name="Flash" type="Node2D" parent="."]
+[node name="Flash" type="Node2D" parent="." unique_id=2092277266]
 script = ExtResource("2_2557a")
 num_particles = 1
 lifetime = 0.75
-repeat = true
+autostart = false
 texture = ExtResource("3_fntw7")
 image_scale = 1.881
 gradient = SubResource("GradientTexture1D_o8dmu")
@@ -160,12 +162,12 @@ scale_curve = SubResource("Curve_whlsl")
 color_offset_curve = SubResource("Curve_bvb0m")
 alpha_curve = SubResource("Curve_g0j12")
 
-[node name="Orb" type="Node2D" parent="."]
+[node name="Orb" type="Node2D" parent="." unique_id=890095245]
 script = ExtResource("2_2557a")
 num_particles = 16
 lifetime = 0.75
 lifetime_randomness = 0.113
-repeat = true
+autostart = false
 texture = ExtResource("4_uqhkj")
 image_scale = 0.3
 image_scale_randomness = 0.64
@@ -189,12 +191,12 @@ y_scale_curve = SubResource("Curve_hxrsk")
 color_offset_curve = SubResource("Curve_nvnu3")
 alpha_curve = SubResource("Curve_4xw1d")
 
-[node name="Orb2" type="Node2D" parent="."]
+[node name="Orb2" type="Node2D" parent="." unique_id=679983000]
 script = ExtResource("2_2557a")
 num_particles = 16
 lifetime = 0.75
 lifetime_randomness = 0.113
-repeat = true
+autostart = false
 texture = ExtResource("4_uqhkj")
 image_scale = 0.3
 image_scale_randomness = 0.64
@@ -219,12 +221,12 @@ y_scale_curve = SubResource("Curve_hxrsk")
 color_offset_curve = SubResource("Curve_nvnu3")
 alpha_curve = SubResource("Curve_4xw1d")
 
-[node name="Orb3" type="Node2D" parent="."]
+[node name="Orb3" type="Node2D" parent="." unique_id=1801306190]
 script = ExtResource("2_2557a")
 num_particles = 32
 lifetime = 0.75
 lifetime_randomness = 0.653
-repeat = true
+autostart = false
 texture = ExtResource("4_uqhkj")
 image_scale = 0.3
 image_scale_randomness = 0.64
@@ -246,12 +248,12 @@ y_scale_curve = SubResource("Curve_hxrsk")
 color_offset_curve = SubResource("Curve_nvnu3")
 alpha_curve = SubResource("Curve_4xw1d")
 
-[node name="Orb4" type="Node2D" parent="."]
+[node name="Orb4" type="Node2D" parent="." unique_id=667254041]
 script = ExtResource("2_2557a")
 num_particles = 6
 lifetime = 0.75
 lifetime_randomness = 0.407
-repeat = true
+autostart = false
 texture = ExtResource("4_uqhkj")
 image_scale = 0.922
 image_scale_randomness = 0.193
@@ -273,12 +275,12 @@ y_scale_curve = SubResource("Curve_wv4ag")
 color_offset_curve = SubResource("Curve_nvnu3")
 alpha_curve = SubResource("Curve_4xw1d")
 
-[node name="Ring" type="Node2D" parent="."]
+[node name="Ring" type="Node2D" parent="." unique_id=1777584300]
 modulate = Color(1, 1, 1, 0.505882)
 script = ExtResource("2_2557a")
 num_particles = 1
 lifetime = 0.5
-repeat = true
+autostart = false
 texture = ExtResource("5_mavco")
 image_scale = 1.134
 gradient = SubResource("GradientTexture1D_y6tk6")
@@ -296,11 +298,11 @@ scale_curve = SubResource("Curve_b4wgj")
 color_offset_curve = SubResource("Curve_pdtjb")
 alpha_curve = SubResource("Curve_2rqx3")
 
-[node name="Slash" type="Node2D" parent="."]
+[node name="Slash" type="Node2D" parent="." unique_id=2076366462]
 script = ExtResource("2_2557a")
 num_particles = 1
 lifetime = 0.75
-repeat = true
+autostart = false
 texture = ExtResource("6_cp81g")
 image_scale = 1.399
 gradient = SubResource("GradientTexture1D_o8dmu")
@@ -320,11 +322,11 @@ y_scale_curve = SubResource("Curve_u1fep")
 color_offset_curve = SubResource("Curve_pdtjb")
 alpha_curve = SubResource("Curve_4xw1d")
 
-[node name="Slash2" type="Node2D" parent="."]
+[node name="Slash2" type="Node2D" parent="." unique_id=523891287]
 script = ExtResource("2_2557a")
 num_particles = 1
 lifetime = 0.75
-repeat = true
+autostart = false
 texture = ExtResource("6_cp81g")
 image_scale = 1.399
 gradient = SubResource("GradientTexture1D_o8dmu")

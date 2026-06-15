@@ -378,20 +378,28 @@ func input_attack():
 	if is_buffered("heavyAttack_"):
 		consume_buffer("heavyAttack_")
 		update_direction()
+		update_vertical_direction()
 		toggle_flip_sprite()
+		
 		if is_on_floor():
-			if direction != 0:
-				current_damage = attack_lookup["heavySide"]
+			if vertical_direction > 0.2: 
+				current_damage = attack_lookup["heavyDown"]
 			else:
-				current_damage = attack_lookup["heavyNeutral"]
+				if direction != 0:
+					current_damage = attack_lookup["heavySide"]
+				else:
+					current_damage = attack_lookup["heavyNeutral"]
 			change_state(State.ATTACK)
 			return true
 		else:
-			if recoveries_remain > 0:
-				recoveries_remain -= 1
-				current_damage = attack_lookup["heavyAir"]
-				change_state(State.ATTACK)
-				return true
+			if vertical_direction > 0.2:
+				current_damage = attack_lookup["heavyDownAir"]
+			else:
+				if recoveries_remain > 0:
+					recoveries_remain -= 1
+					current_damage = attack_lookup["heavyAir"]
+			change_state(State.ATTACK)
+			return true
 
 	return false
 #

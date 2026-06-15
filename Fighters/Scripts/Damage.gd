@@ -8,7 +8,9 @@ class_name Damage
 	"lightAir",
 	"heavyAir",
 	"lightSide",
-	"heavySide"
+	"heavySide",
+	"heavyDown",
+	"heavyDownAir"
 )
 var attack_id : String = "lightNeutral"
 
@@ -19,7 +21,9 @@ var attack_id : String = "lightNeutral"
 	"lightAir",
 	"heavyAir",
 	"lightSide",
-	"heavySide"
+	"heavySide",
+	"heavyDown",
+	"heavyDownAir"
 )
 var animation : String = "lightNeutral"
 

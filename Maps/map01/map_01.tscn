@@ -3035,17 +3035,14 @@ tile_set = SubResource("TileSet_w7xdf")
 
 [node name="Killzone" parent="Killzones" unique_id=1095052439 instance=ExtResource("9_yfr00")]
 position = Vector2(0, 400)
-collision_layer = 16
 
 [node name="Killzone2" parent="Killzones" unique_id=435527874 instance=ExtResource("9_yfr00")]
 position = Vector2(-600, 0)
 rotation = 1.5707964
-collision_layer = 16
 
 [node name="Killzone3" parent="Killzones" unique_id=1327142809 instance=ExtResource("9_yfr00")]
 position = Vector2(600, 0)
 rotation = -1.5707964
-collision_layer = 16
 
 [node name="Respawns" type="Node2D" parent="." unique_id=1306223571]
 unique_name_in_owner = true

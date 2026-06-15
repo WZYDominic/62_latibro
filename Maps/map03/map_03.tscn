@@ -426,17 +426,14 @@ layer_0/tile_data = PackedInt32Array(-720910, 589827, 9, -655374, 589827, 9, -58
 
 [node name="Killzone" parent="Killzones" unique_id=1095052439 instance=ExtResource("5_jkttk")]
 position = Vector2(0, 400)
-collision_layer = 16
 
 [node name="Killzone2" parent="Killzones" unique_id=356602830 instance=ExtResource("5_jkttk")]
 position = Vector2(-600, 0)
 rotation = 1.5707964
-collision_layer = 16
 
 [node name="Killzone3" parent="Killzones" unique_id=766110867 instance=ExtResource("5_jkttk")]
 position = Vector2(600, 0)
 rotation = -1.5707964
-collision_layer = 16
 
 [node name="Respawns" type="Node2D" parent="." unique_id=779055181]
 unique_name_in_owner = true

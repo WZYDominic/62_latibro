@@ -286,6 +286,8 @@ func exit_state(state):
 			z_index = 0
 			hitbox.set_deferred("monitoring", false)
 			hitbox.visible = false
+		State.STUN:
+			sprite.material.set_shader_parameter("modulate_tint", Color(1,1,1))
 		State.PARRY:
 			hurtbox.set_deferred("monitorable", true)
 			hurtbox.visible = true
@@ -550,8 +552,6 @@ func state_stun(delta):
 	stun_timer -= delta
 
 	if stun_timer <= 0:
-		#sprite.modulate = Color(1,1,1)
-		sprite.material.set_shader_parameter("modulate_tint", Color(1,1,1))
 		if is_on_floor():
 			if direction == 0:
 				change_state(State.IDLE)

@@ -692,16 +692,24 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 	
 	# Check for Parry Successful and apply Hitlag, return if parried
 	if area == target.parrybox and target.current_state == State.PARRY:
-		_apply_hitlag(PARRY_HITLAG_TIME, target)
-		sprite.material.set_shader_parameter("modulate_tint", Color(15,15,15))
-		pending_parry = true
-		pending_parrier_x = target.global_position.x
+		if target.is_facing_parry_position(global_position.x):
+			# Successful Parry in the right direction
+			_apply_hitlag(PARRY_HITLAG_TIME, target)
+			sprite.material.set_shader_parameter("modulate_tint", Color(15,15,15))
+			pending_parry = true
+			pending_parrier_x = target.global_position.x
+		else:
+			# Unsuccessful Parry, take hit
+			_apply_hitlag(hitlag_multiplier * current_damage.amount, target)
+			target.sprite.material.set_shader_parameter("modulate_tint", Color(15,15,15))
+			target.pending_damage = current_damage
+			target.pending_attacker_x = global_position.x
 		return
 	
 	if area != target.hurtbox:
 		return
 	
-	# Check for Attack Hitting and apply Hitlag
+	# Apply Hit if Didnt Parry
 	_apply_hitlag(hitlag_multiplier * current_damage.amount, target)
 	target.sprite.material.set_shader_parameter("modulate_tint", Color(15,15,15))
 	target.pending_damage = current_damage
@@ -805,6 +813,13 @@ func curr_facing_direction() -> int:
 		#direction = -1
 	#else:
 		#direction = 1
+
+func is_facing_parry_position(pos_x: float) -> bool:
+	var facing_dir = -1 if sprite.flip_h else 1
+	var direction_to_pos = sign(pos_x - global_position.x)
+	if direction_to_pos == 0:
+		return true
+	return facing_dir == direction_to_pos
 
 func spawn_trail():
 	var trail = Sprite2D.new()

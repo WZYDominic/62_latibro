@@ -69,7 +69,7 @@ const TRAIL_AIR_INTERVAL = 0.05
 const TRAIL_FADE_TIME = 0.1 # How long each Trail lasts
 const TRAIL_OFFSET = 0.05 # Distance the Trail Spawns away from Character
 var trail_is_on_floor = true
-const TRAIL_SHADER = preload("res://Fighters/Shaders/solid_color.gdshader")
+const TRAIL_SHADER = preload("res://Fighters/VFX/solid_color.gdshader")
 # Default Trail Colors, can change in Inheritors
 var TRAIL_GROUND_COLOR = Color(1.0,1.0,1.0,0.9)
 var TRAIL_AIR_COLOR = Color(1.0,1.0,1.0,0.9)

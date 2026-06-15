@@ -13,7 +13,7 @@
 [ext_resource type="Resource" uid="uid://c6g60ooi7si4h" path="res://Fighters/MetalGirl/Attacks/heavySide.tres" id="8_6l6dd"]
 [ext_resource type="Resource" uid="uid://bpji4k2cihq7i" path="res://Fighters/MetalGirl/Attacks/heavyDown.tres" id="10_vapln"]
 [ext_resource type="Resource" uid="uid://kd6rbdlu45h4" path="res://Fighters/MetalGirl/Attacks/heavyDownAir.tres" id="11_qmqnh"]
-[ext_resource type="Shader" uid="uid://byjp38a4814cd" path="res://Fighters/Shaders/outline.gdshader" id="12_nuhy0"]
+[ext_resource type="Shader" uid="uid://byjp38a4814cd" path="res://Fighters/VFX/outline.gdshader" id="12_nuhy0"]
 [ext_resource type="Texture2D" uid="uid://xl8pxdv553t5" path="res://Assets/Character Sprites/MetalGirl/spritesheets/228x188_v2.png" id="15_6l6dd"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lv3fw"]

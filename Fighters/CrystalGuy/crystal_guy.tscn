@@ -11,7 +11,7 @@
 [ext_resource type="Resource" uid="uid://clvamrmrcnpns" path="res://Fighters/CrystalGuy/Attacks/lightAir.tres" id="6_sc2cb"]
 [ext_resource type="Resource" uid="uid://ddhrdkj0ybfxk" path="res://Fighters/CrystalGuy/Attacks/lightSide.tres" id="7_8lh3s"]
 [ext_resource type="Texture2D" uid="uid://ctoj6ujj5n1l8" path="res://Assets/Character Sprites/CrystalGuy/animations/spritesheet/crystal_mauler_newest.png" id="10_7lifg"]
-[ext_resource type="Shader" uid="uid://byjp38a4814cd" path="res://Fighters/Shaders/outline.gdshader" id="11_lckvh"]
+[ext_resource type="Shader" uid="uid://byjp38a4814cd" path="res://Fighters/VFX/outline.gdshader" id="11_lckvh"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_y0ai3"]
 radius = 9.0

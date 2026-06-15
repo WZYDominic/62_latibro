@@ -226,7 +226,7 @@ func _physics_process(delta: float) -> void:
 	# Updates Input Direction
 	if current_state not in [State.DASH, State.STUN, State.ATTACK, State.PARRY]:
 		update_direction()
-	if current_state not in [State.DASH, State.PARRY]:
+	if current_state not in [State.DASH, State.PARRY, State.ATTACK]:
 		update_vertical_direction()
 	
 	# Handle X-Axis Movement with Friction, Air Resistance & Acceleration

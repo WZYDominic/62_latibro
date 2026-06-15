@@ -20,8 +20,8 @@ enum State {
 	RUN,
 	JUMP,
 	FALL,
-	ATTACK,
 	DASH,
+	ATTACK,
 	STUN,
 	WALLSLIDE,
 	PARRY
@@ -102,13 +102,17 @@ var pending_parrier_x = 0.0
 
 # PLATFORM DROP
 const PLATFORM_LAYER = 2
-const DROP_TIME = 0.1
+var drop_hold_timer = 0.0
+const DROP_HOLD_THRESHOLD = 0.1
+var platform_collision_disabled = false
+var drop_grace_timer = 0.0
+const DROP_GRACE_TIME = 0.09
 
 # Fast Fall
 var is_fast_falling = false
 const MAX_NORMAL_FALL_SPEED = 500.0
-const FAST_FALL_MULTIPLIER = 2.5
-const MAX_FAST_FALL_SPEED = 1000.0
+const FAST_FALL_MULTIPLIER = 2.0
+const MAX_FAST_FALL_SPEED = 700.0
 
 # Player ID
 @export var player_id = 1
@@ -216,17 +220,17 @@ func _physics_process(delta: float) -> void:
 		State.JUMP: state_jump(delta)
 		State.FALL: state_fall(delta)
 		State.DASH: state_dash(delta)
-		State.STUN: state_stun(delta)
 		State.ATTACK: state_attack(delta)
+		State.STUN: state_stun(delta)
 		State.WALLSLIDE: state_wallslide(delta)
 		State.PARRY: state_parry(delta)
 	# ==========================================
 	
 	# === Global Function Handlers, Gating which State can call them if needed ===
 	# Updates Input Direction
-	if current_state not in [State.DASH, State.STUN, State.ATTACK, State.PARRY]:
+	if current_state not in [State.DASH, State.ATTACK, State.STUN, State.PARRY]:
 		update_direction()
-	if current_state not in [State.DASH, State.PARRY, State.ATTACK]:
+	if current_state not in [State.DASH, State.ATTACK, State.PARRY]:
 		update_vertical_direction()
 	
 	# Handle X-Axis Movement with Friction, Air Resistance & Acceleration
@@ -238,12 +242,20 @@ func _physics_process(delta: float) -> void:
 		handle_y_movement(delta)
 	
 	# Flip Sprites based on Direction
-	if current_state not in [State.ATTACK, State.STUN, State.DASH, State.WALLSLIDE, State.PARRY]:
+	if current_state not in [State.DASH, State.ATTACK, State.STUN, State.WALLSLIDE, State.PARRY]:
 		toggle_flip_sprite()
 
-	# Drop Through Platforms
-	if Input.is_action_just_pressed("down_" + str(player_id)) and is_on_floor() and !is_fast_falling:
-		_drop_through_platform()
+	# Drop Through Platforms & Resets Platform-Drop Timers
+	if current_state not in [State.DASH, State.ATTACK, State.STUN, State.WALLSLIDE, State.PARRY]:
+		_drop_through_platform(delta)
+	else:
+		if platform_collision_disabled:
+			set_collision_mask_value(PLATFORM_LAYER, true)
+			platform_collision_disabled = false
+		drop_hold_timer = 0.0
+		drop_grace_timer = 0.0
+	#if Input.is_action_just_pressed("down_" + str(player_id)):
+		#_drop_through_platform(delta)
 
 	move_and_slide()
 
@@ -262,7 +274,6 @@ func exit_state(state):
 		State.FALL:
 			is_fast_falling = false
 			curr_max_fall_speed = MAX_NORMAL_FALL_SPEED
-			set_collision_mask_value(PLATFORM_LAYER, true)
 		State.DASH:
 			hurtbox.set_deferred("monitorable", true)
 			hurtbox.visible = true
@@ -443,11 +454,9 @@ func state_fall(delta):
 		curr_max_fall_speed = MAX_FAST_FALL_SPEED
 		if !is_fast_falling:
 			is_fast_falling = true
-			set_collision_mask_value(PLATFORM_LAYER, false)
 	else:
 		if is_fast_falling:
 			is_fast_falling = false
-			set_collision_mask_value(PLATFORM_LAYER, true)
 			curr_max_fall_speed = MAX_NORMAL_FALL_SPEED
 
 	# Wall Slide
@@ -721,12 +730,30 @@ func is_buffered(action_prefix: String) -> bool:
 func consume_buffer(action_prefix: String):
 	input_buffer.erase(action_prefix + str(player_id)) 
 
-func _drop_through_platform():
-	#print("platform toggled")
-	set_collision_mask_value(PLATFORM_LAYER, false)
-	await get_tree().create_timer(DROP_TIME).timeout
-	if !is_fast_falling:
-		set_collision_mask_value(PLATFORM_LAYER, true)
+func _drop_through_platform(delta: float) -> void:
+	var down_pressed = Input.is_action_pressed("down_" + str(player_id))
+	
+	if down_pressed:
+		drop_hold_timer += delta
+		drop_grace_timer = 0.0
+		if drop_hold_timer >= DROP_HOLD_THRESHOLD and not platform_collision_disabled:
+			set_collision_mask_value(PLATFORM_LAYER, false)
+			platform_collision_disabled = true
+	else:
+		if platform_collision_disabled:
+			drop_grace_timer += delta
+			if drop_grace_timer >= DROP_GRACE_TIME:
+				set_collision_mask_value(PLATFORM_LAYER, true)
+				platform_collision_disabled = false
+				drop_hold_timer = 0.0
+				drop_grace_timer = 0.0
+		else:
+			drop_hold_timer = 0.0
+			drop_grace_timer = 0.0
+	#set_collision_mask_value(PLATFORM_LAYER, false)
+	#await get_tree().create_timer(DROP_TIME).timeout
+	#if !is_fast_falling:
+		#set_collision_mask_value(PLATFORM_LAYER, true)
 
 func toggle_flip_sprite():
 	if direction > 0:
@@ -853,6 +880,10 @@ func respawn():
 	damage_accumulate = 0.0
 	velocity = Vector2.ZERO
 	visible = true
+	set_collision_mask_value(PLATFORM_LAYER, true)
+	platform_collision_disabled = false
+	drop_hold_timer = 0.0
+	drop_grace_timer = 0.0
 	hitbox.monitoring = false
 	hitbox.visible = false
 	hurtbox.set_deferred("monitorable", true)

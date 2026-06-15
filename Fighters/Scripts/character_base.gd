@@ -515,21 +515,6 @@ func state_dash(delta):
 			change_state(State.FALL)
 		return
 
-func state_stun(delta):
-	stun_timer -= delta
-
-	if stun_timer <= 0:
-		#sprite.modulate = Color(1,1,1)
-		sprite.material.set_shader_parameter("modulate_tint", Color(1,1,1))
-		if is_on_floor():
-			if direction == 0:
-				change_state(State.IDLE)
-			else:
-				change_state(State.RUN)
-		else:
-			change_state(State.FALL)
-		return
-
 func state_attack(delta):
 	# Prevents Attack from Covering Opponent
 	z_index = -1
@@ -559,6 +544,21 @@ func state_attack(delta):
 		if !current_damage.lock_movement:
 			update_direction()
 		handle_x_movement(delta)
+
+func state_stun(delta):
+	stun_timer -= delta
+
+	if stun_timer <= 0:
+		#sprite.modulate = Color(1,1,1)
+		sprite.material.set_shader_parameter("modulate_tint", Color(1,1,1))
+		if is_on_floor():
+			if direction == 0:
+				change_state(State.IDLE)
+			else:
+				change_state(State.RUN)
+		else:
+			change_state(State.FALL)
+		return
 
 func state_wallslide(delta):
 	if velocity.y > TARGET_WALL_SLIDE_SPEED:

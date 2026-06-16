@@ -698,28 +698,18 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 			effect.burst()
 			# Apply Hitlag
 			_apply_hitlag(PARRY_HITLAG_TIME, target)
-			#TBD Global Slowmo Effect?
 			# Handle Successful Parry
 			sprite.material.set_shader_parameter("modulate_tint", Color(15,15,15))
 			pending_parry = true
 			pending_parrier_x = target.global_position.x
-		else:
-			# Unsuccessful Parry, take hit
-			_apply_hitlag(hitlag_multiplier * current_damage.amount, target)
-			target.sprite.material.set_shader_parameter("modulate_tint", Color(15,15,15))
-			target.pending_damage = current_damage
-			target.pending_attacker_x = global_position.x
-		return
+			# Return if Successful Parry
+			return
 
-	# Apply Hit if Didnt Parry
+	# Apply Hit if Unsuccessful Parry or Didnt Parry
 	_apply_hitlag(hitlag_multiplier * current_damage.amount, target)
 	target.sprite.material.set_shader_parameter("modulate_tint", Color(15,15,15))
 	target.pending_damage = current_damage
 	target.pending_attacker_x = global_position.x
-	
-	# Apply Damage to target
-	#if target.has_method("take_damage"):
-		#target.take_damage(current_damage, global_position.x)
 
 # Called in AnimationPlayer
 func set_can_parry(value: bool) -> void:

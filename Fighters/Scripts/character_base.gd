@@ -116,6 +116,9 @@ const MAX_NORMAL_FALL_SPEED = 500.0
 const FAST_FALL_MULTIPLIER = 2.0
 const MAX_FAST_FALL_SPEED = 700.0
 
+# Cancel - Used for Cancelling out of Successful Parry or Attacks
+var can_cancel = false
+
 # Player ID
 @export var player_id = 1
 
@@ -290,6 +293,7 @@ func exit_state(state):
 			sprite.material.set_shader_parameter("modulate_tint", Color(1,1,1))
 		State.PARRY:
 			set_can_parry(false)
+			can_cancel = false
 
 # Upon Entering States
 func enter_state(state):
@@ -582,7 +586,9 @@ func state_wallslide(delta):
 			return
 
 func state_parry(delta):
-	pass
+	if can_cancel:
+		#TBD what inputs the parry can cancel into
+		if input_attack(): return
 
 # Checking Jump Inputs
 func input_jump():
@@ -702,6 +708,8 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 			sprite.material.set_shader_parameter("modulate_tint", Color(15,15,15))
 			pending_parry = true
 			pending_parrier_x = target.global_position.x
+			# Parrier can Cancel into other Inputs
+			target.can_cancel = true
 			# Return if Successful Parry
 			return
 

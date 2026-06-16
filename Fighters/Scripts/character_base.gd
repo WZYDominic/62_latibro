@@ -93,6 +93,7 @@ var pending_attacker_x : float = 0.0
 var stun_timer = 0.0
 
 # Parry
+var can_parry = false
 const PARRY_STUN_TIME = 0.8
 const PARRY_KNOCK_X = 75.0
 const PARRY_KNOCK_Y = -300.0
@@ -123,7 +124,6 @@ const MAX_FAST_FALL_SPEED = 700.0
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var hurtbox: Area2D = $HurtBox
 @onready var hitbox: Area2D = $HitBox
-@onready var parrybox: Area2D = $ParryBox
 
 # ATTACKS & DAMAGE
 @export var attacks : Array[Damage]
@@ -289,10 +289,7 @@ func exit_state(state):
 		State.STUN:
 			sprite.material.set_shader_parameter("modulate_tint", Color(1,1,1))
 		State.PARRY:
-			hurtbox.set_deferred("monitorable", true)
-			hurtbox.visible = true
-			parrybox.set_deferred("monitorable", false)
-			parrybox.visible = false
+			set_can_parry(false)
 
 # Upon Entering States
 func enter_state(state):
@@ -677,7 +674,7 @@ func take_damage(damage : Damage, attacker_x: float = 0.0):
 		#var collision = hitbox.get_node("CollisionShape2D")
 		#collision.set_deferred("disabled", true)
 
-# Hitbox Signal, Checks if area detected is Hurtbox or Parrybox
+# Hitbox Signal
 func _on_hitbox_area_entered(area: Area2D) -> void:
 	
 	if area == hurtbox:
@@ -692,7 +689,7 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 	# Hitlag carries out first, then take_damage and get_parried is called in physics process
 	
 	# Check for Parry Successful and apply Hitlag, return if parried
-	if area == target.parrybox and target.current_state == State.PARRY:
+	if target.can_parry and target.current_state == State.PARRY:
 		# Successful Parry in the right direction
 		if target.is_facing_parry_position(global_position.x):
 			# Particle Effects
@@ -714,9 +711,6 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 			target.pending_damage = current_damage
 			target.pending_attacker_x = global_position.x
 		return
-	
-	if area != target.hurtbox:
-		return
 
 	# Apply Hit if Didnt Parry
 	_apply_hitlag(hitlag_multiplier * current_damage.amount, target)
@@ -727,6 +721,16 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 	# Apply Damage to target
 	#if target.has_method("take_damage"):
 		#target.take_damage(current_damage, global_position.x)
+
+# Called in AnimationPlayer
+func set_can_parry(value: bool) -> void:
+	can_parry = value
+	if can_parry:
+		hurtbox.get_child(0).debug_color = Color("#FFE6006B")
+		sprite.material.set_shader_parameter("modulate_tint", Color(3,3,3))
+	else:
+		hurtbox.get_child(0).debug_color = Color("00a52a6b")
+		sprite.material.set_shader_parameter("modulate_tint", Color(1,1,1))
 
 func get_parried(parrier_x: float):
 	var push_direction = sign(global_position.x - parrier_x)

@@ -684,9 +684,8 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 	if current_damage == null:
 		return
 	
-	var target = area.get_parent()
-	
 	# Hitlag carries out first, then take_damage and get_parried is called in physics process
+	var target = area.get_parent()
 	
 	# Check for Parry Successful and apply Hitlag, return if parried
 	if target.can_parry and target.current_state == State.PARRY:

@@ -553,6 +553,20 @@ tracks/6/keys = {
 "update": 0,
 "values": [1.5707964]
 }
+tracks/7/type = "method"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath(".")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.41666666),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [true],
+"method": &"set_cancel_frame"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_lv3fw"]
 resource_name = "idle"
@@ -879,6 +893,20 @@ tracks/7/keys = {
 "update": 1,
 "values": [false, true, false]
 }
+tracks/8/type = "method"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath(".")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.25),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [false],
+"method": &"set_cancel_frame"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_431mn"]
 resource_name = "parry"
@@ -906,10 +934,10 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0.16666667, 0.41666666),
 "transitions": PackedFloat32Array(1, 1),
 "values": [{
-"args": [false],
+"args": [true],
 "method": &"set_can_parry"
 }, {
-"args": [true],
+"args": [false],
 "method": &"set_can_parry"
 }]
 }
@@ -982,7 +1010,7 @@ radius = 6.666668
 height = 34.666668
 
 [node name="MetalGirl" type="CharacterBody2D" unique_id=197933086]
-scale = Vector2(0.75, 0.75)
+scale = Vector2(0.9, 0.9)
 collision_layer = 4
 collision_mask = 3
 script = ExtResource("1_lcdqm")
@@ -1038,4 +1066,4 @@ shape = SubResource("CapsuleShape2D_6aegg")
 debug_color = Color(0.94972354, 1.347661e-06, 0.5685412, 0.41960785)
 
 [node name="ProjectileSpawn" type="Marker2D" parent="." unique_id=422647934]
-position = Vector2(14.6, -25.333)
+position = Vector2(37.333336, -22.666668)

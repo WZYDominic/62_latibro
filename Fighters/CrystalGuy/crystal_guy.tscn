@@ -235,6 +235,20 @@ tracks/3/keys = {
 "update": 1,
 "values": [PackedVector2Array(44, 0, 42, -12, 34, -15, 24, -11, 14, 0), PackedVector2Array(57, 0, 55, -10, 46, -13, 36, -11, 26, 0), PackedVector2Array(69, 0, 65, -11, 57, -15, 51, -13, 41, 0), PackedVector2Array(83, 0, 77, -12, 68, -15, 60, -13, 41, 0), PackedVector2Array(96, 0, 92, -14, 83, -19, 74, -16, 56, 0), PackedVector2Array(123, 0, 97, -27, 75, -13, 55, -23, 42, -59, 17, -66, -12, -60, 37, 0), PackedVector2Array(127, 0, 105, -32, 93, -30, 74, -15, 55, -13, 49, -36, 42, -28, 35, 0), PackedVector2Array(127, 0, 105, -32, 93, -30, 74, -15, 55, -13, 40, -15, 35, 0), PackedVector2Array(127, 0, 135, -21, 129, -58, 95, -74, 57, -51, 54, -34, 64, 0), PackedVector2Array(129, 0, 135, -20, 111, -60, 86, -49, 61, -26, 64, 0)]
 }
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.8333333),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [true],
+"method": &"set_cancel_frame"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_jhjlo"]
 resource_name = "heavySide"

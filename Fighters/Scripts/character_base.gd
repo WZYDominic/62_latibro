@@ -28,7 +28,7 @@ enum State {
 }
 
 # Input Buffer
-const BUFFER_TIME = 0.1
+const BUFFER_TIME = 0.2
 var input_buffer = {}
 var buffered_actions: Array[String] = []
 

@@ -9,6 +9,6 @@ animation = "lightSide"
 amount = 3.0
 stunTime = 0.3
 knock_x = 25.0
-knock_y = -15.0
+knock_y = -50.0
 knock_scaling = 0.0
 metadata/_custom_type_script = "uid://bshp0wfaen843"

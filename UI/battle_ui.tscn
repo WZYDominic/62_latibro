@@ -28,6 +28,7 @@ anchor_bottom = 1.0
 offset_top = -86.0
 offset_right = 355.0
 grow_vertical = 0
+theme_override_constants/separation = 10
 alignment = 1
 
 [node name="P1Stocks" type="HBoxContainer" parent="VBoxContainer" unique_id=1984090152]
@@ -49,11 +50,16 @@ texture = ExtResource("5_6lemi")
 [node name="Player1Damage" type="RichTextLabel" parent="VBoxContainer" unique_id=355188693]
 custom_minimum_size = Vector2(200, 50)
 layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/line_separation = 0
+theme_override_constants/paragraph_separation = 0
+theme_override_constants/outline_size = 8
 theme_override_fonts/normal_font = ExtResource("1_w7saw")
 theme_override_font_sizes/normal_font_size = 32
 bbcode_enabled = true
 text = "test"
 horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="." unique_id=1721694081]
 anchors_preset = 3
@@ -65,6 +71,7 @@ offset_left = -355.0
 offset_top = -86.0
 grow_horizontal = 0
 grow_vertical = 0
+theme_override_constants/separation = 7
 alignment = 1
 
 [node name="P2Stocks" type="HBoxContainer" parent="VBoxContainer2" unique_id=1060283660]
@@ -86,11 +93,14 @@ texture = ExtResource("5_6lemi")
 [node name="Player2Damage" type="RichTextLabel" parent="VBoxContainer2" unique_id=750052973]
 custom_minimum_size = Vector2(150, 50)
 layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
 theme_override_fonts/normal_font = ExtResource("1_w7saw")
 theme_override_font_sizes/normal_font_size = 32
 bbcode_enabled = true
 text = "test"
 horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="EndGameScreen" parent="." unique_id=1335531439 instance=ExtResource("6_8vay6")]
 visible = false

@@ -21,12 +21,14 @@ func spawn_fighter() -> void:
 		var p1 = p1_incoming_fighter.instantiate()
 		p1.player_id = 1
 		p1.global_position = _1_respawn.global_position
+		p1.spawn_location = _1_respawn.global_position
 		players.add_child(p1)
 	
 	if p2_incoming_fighter:
 		var p2 = p2_incoming_fighter.instantiate()
 		p2.player_id = 2
 		p2.global_position = _2_respawn.global_position
+		p2.spawn_location = _2_respawn.global_position
 		players.add_child(p2)
 
 func start_match_sequence() -> void:

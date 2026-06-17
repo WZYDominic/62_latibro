@@ -24,8 +24,15 @@ enum State {
 	ATTACK,
 	STUN,
 	WALLSLIDE,
-	PARRY
+	PARRY,
+	RESPAWN
 }
+
+# Respawn iFrames
+var is_invincible = false
+var spawn_iframe_timer = 0.0
+const DEATH_DELAY = 0.3
+const RESPAWN_TIMER = 3.0
 
 # Input Buffer
 const BUFFER_TIME = 0.2
@@ -139,9 +146,6 @@ var attack_facing = 1.0
 var spawn_location : Vector2
 @export var spawn_marker: Marker2D
 
-# Respawn Timer
-const RESPAWN_TIMER = 1.5
-
 # For Stock Trading
 signal player_died(id: int)
 
@@ -159,6 +163,10 @@ func _ready():
 	
 	# Setup Hitbox
 	hitbox.area_entered.connect(_on_hitbox_area_entered)
+	
+	# To ensure respawn point is set
+	if spawn_location == Vector2.ZERO:
+		spawn_location = global_position
 	
 	# For Camera Tracking
 	add_to_group("Players")
@@ -228,6 +236,7 @@ func _physics_process(delta: float) -> void:
 		State.STUN: state_stun(delta)
 		State.WALLSLIDE: state_wallslide(delta)
 		State.PARRY: state_parry(delta)
+		State.RESPAWN: state_respawn(delta)
 	# ==========================================
 	
 	# === Global Function Handlers, Gating which State can call them if needed ===
@@ -238,19 +247,19 @@ func _physics_process(delta: float) -> void:
 		update_vertical_direction()
 	
 	# Handle X-Axis Movement with Friction, Air Resistance & Acceleration
-	if current_state not in [State.DASH, State.ATTACK, State.STUN, State.PARRY]:
+	if current_state not in [State.DASH, State.ATTACK, State.STUN, State.PARRY, State.RESPAWN]:
 		handle_x_movement(delta)
 	
 	# Handle Y-Axis Movement / Gravity
-	if current_state not in [State.IDLE, State.RUN, State.DASH, State.ATTACK, State.WALLSLIDE]:
+	if current_state not in [State.IDLE, State.RUN, State.DASH, State.ATTACK, State.WALLSLIDE, State.RESPAWN]:
 		handle_y_movement(delta)
 	
 	# Flip Sprites based on Direction
-	if current_state not in [State.DASH, State.ATTACK, State.STUN, State.WALLSLIDE, State.PARRY]:
+	if current_state not in [State.DASH, State.ATTACK, State.STUN, State.WALLSLIDE, State.PARRY, State.RESPAWN]:
 		toggle_flip_sprite()
 
 	# Drop Through Platforms & Resets Platform-Drop Timers
-	if current_state not in [State.DASH, State.ATTACK, State.STUN, State.WALLSLIDE, State.PARRY]:
+	if current_state not in [State.DASH, State.ATTACK, State.STUN, State.WALLSLIDE, State.PARRY, State.RESPAWN]:
 		_drop_through_platform(delta)
 	else:
 		if platform_collision_disabled:
@@ -294,6 +303,10 @@ func exit_state(state):
 		State.PARRY:
 			set_can_parry(false)
 			can_cancel = false
+		State.RESPAWN:
+			is_invincible = false
+			hurtbox.set_deferred("monitorable", true)
+			sprite.material.set_shader_parameter("modulate_tint", Color(1,1,1))
 
 # Upon Entering States
 func enter_state(state):
@@ -349,6 +362,30 @@ func enter_state(state):
 		State.PARRY:
 			velocity.x = 0
 			animation_player.play("parry")
+		State.RESPAWN:
+			# Reset the physics of the character
+			direction = 0.0
+			vertical_direction = 0.0
+			update_direction()
+			update_vertical_direction()
+			# Shifts character back to spawn point
+			global_position = spawn_location
+			damage_accumulate = 0.0
+			velocity = Vector2.ZERO
+			visible = true
+			animation_player.play("idle")
+			input_buffer.clear()
+			
+			set_collision_mask_value(PLATFORM_LAYER, true)
+			platform_collision_disabled = false
+			drop_hold_timer = 0.0
+			drop_grace_timer = 0.0
+			
+			hitbox.set_deferred("monitoring", false)
+			hitbox.visible = false
+			is_invincible = true
+			spawn_iframe_timer = RESPAWN_TIMER
+			hurtbox.set_deferred("monitorable", false)
 
 # Constantly Update States
 func state_idle(delta):
@@ -589,6 +626,25 @@ func state_parry(delta):
 	if can_cancel:
 		#TBD what inputs the parry can cancel into
 		if input_attack(): return
+
+func state_respawn(delta):
+	print("1")
+	velocity = Vector2.ZERO
+	# counting timer down
+	spawn_iframe_timer -= delta
+	# flashing effects
+	if int(Time.get_ticks_msec() / 100.0) % 2 == 0:
+		sprite.material.set_shader_parameter("modulate_tint", Color(4, 4, 4))
+	else:
+		sprite.material.set_shader_parameter("modulate_tint", Color(1, 1, 1))
+	
+	if input_attack(): return
+	if input_dash_parry(): return
+	if input_jump(): return
+	
+	if spawn_iframe_timer <= 0 or direction != 0 or vertical_direction != 0:
+		change_state(State.FALL)
+		return
 
 # Checking Jump Inputs
 func input_jump():
@@ -893,29 +949,40 @@ func die():
 	
 	player_died.emit(player_id)
 	
-	await get_tree().create_timer(RESPAWN_TIMER).timeout
+	await get_tree().create_timer(DEATH_DELAY).timeout
 	
-	respawn()
-
-func respawn():
-	# Handle Respawn
-	global_position = spawn_location
-	#sprite.modulate = Color(1,1,1)
-	sprite.material.set_shader_parameter("modulate_tint", Color(1,1,1))
-	damage_accumulate = 0.0
-	velocity = Vector2.ZERO
-	visible = true
-	set_collision_mask_value(PLATFORM_LAYER, true)
-	platform_collision_disabled = false
-	drop_hold_timer = 0.0
-	drop_grace_timer = 0.0
-	hitbox.monitoring = false
-	hitbox.visible = false
-	hurtbox.set_deferred("monitorable", true)
-	hurtbox.visible = true
-	input_buffer.clear()
-	change_state(State.IDLE)
 	set_physics_process(true)
+	change_state(State.RESPAWN)
+
+#func respawn():
+	## Handle Respawn
+	#global_position = spawn_location
+	##sprite.modulate = Color(1,1,1)
+	#sprite.material.set_shader_parameter("modulate_tint", Color(1,1,1))
+	#damage_accumulate = 0.0
+	#velocity = Vector2.ZERO
+	#visible = true
+	#set_collision_mask_value(PLATFORM_LAYER, true)
+	#platform_collision_disabled = false
+	#drop_hold_timer = 0.0
+	#drop_grace_timer = 0.0
+	#hitbox.monitoring = false
+	#hitbox.visible = false
+	#hurtbox.set_deferred("monitorable", true)
+	#hurtbox.visible = true
+	#
+	#input_buffer.clear()
+	
+	#set_physics_process(true)
+	#change_state(State.RESPAWN)
+	#
+	#is_invincible = true
+	#spawn_iframe_timer = RESPAWN_TIMER
+	#hurtbox.set_deferred("monitorable", false)
+	#
+	#change_state(State.IDLE)
+	#set_physics_process(true)
+	
 
 #func respawn():
 	#input_buffer.clear()

@@ -351,6 +351,7 @@ func enter_state(state):
 			animation_player.play("stun")
 		State.ATTACK:
 			attack_facing = curr_facing_direction()
+			animation_player.stop()
 			animation_player.play(current_damage.animation)
 		State.WALLSLIDE:
 			jumps_remain = MAX_JUMPS

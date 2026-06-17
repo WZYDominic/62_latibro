@@ -125,7 +125,7 @@ const MAX_FAST_FALL_SPEED = 700.0
 
 # Cancel - Used for Cancelling out of Successful Parry or Attacks
 var can_cancel = false
-var can_cancel_frame = false
+var cancel_frames = false
 
 # Player ID
 @export var player_id = 1
@@ -299,7 +299,7 @@ func exit_state(state):
 			z_index = 0
 			hitbox.set_deferred("monitoring", false)
 			hitbox.visible = false
-			can_cancel_frame = false
+			cancel_frames = false
 			can_cancel = false
 		State.STUN:
 			sprite.material.set_shader_parameter("modulate_tint", Color(1,1,1))
@@ -561,7 +561,7 @@ func state_dash(delta):
 
 func state_attack(delta):
 	# Cancel out of Attacks if Attacks Hit
-	if can_cancel and can_cancel_frame:
+	if can_cancel and cancel_frames:
 		if input_attack(): return true
 		if is_on_floor() or jumps_remain > 0:
 			if input_jump(): return true
@@ -786,8 +786,8 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 	can_cancel = true
 
 # Called in AnimationPlayer
-func set_cancel_frame(value: bool) -> void:
-	can_cancel_frame = value
+func set_cancel_frames(value: bool) -> void:
+	cancel_frames = value
 
 # Called in AnimationPlayer
 func set_can_parry(value: bool) -> void:

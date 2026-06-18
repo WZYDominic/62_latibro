@@ -178,7 +178,7 @@ tracks/3/keys = {
 
 [sub_resource type="Animation" id="Animation_2372f"]
 resource_name = "heavyDown"
-length = 0.58334166
+length = 0.8333417
 step = 0.083333336
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -187,7 +187,7 @@ tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.25, 0.33333334, 0.4166667, 0.5),
+"times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.33333334, 0.41666666, 0.6666667, 0.75),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [399, 400, 401, 402, 403, 404, 405]
@@ -199,7 +199,7 @@ tracks/1/path = NodePath("HitBox:monitoring")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.25, 0.41666666),
+"times": PackedFloat32Array(0, 0.33333334, 0.6666667),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [false, true, false]
@@ -211,7 +211,7 @@ tracks/2/path = NodePath("HitBox:visible")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.25, 0.41666666),
+"times": PackedFloat32Array(0, 0.33333334, 0.6666667),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [false, true, false]
@@ -223,7 +223,7 @@ tracks/3/path = NodePath("HitBox/CollisionPolygon2D:polygon")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0.25, 0.33333334),
+"times": PackedFloat32Array(0.33333334, 0.41666666),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [PackedVector2Array(92, 0, 85, -11, 15, -14, -57, -11, -65, 0), PackedVector2Array(102, 0, 103, -10, 50, -38, 9, -7, -29, -38, -85, -9, -81, 0)]
@@ -399,7 +399,7 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0.5833333, 0.6666667),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [PackedVector2Array(5, 0, 67, 0, 48, -40, 16, -55, -3, -52, 1, -24), PackedVector2Array(18, 0, 65, 0, 141, 0, 132, -65, 94, -75, -1, -48)]
+"values": [PackedVector2Array(5, 0, 67, 0, 48, -40, 16, -55, -3, -52, 1, -24), PackedVector2Array(18, 0, 65, 0, 141, 0, 133, -76, 94, -77, 57, -36, 41, -22, 35, -46, 20, -54, -2, -50)]
 }
 
 [sub_resource type="Animation" id="Animation_lqcod"]
@@ -493,7 +493,7 @@ tracks/3/keys = {
 
 [sub_resource type="Animation" id="Animation_hxkr8"]
 resource_name = "lightDown"
-length = 0.50000834
+length = 0.58334166
 step = 0.083333336
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -502,7 +502,7 @@ tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.25, 0.33333334, 0.4166667),
+"times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.25, 0.41666666, 0.5),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [420, 421, 422, 423, 424, 425]
@@ -514,7 +514,7 @@ tracks/1/path = NodePath("HitBox:monitoring")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.16666667, 0.41666666),
+"times": PackedFloat32Array(0, 0.16666667, 0.5),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [false, true, false]
@@ -526,7 +526,7 @@ tracks/2/path = NodePath("HitBox:visible")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.16666667, 0.41666666),
+"times": PackedFloat32Array(0, 0.16666667, 0.5),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [false, true, false]
@@ -538,7 +538,7 @@ tracks/3/path = NodePath("HitBox/CollisionPolygon2D:polygon")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0.16666667, 0.2563362, 0.33333334),
+"times": PackedFloat32Array(0.16666667, 0.25, 0.41666666),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [PackedVector2Array(48, 0, 44, -34, 34, -34, 32, 0), PackedVector2Array(54, 0, 46, -79, 35, -79, 27, 0), PackedVector2Array(48, 0, 44, -34, 35, -34, 31, 0)]

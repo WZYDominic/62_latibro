@@ -61,6 +61,12 @@ func input_attack():
 
 	return false
 
+func state_attack(delta):
+	if current_damage and current_damage.attack_id == "heavyDownAir":
+		if jumps_remain > 0 and input_jump():
+			return
+	super.state_attack(delta)
+
 func toggle_flip_sprite():
 	# Prevents flipping sprites in any of the Attacks
 	if current_state == State.ATTACK:

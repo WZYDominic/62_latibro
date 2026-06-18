@@ -1,8 +1,9 @@
 extends CharacterBody2D
 
+const SPEED = 600.0
+
 var damage: Damage
-var speed: float = 0.0
-var direction: float = 0.0
+var facing: float = 0.0
 var owner_hurtbox: Area2D
 var owner_character: Node2D
 var launched: bool = false
@@ -12,30 +13,28 @@ var launched: bool = false
 
 func _ready() -> void:
 	hitbox.area_entered.connect(_on_hitbox_area_entered)
-
-func _physics_process(delta: float) -> void:
-	if launched:
-		position.x += direction * speed * delta
-
-func launch(launch_speed: float, launch_dir: float, dmg: Damage, shooter_hurtbox: Area2D, character: Node2D) -> void:
-	speed = launch_speed
-	direction = launch_dir
-	damage = dmg
-	owner_hurtbox = shooter_hurtbox
-	owner_character = character
-	$Sprite2D.flip_h = launch_dir < 0
-	
+	$Sprite2D.flip_h = facing < 0
 	animation_player.play("crystalSpawn")
 	animation_player.animation_finished.connect(_on_spawn_finished)
+	
+
+func _physics_process(delta: float) -> void:
+	if not launched:
+		return
+	velocity.x = facing * SPEED
+	move_and_slide()
+	if is_on_wall() or is_on_floor():
+		queue_free()
 
 func _on_spawn_finished(anim_name: String) -> void:
-	if anim_name == "crystalSpawn":
-		var current_pos = global_position
-		var new_parent = owner_character.get_parent()
-		owner_character.remove_child(self)
-		new_parent.add_child(self)
-		global_position = current_pos
-		launched = true
+	if anim_name != "crystalSpawn":
+		return
+	var current_pos = global_position
+	var new_parent = owner_character.get_parent()
+	owner_character.remove_child(self)
+	new_parent.add_child(self)
+	global_position = current_pos
+	launched = true
 
 func _on_hitbox_area_entered(area: Area2D) -> void:
 	if area == owner_hurtbox:

@@ -1,7 +1,6 @@
 extends CharacterBase
 
 @export var crystal_projectile: PackedScene
-var marker: Marker2D
 
 func _ready():
 	super._ready()
@@ -65,31 +64,26 @@ func input_attack():
 	
 	return false
 
+# AnimationPlayer calls this only when Attacks Involves Projectiles
 func spawn_projectile(spawn_type: String):
-	if current_state != State.ATTACK:
-		return
-	
 	match spawn_type:
-		"hammer":
-			marker = $HammerProjectile
 		"crystal":
-			marker = $CrystalProjectile
-			var facing = curr_facing_direction()
-			var marker_offset = marker.position
-			marker_offset.x = abs(marker_offset.x) * facing
-			var spawn_pos = global_position + marker_offset
-			_launch_crystal(spawn_pos)
-
-func _launch_crystal(spawn_pos: Vector2) -> void:
-	if crystal_projectile == null:
-		push_error("crystal_projectile PackedScene not assigned")
-		return
-	
-	var proj = crystal_projectile.instantiate()
-	add_child(proj)
-	proj.global_position = spawn_pos
-	
-	var dmg = current_damage
-	var facing = curr_facing_direction()
-	
-	proj.launch(600.0, facing, dmg, hurtbox, self)
+			var base_offset = $CrystalProjectile.position
+			base_offset.x = abs(base_offset.x) * curr_facing_direction()
+			
+			var offsets = [
+				Vector2(-20,-15),
+				Vector2(0,0),
+				Vector2(-20,15),
+			]
+			
+			for offset in offsets:
+				offset.x *= curr_facing_direction()
+				var proj = crystal_projectile.instantiate()
+				proj.facing = curr_facing_direction()
+				proj.damage = current_damage
+				proj.owner_hurtbox = hurtbox
+				proj.owner_character = self
+				add_child(proj)
+				proj.global_position = global_position + base_offset + offset
+			

@@ -3,6 +3,7 @@
 [ext_resource type="FontFile" uid="uid://drlwx6tttn50y" path="res://UI/Fonts/PixelOperator8-Bold.ttf" id="1_hhj38"]
 [ext_resource type="Script" uid="uid://ddgtx3a4sylo0" path="res://Fighters/CrystalGuy/crystal_guy.gd" id="1_jjgla"]
 [ext_resource type="Script" uid="uid://bshp0wfaen843" path="res://Fighters/Scripts/Damage.gd" id="2_7lifg"]
+[ext_resource type="PackedScene" uid="uid://crn0auwta20vd" path="res://Fighters/CrystalGuy/Projectiles/crystal_projectile.tscn" id="2_80wpr"]
 [ext_resource type="Script" uid="uid://cqdoht41xfcaq" path="res://Fighters/BasedGuy/Scripts/damage_label.gd" id="2_jjgla"]
 [ext_resource type="Resource" uid="uid://ce1w60mdv52jm" path="res://Fighters/CrystalGuy/Attacks/heavy.tres" id="3_4clap"]
 [ext_resource type="Resource" uid="uid://bnnw4vviw77j3" path="res://Fighters/CrystalGuy/Attacks/heavySide.tres" id="4_lckvh"]
@@ -669,7 +670,7 @@ tracks/3/keys = {
 
 [sub_resource type="Animation" id="Animation_cbu15"]
 resource_name = "lightSideAir"
-length = 0.66667503
+length = 0.50000834
 step = 0.083333336
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -678,10 +679,24 @@ tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.083333336, 0.33333334, 0.41666666, 0.5, 0.5833333),
+"times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.25, 0.33333334, 0.41666666),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [147, 148, 149, 150, 151, 153]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": ["crystal"],
+"method": &"spawn_projectile"
+}]
 }
 
 [sub_resource type="Animation" id="Animation_tpcym"]
@@ -801,6 +816,7 @@ height = 36.0
 collision_layer = 4
 collision_mask = 3
 script = ExtResource("1_jjgla")
+crystal_projectile = ExtResource("2_80wpr")
 player_id = 2
 attacks = Array[ExtResource("2_7lifg")]([ExtResource("3_4clap"), ExtResource("4_lckvh"), ExtResource("5_4clap"), ExtResource("5_r2aau"), ExtResource("7_8lh3s"), ExtResource("6_sc2cb"), ExtResource("9_r2aau"), ExtResource("10_sc2cb"), ExtResource("11_8lh3s"), ExtResource("12_2372f"), ExtResource("13_80wpr")])
 

@@ -6,4 +6,8 @@
 script = ExtResource("1_5270o")
 attack_id = "lightSideAir"
 animation = "lightSideAir"
+amount = 7.0
+stunTime = 0.5
+knock_x = 50.0
+knock_y = 50.0
 metadata/_custom_type_script = "uid://bshp0wfaen843"

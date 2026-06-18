@@ -86,10 +86,10 @@ func _launch_crystal(spawn_pos: Vector2) -> void:
 		return
 	
 	var proj = crystal_projectile.instantiate()
-	get_tree().current_scene.add_child(proj)
+	add_child(proj)
 	proj.global_position = spawn_pos
 	
 	var dmg = current_damage
 	var facing = curr_facing_direction()
 	
-	proj.launch(600.0, facing, dmg, hurtbox)
+	proj.launch(600.0, facing, dmg, hurtbox, self)

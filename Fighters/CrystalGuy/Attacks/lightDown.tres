@@ -6,4 +6,9 @@
 script = ExtResource("1_ddbm0")
 attack_id = "lightDown"
 animation = "lightDown"
+amount = 3.0
+stunTime = 0.5
+knock_x = 50.0
+knock_y = -400.0
+knock_scaling = 0.0
 metadata/_custom_type_script = "uid://bshp0wfaen843"

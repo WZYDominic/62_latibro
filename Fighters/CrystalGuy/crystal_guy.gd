@@ -17,12 +17,19 @@ func input_attack():
 		update_vertical_direction()
 		toggle_flip_sprite()
 		if is_on_floor():
-			if direction != 0:
+			if vertical_direction > 0:
+				current_damage = attack_lookup["lightDown"]
+			elif direction != 0:
 				current_damage = attack_lookup["lightSide"]
 			else:
 				current_damage = attack_lookup["lightNeutral"]
 		else:
-			current_damage = attack_lookup["lightAir"]
+			if vertical_direction > 0:
+				current_damage = attack_lookup["lightDownAir"]
+			elif direction != 0:
+				current_damage = attack_lookup["lightSideAir"]
+			else:
+				current_damage = attack_lookup["lightAir"]
 
 		change_state(State.ATTACK)
 		return true
@@ -34,14 +41,20 @@ func input_attack():
 		update_vertical_direction()
 		toggle_flip_sprite()
 		if is_on_floor():
-			if direction != 0:
+			if vertical_direction > 0:
+				current_damage = attack_lookup["heavyDown"]
+			elif direction != 0:
 				current_damage = attack_lookup["heavySide"]
 			else:
 				current_damage = attack_lookup["heavyNeutral"]
 			change_state(State.ATTACK)
 			return true
 		else:
-			if recoveries_remain > 0:
+			if vertical_direction > 0:
+				current_damage = attack_lookup["heavyDownAir"]
+				change_state(State.ATTACK)
+				return true
+			elif recoveries_remain > 0:
 				recoveries_remain -= 1
 				current_damage = attack_lookup["heavyAir"]
 				change_state(State.ATTACK)

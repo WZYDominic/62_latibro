@@ -4,12 +4,15 @@ class_name Damage
 # Attack IDs
 @export_enum(
 	"lightNeutral",
-	"heavyNeutral",
-	"lightAir",
-	"heavyAir",
+	"lightDown",
 	"lightSide",
-	"heavySide",
+	"lightAir",
+	"lightDownAir",
+	"lightSideAir",
+	"heavyNeutral",
 	"heavyDown",
+	"heavySide",
+	"heavyAir",
 	"heavyDownAir"
 )
 var attack_id : String = "lightNeutral"
@@ -17,12 +20,15 @@ var attack_id : String = "lightNeutral"
 # Animation
 @export_enum(
 	"lightNeutral",
-	"heavyNeutral",
-	"lightAir",
-	"heavyAir",
+	"lightDown",
 	"lightSide",
-	"heavySide",
+	"lightAir",
+	"lightDownAir",
+	"lightSideAir",
+	"heavyNeutral",
 	"heavyDown",
+	"heavySide",
+	"heavyAir",
 	"heavyDownAir"
 )
 var animation : String = "lightNeutral"

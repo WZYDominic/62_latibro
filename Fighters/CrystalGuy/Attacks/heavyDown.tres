@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Damage" format=3 uid="uid://bsghuq72n530m"]
+
+[ext_resource type="Script" uid="uid://bshp0wfaen843" path="res://Fighters/Scripts/Damage.gd" id="1_7p7o4"]
+
+[resource]
+script = ExtResource("1_7p7o4")
+attack_id = "heavyDown"
+animation = "heavyDown"
+metadata/_custom_type_script = "uid://bshp0wfaen843"

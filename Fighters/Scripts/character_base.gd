@@ -318,6 +318,7 @@ func exit_state(state):
 		State.RESPAWN:
 			is_invincible = false
 			hurtbox.set_deferred("monitorable", true)
+			hurtbox.visible = true
 			sprite.material.set_shader_parameter("modulate_tint", Color(1,1,1))
 
 # Upon Entering States
@@ -401,6 +402,7 @@ func enter_state(state):
 			is_invincible = true
 			spawn_iframe_timer = RESPAWN_TIMER
 			hurtbox.set_deferred("monitorable", false)
+			hurtbox.visible = false
 
 # Constantly Update States
 func state_idle(delta):
@@ -649,7 +651,7 @@ func state_parry(delta):
 		if input_attack(): return
 
 func state_respawn(delta):
-	print("1")
+	#print("1")
 	velocity = Vector2.ZERO
 	# counting timer down
 	spawn_iframe_timer -= delta

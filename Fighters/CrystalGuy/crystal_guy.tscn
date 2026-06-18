@@ -849,3 +849,9 @@ monitoring = false
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="HitBox" unique_id=1295811497]
 polygon = PackedVector2Array(-1, -24, 26, -24, 26, -38, -1, -38)
+
+[node name="CrystalProjectile" type="Marker2D" parent="." unique_id=1919854806]
+position = Vector2(35, -32)
+
+[node name="HammerProjectile" type="Marker2D" parent="." unique_id=1466386147]
+position = Vector2(21, -14)

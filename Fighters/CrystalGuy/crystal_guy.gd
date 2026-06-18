@@ -1,6 +1,7 @@
 extends CharacterBase
 
 @export var crystal_projectile: PackedScene
+var marker: Marker2D
 
 func _ready():
 	super._ready()
@@ -68,7 +69,6 @@ func spawn_projectile(spawn_type: String):
 	if current_state != State.ATTACK:
 		return
 	
-	var marker: Marker2D
 	match spawn_type:
 		"hammer":
 			marker = $HammerProjectile

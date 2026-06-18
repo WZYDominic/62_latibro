@@ -52,12 +52,14 @@ func input_attack():
 		else:
 			if vertical_direction > 0.2:
 				current_damage = attack_lookup["heavyDownAir"]
+				change_state(State.ATTACK)
+				return true
 			else:
 				if recoveries_remain > 0:
 					recoveries_remain -= 1
 					current_damage = attack_lookup["heavyAir"]
-			change_state(State.ATTACK)
-			return true
+					change_state(State.ATTACK)
+					return true
 
 	return false
 

@@ -546,6 +546,7 @@ tracks/3/keys = {
 
 [sub_resource type="Animation" id="Animation_hr4na"]
 resource_name = "lightDownAir"
+length = 0.91667503
 step = 0.083333336
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -554,10 +555,10 @@ tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.25, 0.33333334, 0.4166667, 0.5, 0.5833334, 0.6666667),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.25, 0.33333334, 0.75, 0.8333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [441, 442, 443, 444, 445, 446, 447, 448, 449]
+"values": [441, 442, 444, 445, 446, 448, 449]
 }
 
 [sub_resource type="Animation" id="Animation_4clap"]
@@ -666,6 +667,23 @@ tracks/3/keys = {
 "values": [PackedVector2Array(24, -1, 34, -26, 27, -46, 3, -52, -20, -39, -1, -22)]
 }
 
+[sub_resource type="Animation" id="Animation_cbu15"]
+resource_name = "lightSideAir"
+length = 0.66667503
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.33333334, 0.41666666, 0.5, 0.5833333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [147, 148, 149, 150, 151, 153]
+}
+
 [sub_resource type="Animation" id="Animation_tpcym"]
 resource_name = "parry"
 step = 0.083333336
@@ -768,6 +786,7 @@ _data = {
 &"lightDownAir": SubResource("Animation_hr4na"),
 &"lightNeutral": SubResource("Animation_4clap"),
 &"lightSide": SubResource("Animation_lckvh"),
+&"lightSideAir": SubResource("Animation_cbu15"),
 &"parry": SubResource("Animation_tpcym"),
 &"run": SubResource("Animation_r2aau"),
 &"stun": SubResource("Animation_sc2cb"),

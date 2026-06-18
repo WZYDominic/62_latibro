@@ -401,6 +401,7 @@ func enter_state(state):
 			hitbox.visible = false
 			is_invincible = true
 			spawn_iframe_timer = RESPAWN_TIMER
+			spawn_lockout_timer = SPAWN_LOCKOUT_TIME
 			hurtbox.set_deferred("monitorable", false)
 			hurtbox.visible = false
 
@@ -655,11 +656,20 @@ func state_respawn(delta):
 	velocity = Vector2.ZERO
 	# counting timer down
 	spawn_iframe_timer -= delta
+	# For respawn buffer
+	if spawn_lockout_timer > 0:
+		spawn_lockout_timer -= delta
+		input_buffer.clear()
+	
 	# flashing effects
 	if int(Time.get_ticks_msec() / 100.0) % 2 == 0:
 		sprite.material.set_shader_parameter("modulate_tint", Color(4, 4, 4))
 	else:
 		sprite.material.set_shader_parameter("modulate_tint", Color(1, 1, 1))
+	
+	# waiting for buffer period to end
+	if spawn_lockout_timer > 0:
+		return
 	
 	if input_attack(): return
 	if input_dash_parry(): return

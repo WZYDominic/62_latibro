@@ -612,6 +612,7 @@ offset_left = -15.0
 offset_top = -53.0
 offset_right = 15.0
 offset_bottom = -43.0
+theme_override_constants/outline_size = 4
 theme_override_fonts/font = ExtResource("1_hhj38")
 theme_override_font_sizes/font_size = 8
 text = "test"

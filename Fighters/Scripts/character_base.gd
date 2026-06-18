@@ -145,6 +145,11 @@ var attack_facing = 1.0
 
 # Set Spawn/Respawn
 var spawn_location : Vector2
+# 1 for right, -1 for left
+var spawn_direction : int = 1
+# For input lock timer between dying and respawning so player do not accidentally exit iFrame period
+var spawn_lockout_timer = 0.0
+const SPAWN_LOCKOUT_TIME = 0.4
 @export var spawn_marker: Marker2D
 
 # For Stock Trading
@@ -168,6 +173,10 @@ func _ready():
 	# To ensure respawn point is set
 	if spawn_location == Vector2.ZERO:
 		spawn_location = global_position
+	
+	direction = spawn_direction
+	toggle_flip_sprite()
+	direction = 0.0
 	
 	# For Camera Tracking
 	add_to_group("Players")
@@ -368,6 +377,8 @@ func enter_state(state):
 			animation_player.play("parry")
 		State.RESPAWN:
 			# Reset the physics of the character
+			direction = spawn_direction
+			toggle_flip_sprite()
 			direction = 0.0
 			vertical_direction = 0.0
 			update_direction()

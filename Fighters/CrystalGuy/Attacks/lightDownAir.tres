@@ -2,8 +2,17 @@
 
 [ext_resource type="Script" uid="uid://bshp0wfaen843" path="res://Fighters/Scripts/Damage.gd" id="1_01853"]
 
+[sub_resource type="Curve" id="Curve_01853"]
+
+[sub_resource type="Curve" id="Curve_i48s5"]
+
 [resource]
 script = ExtResource("1_01853")
 attack_id = "lightDownAir"
 animation = "lightDownAir"
+amount = 10.0
+stunTime = 0.5
+move_x = SubResource("Curve_01853")
+move_y = SubResource("Curve_i48s5")
+lock_movement = true
 metadata/_custom_type_script = "uid://bshp0wfaen843"

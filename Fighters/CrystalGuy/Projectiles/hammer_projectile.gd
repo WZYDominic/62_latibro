@@ -1,8 +1,9 @@
 extends CharacterBody2D
 
-signal hammer_returned
+signal hammer_returned_air
+signal hammer_returned_ground
 
-const THROW_SPEED = 600.0
+const THROW_SPEED = 300.0
 const RETURN_SPEED = 1000.0
 const MAX_DISTANCE = 130.0
 const PICKUP_RANGE = 30.0
@@ -45,14 +46,14 @@ func _phase_returning() -> void:
 	velocity = to_spawn.normalized() * RETURN_SPEED
 	move_and_slide()
 	if to_spawn.length() <= PICKUP_RANGE:
-		hammer_returned.emit()
+		hammer_returned_air.emit()
 		queue_free()
 
 func _phase_stuck() -> void:
 	var to_hammer = global_position - spawn_position
 	var threshold = global_position - owner_character.global_position
 	if threshold.length() <= PICKUP_RANGE:
-		hammer_returned.emit()
+		hammer_returned_ground.emit()
 		queue_free()
 		return
 	owner_character.velocity = to_hammer.normalized() * RETURN_SPEED

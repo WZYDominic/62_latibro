@@ -67,7 +67,7 @@ func input_attack():
 
 func _on_animation_finished(anim_name: String) -> void:
 	if anim_name == "lightDownAir":
-		animation_player.pause()
+		animation_player.speed_scale = 0
 		return
 	super._on_animation_finished(anim_name)
 
@@ -95,11 +95,21 @@ func spawn_projectile(spawn_type: String):
 			proj.damage = current_damage
 			proj.owner_hurtbox = hurtbox
 			proj.owner_character = self
-			proj.hammer_returned.connect(_on_hammer_returned)
+			proj.hammer_returned_air.connect(_on_hammer_returned_air)
+			proj.hammer_returned_ground.connect(_on_hammer_returned_ground)
 			get_parent().add_child(proj)
 			proj.global_position = $HammerProjectile.global_position
 			
 
-func _on_hammer_returned() -> void:
+func _on_hammer_returned_air() -> void:
+	animation_player.speed_scale = 1
 	animation_player.play("catchHammer")
-	
+
+func _on_hammer_returned_ground() -> void:
+	animation_player.speed_scale = 1
+	update_direction()
+	if is_on_floor():
+		change_state(State.IDLE if direction == 0 else State.RUN)
+	else:
+		change_state(State.FALL)
+	return

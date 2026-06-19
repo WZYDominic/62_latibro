@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Damage" format=3 uid="uid://d1y3tvenomjms"]
+
+[ext_resource type="Script" uid="uid://bshp0wfaen843" path="res://Fighters/Scripts/Damage.gd" id="1_wkvve"]
+
+[resource]
+script = ExtResource("1_wkvve")
+attack_id = "lightDown"
+animation = "lightDown"
+amount = 4.0
+stunTime = 0.3
+knock_x = 10.0
+knock_y = -400.0
+knock_scaling = 0.0
+metadata/_custom_type_script = "uid://bshp0wfaen843"

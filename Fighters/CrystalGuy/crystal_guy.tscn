@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://crn0auwta20vd" path="res://Fighters/CrystalGuy/Projectiles/crystal_projectile.tscn" id="2_80wpr"]
 [ext_resource type="Script" uid="uid://cqdoht41xfcaq" path="res://Fighters/BasedGuy/Scripts/damage_label.gd" id="2_jjgla"]
 [ext_resource type="Resource" uid="uid://ce1w60mdv52jm" path="res://Fighters/CrystalGuy/Attacks/heavy.tres" id="3_4clap"]
+[ext_resource type="PackedScene" uid="uid://cs8j58sl6y2uc" path="res://Fighters/CrystalGuy/Projectiles/hammer_projectile.tscn" id="3_hxkr8"]
 [ext_resource type="Resource" uid="uid://bnnw4vviw77j3" path="res://Fighters/CrystalGuy/Attacks/heavySide.tres" id="4_lckvh"]
 [ext_resource type="Resource" uid="uid://cvpq6s5kaota4" path="res://Fighters/CrystalGuy/Attacks/heavyAir.tres" id="5_4clap"]
 [ext_resource type="Resource" uid="uid://blqwdybi1p2rf" path="res://Fighters/CrystalGuy/Attacks/light.tres" id="5_r2aau"]
@@ -575,6 +576,20 @@ tracks/0/keys = {
 "update": 1,
 "values": [441, 442, 444, 445, 446, 448, 449]
 }
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.25),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": ["hammer"],
+"method": &"spawn_projectile"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_4clap"]
 resource_name = "lightNeutral"
@@ -845,6 +860,7 @@ collision_layer = 4
 collision_mask = 3
 script = ExtResource("1_jjgla")
 crystal_projectile = ExtResource("2_80wpr")
+hammer_projectile = ExtResource("3_hxkr8")
 player_id = 2
 attacks = Array[ExtResource("2_7lifg")]([ExtResource("3_4clap"), ExtResource("4_lckvh"), ExtResource("5_4clap"), ExtResource("5_r2aau"), ExtResource("7_8lh3s"), ExtResource("6_sc2cb"), ExtResource("9_r2aau"), ExtResource("10_sc2cb"), ExtResource("11_8lh3s"), ExtResource("12_2372f"), ExtResource("13_80wpr")])
 

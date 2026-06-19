@@ -1,6 +1,7 @@
 extends CharacterBase
 
 @export var crystal_projectile: PackedScene
+@export var hammer_projectile: PackedScene
 
 func _ready():
 	super._ready()
@@ -72,9 +73,9 @@ func spawn_projectile(spawn_type: String):
 			base_offset.x = abs(base_offset.x) * curr_facing_direction()
 			
 			var offsets = [
-				Vector2(-20,-15),
+				#Vector2(-20,-15),
 				Vector2(0,0),
-				Vector2(-20,15),
+				#Vector2(-20,15),
 			]
 			
 			for offset in offsets:
@@ -86,4 +87,6 @@ func spawn_projectile(spawn_type: String):
 				proj.owner_character = self
 				add_child(proj)
 				proj.global_position = global_position + base_offset + offset
-			
+		
+		"hammer":
+			pass

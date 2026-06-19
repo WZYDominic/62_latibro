@@ -14,6 +14,6 @@ amount = 3.0
 stunTime = 0.2
 knock_x = 250.0
 knock_y = -350.0
-knock_scaling = 0.4
+knock_scaling = 0.0
 move_x = SubResource("Curve_7c653")
 metadata/_custom_type_script = "uid://bshp0wfaen843"

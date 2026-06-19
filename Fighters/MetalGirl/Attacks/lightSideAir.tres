@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="Damage" format=3 uid="uid://cnygxex11tupu"]
+
+[ext_resource type="Script" uid="uid://bshp0wfaen843" path="res://Fighters/Scripts/Damage.gd" id="1_lctsi"]
+
+[sub_resource type="Curve" id="Curve_ysqv6"]
+_data = [Vector2(0.19736841, 0.97540987), 0.0, 0.0, 0, 0, Vector2(0.40714288, 0.94382024), 0.0, 0.0, 0, 0, Vector2(0.6357143, 0.8876405), 0.0, 0.0, 0, 0, Vector2(0.75714284, 0.8876405), 0.0, 0.0, 0, 0, Vector2(0.9071428, 0.8651686), 0.0, 0.0, 0, 0]
+point_count = 5
+
+[sub_resource type="Curve" id="Curve_lctsi"]
+_limits = [-1.0, 1.0, 0.0, 1.0]
+_data = [Vector2(0.33571428, 0.21348321), 0.0, 0.0, 0, 0, Vector2(0.6571429, -0.19101131), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[resource]
+script = ExtResource("1_lctsi")
+attack_id = "lightSideAir"
+animation = "lightSideAir"
+amount = 4.0
+stunTime = 0.5
+knock_x = 200.0
+knock_y = 75.0
+knock_scaling = 0.0
+move_x = SubResource("Curve_ysqv6")
+move_y = SubResource("Curve_lctsi")
+lock_movement = true
+metadata/_custom_type_script = "uid://bshp0wfaen843"

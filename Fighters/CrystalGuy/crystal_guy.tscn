@@ -16,8 +16,8 @@
 [ext_resource type="Resource" uid="uid://bsghuq72n530m" path="res://Fighters/CrystalGuy/Attacks/heavyDown.tres" id="11_8lh3s"]
 [ext_resource type="Shader" uid="uid://byjp38a4814cd" path="res://Fighters/VFX/outline.gdshader" id="11_lckvh"]
 [ext_resource type="Resource" uid="uid://bu34b36hx1hui" path="res://Fighters/CrystalGuy/Attacks/lightSideAir.tres" id="12_2372f"]
-[ext_resource type="Texture2D" uid="uid://d1hip38jd003" path="res://Assets/Character Sprites/CrystalGuy/animations/spritesheet/crystal_mauler.png" id="12_lckvh"]
 [ext_resource type="Resource" uid="uid://bve0sh8ujm0xd" path="res://Fighters/CrystalGuy/Attacks/lightDownAir.tres" id="13_80wpr"]
+[ext_resource type="Texture2D" uid="uid://dh8g0jdmsi43f" path="res://Assets/Character Sprites/CrystalGuy/animations/spritesheet/crystal_mauler.png" id="18_80wpr"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_y0ai3"]
 radius = 9.0
@@ -693,10 +693,10 @@ tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.25, 0.33333334, 0.41666666),
+"times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.25, 0.33333334, 0.4166667),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [147, 148, 149, 150, 151, 153]
+"values": [462, 463, 464, 465, 466, 467]
 }
 tracks/1/type = "method"
 tracks/1/imported = false
@@ -719,7 +719,7 @@ tracks/2/path = NodePath(".")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0.16666667),
+"times": PackedFloat32Array(0.25),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [true],
@@ -866,10 +866,10 @@ shape = SubResource("CapsuleShape2D_y0ai3")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2037200322]
 material = SubResource("ShaderMaterial_r2aau")
-texture = ExtResource("12_lckvh")
+texture = ExtResource("18_80wpr")
 offset = Vector2(0, -63)
 hframes = 21
-vframes = 24
+vframes = 25
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1930367292]
 callback_mode_process = 0

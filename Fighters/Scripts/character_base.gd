@@ -372,7 +372,7 @@ func enter_state(state):
 			velocity.x = 0
 			wall_normal_x = sign(get_wall_normal().x)
 			toggle_flip_sprite_wall()
-			animation_player.play("fall")
+			animation_player.play("wallSlide")
 		State.PARRY:
 			velocity.x = 0
 			animation_player.play("parry")

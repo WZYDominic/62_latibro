@@ -2,10 +2,10 @@ extends CharacterBody2D
 
 signal hammer_returned
 
-const THROW_SPEED = 500.0
-const RETURN_SPEED = 500.0
+const THROW_SPEED = 600.0
+const RETURN_SPEED = 1000.0
 const MAX_DISTANCE = 130.0
-const PICKUP_RANGE = 10.0
+const PICKUP_RANGE = 30.0
 
 enum Phase {OUTGOING, RETURNING, STUCK}
 
@@ -21,6 +21,7 @@ var spawn_position: Vector2
 func _ready() -> void:
 	hitbox.area_entered.connect(_on_hitbox_area_entered)
 	$Sprite2D.flip_h = facing < 0
+	$Area2D.scale.x = facing
 	velocity = Vector2(facing * THROW_SPEED, THROW_SPEED)
 	await get_tree().process_frame
 	spawn_position = global_position
@@ -48,8 +49,9 @@ func _phase_returning() -> void:
 		queue_free()
 
 func _phase_stuck() -> void:
-	var to_hammer = global_position - owner_character.global_position
-	if to_hammer.length() <= PICKUP_RANGE:
+	var to_hammer = global_position - spawn_position
+	var threshold = global_position - owner_character.global_position
+	if threshold.length() <= PICKUP_RANGE:
 		hammer_returned.emit()
 		queue_free()
 		return

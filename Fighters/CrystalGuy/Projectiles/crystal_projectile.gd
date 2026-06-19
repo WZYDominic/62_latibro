@@ -1,6 +1,9 @@
 extends CharacterBody2D
 
 const SPEED = 600.0
+const DECELERATION = 600.0
+
+var current_speed: float = 0.0
 
 var damage: Damage
 var facing: float = 0.0
@@ -21,9 +24,10 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if not launched:
 		return
-	velocity.x = facing * SPEED
+	current_speed = move_toward(current_speed, 0.0, DECELERATION * delta)
+	velocity.x = facing * current_speed
 	move_and_slide()
-	if is_on_wall() or is_on_floor():
+	if is_on_wall() or is_on_floor() or velocity.x == 0.0:
 		queue_free()
 
 func _on_spawn_finished(anim_name: String) -> void:
@@ -34,6 +38,7 @@ func _on_spawn_finished(anim_name: String) -> void:
 	owner_character.remove_child(self)
 	new_parent.add_child(self)
 	global_position = current_pos
+	current_speed = SPEED
 	launched = true
 
 func _on_hitbox_area_entered(area: Area2D) -> void:

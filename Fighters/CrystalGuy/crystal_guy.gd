@@ -72,9 +72,9 @@ func spawn_projectile(spawn_type: String):
 			base_offset.x = abs(base_offset.x) * curr_facing_direction()
 			
 			var offsets = [
-				Vector2(-20,-15),
+				#Vector2(-20,-15),
 				Vector2(0,0),
-				Vector2(-20,15),
+				#Vector2(-20,15),
 			]
 			
 			for offset in offsets:

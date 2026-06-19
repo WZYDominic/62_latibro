@@ -65,28 +65,41 @@ func input_attack():
 	
 	return false
 
+func _on_animation_finished(anim_name: String) -> void:
+	if anim_name == "lightDownAir":
+		animation_player.pause()
+		return
+	super._on_animation_finished(anim_name)
+
 # AnimationPlayer calls this only when Attacks Involves Projectiles
 func spawn_projectile(spawn_type: String):
+	
+	if current_state != State.ATTACK:
+		return
+	
 	match spawn_type:
 		"crystal":
-			var base_offset = $CrystalProjectile.position
-			base_offset.x = abs(base_offset.x) * curr_facing_direction()
-			
-			var offsets = [
-				#Vector2(-20,-15),
-				Vector2(0,0),
-				#Vector2(-20,15),
-			]
-			
-			for offset in offsets:
-				offset.x *= curr_facing_direction()
-				var proj = crystal_projectile.instantiate()
-				proj.facing = curr_facing_direction()
-				proj.damage = current_damage
-				proj.owner_hurtbox = hurtbox
-				proj.owner_character = self
-				add_child(proj)
-				proj.global_position = global_position + base_offset + offset
+			$CrystalProjectile.position.x = abs($CrystalProjectile.position.x) * attack_facing
+			var proj = crystal_projectile.instantiate()
+			proj.facing = attack_facing
+			proj.damage = current_damage
+			proj.owner_hurtbox = hurtbox
+			proj.owner_character = self
+			add_child(proj)
+			proj.global_position = $CrystalProjectile.global_position
 		
 		"hammer":
-			pass
+			$HammerProjectile.position.x = abs($HammerProjectile.position.x) * attack_facing
+			var proj = hammer_projectile.instantiate()
+			proj.facing = attack_facing
+			proj.damage = current_damage
+			proj.owner_hurtbox = hurtbox
+			proj.owner_character = self
+			proj.hammer_returned.connect(_on_hammer_returned)
+			get_parent().add_child(proj)
+			proj.global_position = $HammerProjectile.global_position
+			
+
+func _on_hammer_returned() -> void:
+	animation_player.play("catchHammer")
+	

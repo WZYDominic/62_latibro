@@ -2,10 +2,10 @@
 
 [ext_resource type="Shader" uid="uid://byjp38a4814cd" path="res://Fighters/VFX/outline.gdshader" id="1_3qwbj"]
 [ext_resource type="Script" uid="uid://biksc1yqxsii4" path="res://Fighters/CrystalGuy/Projectiles/hammer_projectile.gd" id="1_6pii0"]
-[ext_resource type="Texture2D" uid="uid://dsxbmasg5b68b" path="res://Assets/Character Sprites/CrystalGuy/animations/spritesheet/hammer_projectile.png" id="2_6pii0"]
+[ext_resource type="Texture2D" uid="uid://cyirxhglyhrly" path="res://Assets/Character Sprites/CrystalGuy/animations/spritesheet/hammer_projectile.png" id="2_6pii0"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_pf2tu"]
-size = Vector2(45, 16)
+[sub_resource type="CircleShape2D" id="CircleShape2D_6pii0"]
+radius = 21.523243
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_wwo1h"]
 shader = ExtResource("1_3qwbj")
@@ -20,30 +20,27 @@ shader_parameter/offset = Vector2(0, 0)
 shader_parameter/max_or_add = false
 shader_parameter/modulate_tint = Color(1, 1, 1, 1)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_3c8gg"]
-size = Vector2(45, 16)
+[sub_resource type="CircleShape2D" id="CircleShape2D_pf2tu"]
+radius = 22.022715
 
 [node name="hammer_projectile" type="CharacterBody2D" unique_id=1230409101]
-rotation = 0.6981317
 collision_layer = 4
 collision_mask = 3
 script = ExtResource("1_6pii0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=252275220]
 visible = false
-position = Vector2(1.5, 0)
-shape = SubResource("RectangleShape2D_pf2tu")
+shape = SubResource("CircleShape2D_6pii0")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=868693264]
 material = SubResource("ShaderMaterial_wwo1h")
 texture = ExtResource("2_6pii0")
-offset = Vector2(0, -48)
+offset = Vector2(0, -40)
 
 [node name="Area2D" type="Area2D" parent="." unique_id=811063402]
 collision_layer = 8
 collision_mask = 16
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=965684294]
-position = Vector2(1.5, 0)
-shape = SubResource("RectangleShape2D_3c8gg")
+shape = SubResource("CircleShape2D_pf2tu")
 debug_color = Color(1, 0, 0.15686275, 0.41960785)

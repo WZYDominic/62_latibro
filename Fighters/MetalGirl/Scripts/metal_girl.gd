@@ -4,6 +4,8 @@ extends CharacterBase
 @onready var projectile_spawn: Marker2D = $ProjectileSpawn
 @export var projectile_scene: PackedScene
 
+var lightSideAirCount: int = 2
+
 func _ready():
 	super._ready()
 	TRAIL_AIR_COLOR = Color("#CB5CFFE6")
@@ -11,6 +13,9 @@ func _ready():
 # MAIN LOOP
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
+	
+	if is_on_floor():
+		lightSideAirCount = 2
 
 # Handle Attack inputs, and sets current attack
 func input_attack():
@@ -33,7 +38,11 @@ func input_attack():
 				current_damage = attack_lookup["lightDownAir"]
 			else:
 				if direction != 0:
-					current_damage = attack_lookup["lightSideAir"]
+					if lightSideAirCount > 0:
+						lightSideAirCount -= 1
+						current_damage = attack_lookup["lightSideAir"]
+					else:
+						current_damage = attack_lookup["lightAir"]
 				else:
 					current_damage = attack_lookup["lightAir"]
 		change_state(State.ATTACK)

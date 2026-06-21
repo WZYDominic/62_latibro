@@ -4,7 +4,8 @@ extends CharacterBase
 @onready var projectile_spawn: Marker2D = $ProjectileSpawn
 @export var projectile_scene: PackedScene
 
-var lightSideAirCount: int = 2
+const LIGHTSIDEAIRMAX = 2
+var lightSideAirCount: int = LIGHTSIDEAIRMAX
 
 func _ready():
 	super._ready()
@@ -15,7 +16,7 @@ func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
 	
 	if is_on_floor():
-		lightSideAirCount = 2
+		lightSideAirCount = LIGHTSIDEAIRMAX
 
 # Handle Attack inputs, and sets current attack
 func input_attack():
@@ -146,5 +147,9 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 	
 	if current_state == State.ATTACK and current_damage and current_damage.attack_id == "lightDownAir":
 		if can_cancel:
+			if jumps_remain != MAX_JUMPS:
+				jumps_remain += 1
+			if lightSideAirCount != LIGHTSIDEAIRMAX:
+				lightSideAirCount += 1
 			velocity.y = JUMP_VELOCITY * 1.1
 			can_cancel = false

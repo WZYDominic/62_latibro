@@ -3,12 +3,12 @@
 [ext_resource type="Script" uid="uid://bshp0wfaen843" path="res://Fighters/Scripts/Damage.gd" id="1_lctsi"]
 
 [sub_resource type="Curve" id="Curve_ysqv6"]
-_data = [Vector2(0.19999999, 1), 0.0, 0.0, 0, 0, Vector2(0.41470587, 1), 0.0, 0.0, 0, 0, Vector2(0.66470593, 1), 0.0, 0.0, 0, 0, Vector2(0.8617647, 0.97114325), 0.0, 0.0, 0, 0, Vector2(1, 0.9134296), 0.0, 0.0, 0, 0]
+_data = [Vector2(0.18571427, 0.9662922), 0.0, 0.0, 0, 0, Vector2(0.41428572, 0.8988764), 0.0, 0.0, 0, 0, Vector2(0.6, 0.52808994), 0.0, 0.0, 0, 0, Vector2(0.79285717, 0.13483155), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 5
 
 [sub_resource type="Curve" id="Curve_lctsi"]
 _limits = [-1.0, 1.0, 0.0, 1.0]
-_data = [Vector2(0.31470588, 0.3218646), 0.0, 0.0, 0, 0, Vector2(0.69411767, -0.2697004), 0.0, 0.0, 0, 0]
+_data = [Vector2(0.32142857, 0.033707857), 0.0, 0.0, 0, 0, Vector2(0.8357143, -1), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [resource]

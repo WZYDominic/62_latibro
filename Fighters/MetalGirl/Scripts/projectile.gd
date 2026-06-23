@@ -86,3 +86,6 @@ func _on_hit_box_area_entered(area: Area2D) -> void:
 		
 		set_physics_process(false)
 		queue_free() # Destroy the projectile
+	else:
+		set_physics_process(false)
+		queue_free() # Destroy the projectile

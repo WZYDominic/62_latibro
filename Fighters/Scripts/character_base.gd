@@ -135,6 +135,7 @@ var cancel_frames = false
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var hurtbox: Area2D = $HurtBox
 @onready var hitbox: Area2D = $HitBox
+@onready var landSfx: AudioStreamPlayer2D = %landSfx
 
 # ATTACKS & DAMAGE
 @export var attacks : Array[Damage]
@@ -525,6 +526,7 @@ func state_fall(delta):
 
 	# Landed
 	if is_on_floor():
+		landSfx.play()
 		if direction == 0:
 			change_state(State.IDLE)
 		else:

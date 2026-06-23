@@ -18,6 +18,7 @@
 [ext_resource type="Resource" uid="uid://chu4hi21kdt63" path="res://Fighters/MetalGirl/Attacks/lightDownAir.tres" id="13_4d4rr"]
 [ext_resource type="Resource" uid="uid://ba6861phx1qt3" path="res://Fighters/MetalGirl/Attacks/lightAir.tres" id="14_4d4rr"]
 [ext_resource type="Texture2D" uid="uid://xl8pxdv553t5" path="res://Assets/Character Sprites/MetalGirl/spritesheets/228x188_v2.png" id="15_6l6dd"]
+[ext_resource type="AudioStream" uid="uid://dqx5nuwdjrb84" path="res://Assets/Sounds/sfx/Character/General/land.wav" id="19_ni2uv"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lv3fw"]
 resource_local_to_scene = true
@@ -1451,3 +1452,12 @@ debug_color = Color(0.94972354, 1.347661e-06, 0.5685412, 0.41960785)
 
 [node name="ProjectileSpawn" type="Marker2D" parent="." unique_id=422647934]
 position = Vector2(37.333336, -22.666668)
+
+[node name="Sfx" type="Node2D" parent="." unique_id=64339889]
+
+[node name="landSfx" type="AudioStreamPlayer2D" parent="Sfx" unique_id=68677938]
+unique_name_in_owner = true
+stream = ExtResource("19_ni2uv")
+volume_db = 15.0
+pitch_scale = 0.8
+bus = &"SFX"

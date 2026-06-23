@@ -19,6 +19,7 @@
 [ext_resource type="Resource" uid="uid://bu34b36hx1hui" path="res://Fighters/CrystalGuy/Attacks/lightSideAir.tres" id="12_2372f"]
 [ext_resource type="Resource" uid="uid://bve0sh8ujm0xd" path="res://Fighters/CrystalGuy/Attacks/lightDownAir.tres" id="13_80wpr"]
 [ext_resource type="Texture2D" uid="uid://dh8g0jdmsi43f" path="res://Assets/Character Sprites/CrystalGuy/animations/spritesheet/crystal_mauler.png" id="18_80wpr"]
+[ext_resource type="AudioStream" uid="uid://dqx5nuwdjrb84" path="res://Assets/Sounds/sfx/Character/General/land.wav" id="20_hr4na"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_y0ai3"]
 radius = 9.0
@@ -947,3 +948,12 @@ position = Vector2(35, -32)
 
 [node name="HammerProjectile" type="Marker2D" parent="." unique_id=1466386147]
 position = Vector2(21, -14)
+
+[node name="Sfx" type="Node2D" parent="." unique_id=269938036]
+
+[node name="landSfx" type="AudioStreamPlayer2D" parent="Sfx" unique_id=1774680515]
+unique_name_in_owner = true
+stream = ExtResource("20_hr4na")
+volume_db = 15.0
+pitch_scale = 0.8
+bus = &"SFX"

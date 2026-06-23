@@ -73,6 +73,8 @@ func input_attack():
 				if recoveries_remain > 0:
 					recoveries_remain -= 1
 					current_damage = attack_lookup["heavyAir"]
+				else:
+					return false
 		change_state(State.ATTACK)
 		return true
 

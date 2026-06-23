@@ -3,9 +3,9 @@ extends CharacterBody2D
 signal hammer_returned_air
 signal hammer_returned_ground
 
-const THROW_SPEED = 300.0
-const RETURN_SPEED = 1000.0
-const MAX_DISTANCE = 130.0
+const THROW_SPEED = 400.0
+const RETURN_SPEED = 900.0
+const MAX_DISTANCE = 115.0
 const PICKUP_RANGE = 30.0
 
 enum Phase {OUTGOING, RETURNING, STUCK}

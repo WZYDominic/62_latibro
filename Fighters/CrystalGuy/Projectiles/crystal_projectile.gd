@@ -24,7 +24,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if not launched:
 		return
-	current_speed = move_toward(current_speed, 0.0, DECELERATION * delta)
+	#current_speed = move_toward(current_speed, 0.0, DECELERATION * delta)
 	velocity.x = facing * current_speed
 	move_and_slide()
 	if is_on_wall() or is_on_floor() or velocity.x == 0.0:

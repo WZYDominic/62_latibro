@@ -5,6 +5,8 @@
 [sub_resource type="Curve" id="Curve_01853"]
 
 [sub_resource type="Curve" id="Curve_i48s5"]
+_data = [Vector2(0.495, 0), 0.0, 0.0, 0, 0]
+point_count = 1
 
 [resource]
 script = ExtResource("1_01853")

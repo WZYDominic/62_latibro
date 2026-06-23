@@ -458,7 +458,7 @@ tracks/2/keys = {
 
 [sub_resource type="Animation" id="Animation_nuhy0"]
 resource_name = "heavySide"
-length = 0.66667503
+length = 1.0000083
 step = 0.083333336
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -467,7 +467,7 @@ tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.25, 0.33333334, 0.4166667, 0.5, 0.5833334),
+"times": PackedFloat32Array(0, 0.083333336, 0.25, 0.33333334, 0.41666666, 0.5, 0.5833333, 0.75),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [100, 101, 102, 103, 104, 105, 106, 107]
@@ -515,7 +515,7 @@ tracks/4/path = NodePath("HitBox:monitoring")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.16666667, 0.5),
+"times": PackedFloat32Array(0, 0.25, 0.5833333),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [false, true, false]
@@ -527,7 +527,7 @@ tracks/5/path = NodePath("HitBox:visible")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"times": PackedFloat32Array(0, 0.16666667, 0.5),
+"times": PackedFloat32Array(0, 0.25, 0.5833333),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [false, true, false]
@@ -551,7 +551,7 @@ tracks/7/path = NodePath(".")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
-"times": PackedFloat32Array(0.41666666),
+"times": PackedFloat32Array(0.5833333),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [true],
@@ -816,7 +816,7 @@ tracks/8/path = NodePath(".")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
-"times": PackedFloat32Array(0.083333336),
+"times": PackedFloat32Array(0.25),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [false],
@@ -1159,7 +1159,7 @@ tracks/8/keys = {
 
 [sub_resource type="Animation" id="Animation_qmqnh"]
 resource_name = "lightSideAir"
-length = 0.400005
+length = 0.60000503
 step = 0.05
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -1264,7 +1264,7 @@ tracks/8/path = NodePath(".")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
-"times": PackedFloat32Array(0.05),
+"times": PackedFloat32Array(0.45),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [true],

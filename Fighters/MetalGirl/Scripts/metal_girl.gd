@@ -39,11 +39,11 @@ func input_attack():
 				current_damage = attack_lookup["lightDownAir"]
 			else:
 				if direction != 0:
-					if lightSideAirCount > 0:
-						lightSideAirCount -= 1
-						current_damage = attack_lookup["lightSideAir"]
-					else:
-						current_damage = attack_lookup["lightAir"]
+					#if lightSideAirCount > 0:
+						#lightSideAirCount -= 1
+					current_damage = attack_lookup["lightSideAir"]
+					#else:
+						#current_damage = attack_lookup["lightAir"]
 				else:
 					current_damage = attack_lookup["lightAir"]
 		change_state(State.ATTACK)

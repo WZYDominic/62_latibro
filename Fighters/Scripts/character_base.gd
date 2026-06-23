@@ -61,11 +61,10 @@ var dash_timer = 0.0
 var DASH_TIME = 0.25
 var DASH_CHAIN_DELAY = 0.15
 var dash_chain_ready = false
-var X_DASH_SPEED = 2.0
-var Y_DASH_SPEED = 2.0
+var X_DASH_SPEED = 1.75
+var Y_DASH_SPEED = 1.5
 var X_DASH_DECELERATION = 0.96
 var Y_DASH_DECELERATION = 0.96
-var DASH_DOWN_ACCEL = 1.0
 const MAX_DASHES = 2
 var dashes_remain = MAX_DASHES
 

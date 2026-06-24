@@ -72,7 +72,6 @@ func _phase_stuck() -> void:
 	var to_hammer = global_position - spawn
 	var threshold = global_position - owner_character.global_position
 	if threshold.length() <= PICKUP_RANGE or threshold.dot(owner_character.velocity) < 0:
-		owner_character.set_collision_mask_value(2,true)
 		hammer_returned.emit()
 		queue_free()
 		return

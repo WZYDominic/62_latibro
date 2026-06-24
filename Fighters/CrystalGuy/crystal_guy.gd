@@ -108,6 +108,7 @@ func spawn_projectile(spawn_type: String):
 func _on_hammer_returned() -> void:
 	active_hammer = null
 	animation_player.speed_scale = 1
+	set_collision_mask_value(2,true)
 	update_direction()
 	if is_on_floor():
 		change_state(State.IDLE if direction == 0 else State.RUN)

@@ -6,4 +6,8 @@
 script = ExtResource("1_7p7o4")
 attack_id = "heavyDown"
 animation = "heavyDown"
+amount = 15.0
+stunTime = 0.5
+knock_x = 100.0
+knock_y = -200.0
 metadata/_custom_type_script = "uid://bshp0wfaen843"

@@ -67,6 +67,9 @@ func input_attack():
 	
 	return false
 
+func _on_hitbox_area_entered(area: Area2D) -> void:
+	super._on_hitbox_area_entered(area)
+
 func _on_animation_finished(anim_name: String) -> void:
 	if anim_name == "lightDownAir" and active_hammer:
 		animation_player.speed_scale = 0

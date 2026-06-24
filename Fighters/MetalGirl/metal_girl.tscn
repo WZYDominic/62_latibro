@@ -18,7 +18,7 @@
 [ext_resource type="Resource" uid="uid://chu4hi21kdt63" path="res://Fighters/MetalGirl/Attacks/lightDownAir.tres" id="13_4d4rr"]
 [ext_resource type="Resource" uid="uid://ba6861phx1qt3" path="res://Fighters/MetalGirl/Attacks/lightAir.tres" id="14_4d4rr"]
 [ext_resource type="Texture2D" uid="uid://xl8pxdv553t5" path="res://Assets/Character Sprites/MetalGirl/spritesheets/228x188_v2.png" id="15_6l6dd"]
-[ext_resource type="AudioStream" uid="uid://dqx5nuwdjrb84" path="res://Assets/Sounds/sfx/Character/General/land.wav" id="19_ni2uv"]
+[ext_resource type="AudioStream" uid="uid://dej736h3j1mue" path="res://Assets/Sounds/sfx/Character/General/land_2.wav" id="19_q3xf0"]
 [ext_resource type="AudioStream" uid="uid://c1hv83txixo0p" path="res://Assets/Sounds/sfx/Character/General/take_hit_1.wav" id="20_q3xf0"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lv3fw"]
@@ -454,7 +454,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0.16666667),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(37.333336, -22.666668)]
+"values": [Vector2(28, -22)]
 }
 tracks/2/type = "method"
 tracks/2/imported = false
@@ -1466,18 +1466,19 @@ shape = SubResource("CapsuleShape2D_6aegg")
 debug_color = Color(0.94972354, 1.347661e-06, 0.5685412, 0.41960785)
 
 [node name="ProjectileSpawn" type="Marker2D" parent="." unique_id=422647934]
-position = Vector2(37.333336, -22.666668)
+position = Vector2(14.6, -25.333)
 
 [node name="Sfx" type="Node2D" parent="." unique_id=64339889]
 
 [node name="landSfx" type="AudioStreamPlayer2D" parent="Sfx" unique_id=68677938]
 unique_name_in_owner = true
-stream = ExtResource("19_ni2uv")
-volume_db = 15.0
-pitch_scale = 0.8
+stream = ExtResource("19_q3xf0")
+volume_db = 8.021
+pitch_scale = 0.54
 bus = &"SFX"
 
 [node name="hurtSfx" type="AudioStreamPlayer2D" parent="Sfx" unique_id=1109964193]
 unique_name_in_owner = true
 stream = ExtResource("20_q3xf0")
-pitch_scale = 1.12
+volume_db = -3.152
+pitch_scale = 1.22

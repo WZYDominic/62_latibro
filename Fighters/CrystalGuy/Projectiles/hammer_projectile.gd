@@ -108,4 +108,3 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 			return
 	
 	target.take_damage(damage, global_position.x)
-	_enter_returning()

@@ -69,6 +69,8 @@ func input_attack():
 
 func _on_hitbox_area_entered(area: Area2D) -> void:
 	super._on_hitbox_area_entered(area)
+	# Spawns Crystals if Certain Attacks Hit
+	
 
 func _on_animation_finished(anim_name: String) -> void:
 	if anim_name == "lightDownAir" and active_hammer:
@@ -109,6 +111,7 @@ func _on_hammer_returned() -> void:
 	active_hammer = null
 	animation_player.speed_scale = 1
 	set_collision_mask_value(2,true)
+
 	update_direction()
 	if is_on_floor():
 		change_state(State.IDLE if direction == 0 else State.RUN)

@@ -2,9 +2,7 @@
 
 [ext_resource type="Script" uid="uid://j0gxf5w704n3" path="res://UI/Scripts/map_selection.gd" id="1_jbn6b"]
 [ext_resource type="FontFile" uid="uid://drlwx6tttn50y" path="res://UI/Fonts/PixelOperator8-Bold.ttf" id="2_6ono6"]
-[ext_resource type="Texture2D" uid="uid://lpkeewpitvvq" path="res://Maps/MapPicture/map_01.png" id="3_biwpy"]
 [ext_resource type="Theme" uid="uid://dnx5imm1q5fdt" path="res://UI/Fonts/button1.tres" id="3_bso3i"]
-[ext_resource type="Texture2D" uid="uid://bdx3fscqm6g0w" path="res://Maps/MapPicture/practiceMapPicture.png" id="4_1uqc1"]
 [ext_resource type="StyleBox" uid="uid://d2o4grngvmxei" path="res://UI/Buttons/Blue/blue_idle.tres" id="4_imoku"]
 [ext_resource type="Script" uid="uid://whoah5eqydjr" path="res://UI/Scripts/carousel_container.gd" id="5_6ono6"]
 [ext_resource type="StyleBox" uid="uid://brv4v2loqjukr" path="res://UI/Buttons/Blue/blue_pressed.tres" id="5_o5ujq"]
@@ -13,6 +11,8 @@
 [ext_resource type="Texture2D" uid="uid://umlsga4k3lfx" path="res://Maps/map03/ForestMapPicture.png" id="6_q6qa7"]
 [ext_resource type="Texture2D" uid="uid://s0akxxoo5pxf" path="res://Maps/map02/CloudsMapPicture.png" id="6_wkiqc"]
 [ext_resource type="AudioStream" uid="uid://bt467h62o36r1" path="res://Assets/Sounds/sfx/button/button_fx_verse_011_cc0_avr.wav" id="7_q6qa7"]
+[ext_resource type="Texture2D" uid="uid://qqivxh4ijnqw" path="res://Maps/map01/map01Picture.png" id="10_imoku"]
+[ext_resource type="Texture2D" uid="uid://dbgc1w8lnbgiu" path="res://Maps/practiceMap/practiceMapPicture.png" id="11_o5ujq"]
 
 [node name="MapSelection" type="Control" unique_id=106705575]
 layout_mode = 3
@@ -195,7 +195,7 @@ scale = Vector2(0.5, 0.5)
 pivot_offset = Vector2(160, 90)
 focus_mode = 0
 mouse_filter = 2
-texture_normal = ExtResource("3_biwpy")
+texture_normal = ExtResource("10_imoku")
 ignore_texture_size = true
 stretch_mode = 5
 
@@ -212,7 +212,7 @@ scale = Vector2(0.25, 0.25)
 pivot_offset = Vector2(160, 90)
 focus_mode = 0
 mouse_filter = 2
-texture_normal = ExtResource("4_1uqc1")
+texture_normal = ExtResource("11_o5ujq")
 ignore_texture_size = true
 stretch_mode = 5
 

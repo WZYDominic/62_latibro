@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-@export var speed: float = 700.0
+@export var speed: float = 600.0
 @export var custom_gravity: float = 50.0
 
 # var to access damage arr
@@ -76,14 +76,23 @@ func _on_hit_box_area_entered(area: Area2D) -> void:
 	
 	var target = area.get_parent()
 	
+	if target == spawner:
+		return
+	
 	# prevent self hit
 	if target.has_method("take_damage"):
 		if target.can_parry and !is_trap:
 			velocity.x = -velocity.x
+			direction = -direction
+			sprite_2d.flip_h = !sprite_2d.flip_h
+			hit_box.scale.x = -hit_box.scale.x
+			targets_hit.clear()
+			spawner = target
 			return
 		
 		if damage_resource != null:
 			target.take_damage(damage_resource, global_position.x)
+			targets_hit.append(area)
 		
 		# allows trap to pass through body and not de-spawn
 		if is_trap: 

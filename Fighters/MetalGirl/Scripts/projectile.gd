@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
-@export var speed: float = 600.0
-@export var custom_gravity: float = 200.0
+@export var speed: float = 700.0
+@export var custom_gravity: float = 50.0
 
 # var to access damage arr
 var damage_resource: Damage
@@ -71,12 +71,17 @@ func _physics_process(delta: float) -> void:
 func _on_hit_box_area_entered(area: Area2D) -> void:
 	
 	# prevents the projectile from re-hitting the same body
-	if area == spawner or area in targets_hit:
+	if area in targets_hit:
 		return
 	
 	var target = area.get_parent()
+	
 	# prevent self hit
 	if target.has_method("take_damage"):
+		if target.can_parry and !is_trap:
+			velocity.x = -velocity.x
+			return
+		
 		if damage_resource != null:
 			target.take_damage(damage_resource, global_position.x)
 		

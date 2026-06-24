@@ -3,6 +3,8 @@ extends CharacterBase
 @export var crystal_projectile: PackedScene
 @export var hammer_projectile: PackedScene
 
+var active_hammer: Node2D = null
+
 func _ready():
 	super._ready()
 	TRAIL_AIR_COLOR = Color("#5CE1FFE6")
@@ -66,7 +68,7 @@ func input_attack():
 	return false
 
 func _on_animation_finished(anim_name: String) -> void:
-	if anim_name == "lightDownAir":
+	if anim_name == "lightDownAir" and active_hammer:
 		animation_player.speed_scale = 0
 		return
 	super._on_animation_finished(anim_name)
@@ -85,7 +87,7 @@ func spawn_projectile(spawn_type: String):
 			proj.damage = current_damage
 			proj.owner_hurtbox = hurtbox
 			proj.owner_character = self
-			add_child(proj)
+			get_parent().add_child(proj)
 			proj.global_position = $CrystalProjectile.global_position
 		
 		"hammer":
@@ -95,21 +97,26 @@ func spawn_projectile(spawn_type: String):
 			proj.damage = current_damage
 			proj.owner_hurtbox = hurtbox
 			proj.owner_character = self
-			proj.hammer_returned_air.connect(_on_hammer_returned_air)
-			proj.hammer_returned_ground.connect(_on_hammer_returned_ground)
+			proj.hammer_returned.connect(_on_hammer_returned)
 			get_parent().add_child(proj)
 			proj.global_position = $HammerProjectile.global_position
-			
+			active_hammer = proj
 
-func _on_hammer_returned_air() -> void:
-	animation_player.speed_scale = 1
-	animation_player.play("catchHammer")
-
-func _on_hammer_returned_ground() -> void:
+func _on_hammer_returned() -> void:
+	active_hammer = null
 	animation_player.speed_scale = 1
 	update_direction()
 	if is_on_floor():
 		change_state(State.IDLE if direction == 0 else State.RUN)
 	else:
 		change_state(State.FALL)
-	return
+
+func cleanup_projectiles() -> void:
+	if active_hammer != null:
+		set_collision_mask_value(2,true)
+		active_hammer.queue_free()
+		active_hammer = null
+
+func take_damage(damage: Damage, attacker_x: float = 0.0):
+	cleanup_projectiles()
+	super.take_damage(damage, attacker_x)

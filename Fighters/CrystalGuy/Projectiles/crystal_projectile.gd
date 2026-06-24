@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 const SPEED = 600.0
 const DECELERATION = 600.0
+const PARRY_PARTICLE_EFFECT = preload("res://Fighters/VFX/ParrySuccess.tscn")
 
 var current_speed: float = 0.0
 
@@ -23,29 +24,41 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if not launched:
+		global_position = owner_character.get_node("CrystalProjectile").global_position
 		return
-	#current_speed = move_toward(current_speed, 0.0, DECELERATION * delta)
 	velocity.x = facing * current_speed
 	move_and_slide()
-	if is_on_wall() or is_on_floor() or velocity.x == 0.0:
+	if is_on_wall() or is_on_floor():
 		queue_free()
 
 func _on_spawn_finished(anim_name: String) -> void:
 	if anim_name != "crystalSpawn":
 		return
-	var current_pos = global_position
-	var new_parent = owner_character.get_parent()
-	owner_character.remove_child(self)
-	new_parent.add_child(self)
-	global_position = current_pos
 	current_speed = SPEED
 	launched = true
 
 func _on_hitbox_area_entered(area: Area2D) -> void:
 	if area == owner_hurtbox:
 		return
-	
+		
 	var target = area.get_parent()
-	if target.has_method("take_damage"):
-		target.take_damage(damage, global_position.x)
+	
+	if target.can_parry and target.current_state == target.State.PARRY:
+		if target.is_facing_parry_position(global_position.x):
+			# Particle Effect
+			var effect = PARRY_PARTICLE_EFFECT.instantiate()
+			get_tree().current_scene.add_child(effect)
+			effect.global_position = target.global_position - Vector2(0,31.5)
+			effect.burst()
+			# Handle Parry
+			facing *= -1
+			$Sprite2D.flip_h = facing < 0
+			owner_hurtbox = area
+			return
+	
+	target.take_damage(damage, global_position.x)
+	queue_free()
+
+# Killzone Queue Free
+func die():
 	queue_free()

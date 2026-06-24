@@ -19,6 +19,7 @@
 [ext_resource type="Resource" uid="uid://ba6861phx1qt3" path="res://Fighters/MetalGirl/Attacks/lightAir.tres" id="14_4d4rr"]
 [ext_resource type="Texture2D" uid="uid://xl8pxdv553t5" path="res://Assets/Character Sprites/MetalGirl/spritesheets/228x188_v2.png" id="15_6l6dd"]
 [ext_resource type="AudioStream" uid="uid://dqx5nuwdjrb84" path="res://Assets/Sounds/sfx/Character/General/land.wav" id="19_ni2uv"]
+[ext_resource type="AudioStream" uid="uid://c1hv83txixo0p" path="res://Assets/Sounds/sfx/Character/General/take_hit_1.wav" id="20_q3xf0"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lv3fw"]
 resource_local_to_scene = true
@@ -1475,3 +1476,8 @@ stream = ExtResource("19_ni2uv")
 volume_db = 15.0
 pitch_scale = 0.8
 bus = &"SFX"
+
+[node name="hurtSfx" type="AudioStreamPlayer2D" parent="Sfx" unique_id=1109964193]
+unique_name_in_owner = true
+stream = ExtResource("20_q3xf0")
+pitch_scale = 1.12

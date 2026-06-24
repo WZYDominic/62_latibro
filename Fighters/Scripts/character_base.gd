@@ -135,6 +135,7 @@ var cancel_frames = false
 @onready var hurtbox: Area2D = $HurtBox
 @onready var hitbox: Area2D = $HitBox
 @onready var landSfx: AudioStreamPlayer2D = %landSfx
+@onready var hurtSfx: AudioStreamPlayer2D = %hurtSfx
 
 # ATTACKS & DAMAGE
 @export var attacks : Array[Damage]
@@ -730,6 +731,7 @@ func _on_animation_finished(anim_name: String) -> void:
 func take_damage(damage : Damage, attacker_x: float = 0.0):
 	#prints(damage.amount)
 	#prints(damage.attack_id)
+	hurtSfx.play()
 
 	# Handle Taking Damage
 	if (damage_accumulate + damage.amount) <= 200:

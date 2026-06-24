@@ -20,6 +20,7 @@
 [ext_resource type="Resource" uid="uid://bve0sh8ujm0xd" path="res://Fighters/CrystalGuy/Attacks/lightDownAir.tres" id="13_80wpr"]
 [ext_resource type="Texture2D" uid="uid://dh8g0jdmsi43f" path="res://Assets/Character Sprites/CrystalGuy/animations/spritesheet/crystal_mauler.png" id="18_80wpr"]
 [ext_resource type="AudioStream" uid="uid://dqx5nuwdjrb84" path="res://Assets/Sounds/sfx/Character/General/land.wav" id="20_hr4na"]
+[ext_resource type="AudioStream" uid="uid://c1hv83txixo0p" path="res://Assets/Sounds/sfx/Character/General/take_hit_1.wav" id="21_uq2c2"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_y0ai3"]
 radius = 9.0
@@ -925,3 +926,8 @@ stream = ExtResource("20_hr4na")
 volume_db = 15.0
 pitch_scale = 0.8
 bus = &"SFX"
+
+[node name="hurtSfx" type="AudioStreamPlayer2D" parent="Sfx" unique_id=280832059]
+unique_name_in_owner = true
+stream = ExtResource("21_uq2c2")
+pitch_scale = 1.12

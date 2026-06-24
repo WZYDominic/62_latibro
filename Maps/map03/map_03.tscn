@@ -409,7 +409,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Platforms/Bridge" unique_id=655173469]
-polygon = PackedVector2Array(3, -24, 3, -25, 127, -26, 138, -30, 152, -42, 152, -40, 136, -24)
+polygon = PackedVector2Array(3, -24, 3, -25, 112, -25, 118, -26, 132, -31, 147, -37, 150, -39, 152, -40, 153.75037, -40.58345, 155, -41, 157, -41, 157, -40, 155, -40, 152, -39, 150, -38, 147, -36, 132, -30, 118, -25, 112, -24)
 one_way_collision = true
 one_way_collision_margin = 5.0
 

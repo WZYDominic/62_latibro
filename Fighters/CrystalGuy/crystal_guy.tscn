@@ -91,6 +91,23 @@ tracks/3/keys = {
 "values": [PackedVector2Array(-1, -24, 26, -24, 26, -38, -1, -38)]
 }
 
+[sub_resource type="Animation" id="Animation_om47d"]
+resource_name = "catchHammer"
+length = 0.25000834
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.16666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [447, 448, 449]
+}
+
 [sub_resource type="Animation" id="Animation_jjgla"]
 resource_name = "dash"
 length = 0.25000834
@@ -832,6 +849,7 @@ tracks/0/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_8lh3s"]
 _data = {
 &"RESET": SubResource("Animation_hhj38"),
+&"catchHammer": SubResource("Animation_om47d"),
 &"dash": SubResource("Animation_jjgla"),
 &"fall": SubResource("Animation_cs0yg"),
 &"heavyAir": SubResource("Animation_8lh3s"),

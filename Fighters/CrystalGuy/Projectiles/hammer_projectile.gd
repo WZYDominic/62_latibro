@@ -109,21 +109,21 @@ func _phase_adjusting(delta) -> void:
 	print("projectile: " + str(floor(global_position + Vector2(0,21.0))))
 	
 	if not owner_character.is_on_floor() and not owner_character.is_on_wall():
-		print('1')
+		#print('1')
 		owner_character.set_collision_mask_value(2,true)
 		if floor(owner_character.global_position.y) != floor(global_position.y + 21.0):
-			print('2')
+			#print('2')
 			owner_character.global_position.y = move_toward(owner_character.global_position.y, global_position.y + 21.0, pull_speed * delta)
 			return
 		elif floor(owner_character.global_position.y) != floor(global_position.y + 21.0):
-			print('3')
+			#print('3')
 			owner_character.global_position.x = move_toward(owner_character.global_position.x, global_position.x, pull_speed * delta)
 			return
 		else:
-			print('4')
+			#print('4')
 			owner_character.global_position.x = move_toward(owner_character.global_position.x, global_position.x + 5.0 * facing, pull_speed * delta)
 			return
-	print('5')
+	#print('5')
 	owner_character.velocity.x = facing * MOMENTUM
 	hammer_returned.emit()
 	queue_free()

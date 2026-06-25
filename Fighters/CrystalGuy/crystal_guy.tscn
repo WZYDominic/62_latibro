@@ -916,7 +916,7 @@ polygon = PackedVector2Array(-1, -24, 26, -24, 26, -38, -1, -38)
 position = Vector2(35, -32)
 
 [node name="HammerProjectile" type="Marker2D" parent="." unique_id=1466386147]
-position = Vector2(21, -14)
+position = Vector2(17, -17)
 
 [node name="Sfx" type="Node2D" parent="." unique_id=269938036]
 

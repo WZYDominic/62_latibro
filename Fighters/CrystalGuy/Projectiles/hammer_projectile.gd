@@ -2,13 +2,13 @@ extends CharacterBody2D
 
 signal hammer_returned
 
-const THROW_SPEED = 1000.0
-const RETURN_SPEED = 1000.0
-const PICKUP_RANGE = 10.0
+const THROW_SPEED = 600.0
+const RETURN_SPEED = 1300.0
+const PICKUP_RANGE = 5.0
 const INITIAL_PULL_SPEED: float = 300.0
-var pull_speed: float = 0.0
 const PULL_ACCELERATION = 1900.0
 const PARRY_PARTICLE_EFFECT = preload("res://Fighters/VFX/ParrySuccess.tscn")
+const MOMENTUM = 150.0
 
 enum Phase {OUTGOING, RETURNING, STUCK}
 
@@ -18,11 +18,14 @@ var owner_hurtbox: Area2D
 var owner_character: Node2D
 var phase: Phase = Phase.OUTGOING
 var spawn_position: Vector2
+var pull_speed: float = 0.0
 
 @onready var hitbox: Area2D = $Area2D
 
 var travel_t: float = 0.0
 var tween: Tween
+
+var entered_threshold: bool = false
 
 func _ready() -> void:
 	hitbox.area_entered.connect(_on_hitbox_area_entered)
@@ -36,50 +39,69 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	match phase:
 		Phase.OUTGOING: _phase_outgoing()
-		Phase.RETURNING: _phase_returning()
-		Phase.STUCK: _phase_stuck()
+		Phase.RETURNING: _phase_returning(delta)
+		Phase.STUCK: _phase_stuck(delta)
 
 func _start_outgoing_tween() -> void:
-	travel_t = 0.5
+	travel_t = 1.0
 	tween = create_tween()
-	tween.tween_property(self, "travel_t", 1.0, 0.2).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
+	tween.tween_property(self, "travel_t", 0.0, 0.4).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_SINE)
 	tween.tween_callback(_enter_returning)
 
 func _start_returning_tween() -> void:
-	travel_t = 0.0
+	travel_t = 0.3
 	tween = create_tween()
-	tween.tween_property(self, "travel_t", 1.0, 0.15). set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_SINE)
+	tween.tween_property(self, "travel_t", 1.0, 0.1). set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_SINE)
 
 func _phase_outgoing() -> void:
-	var throw_dir = Vector2(facing, 1.0).normalized()
-	velocity = throw_dir * THROW_SPEED * travel_t
+	velocity = Vector2(facing, 1.0) * THROW_SPEED * travel_t
 	move_and_slide()
-	if is_on_floor() or is_on_wall():
+	if is_on_floor():
 		tween.kill()
 		_enter_stuck()
+	elif is_on_wall():
+		tween.kill()
+		_enter_returning()
 
-func _phase_returning() -> void:
+func _phase_returning(delta) -> void:
 	var spawn = owner_character.get_node("HammerProjectile").global_position
 	var to_spawn = spawn - global_position
-	velocity = to_spawn.normalized() * RETURN_SPEED * travel_t
-	move_and_slide()
-	if to_spawn.length() <= PICKUP_RANGE or to_spawn.dot(velocity) < 0:
+	
+	global_position = global_position.move_toward(spawn, RETURN_SPEED * travel_t * delta)
+	
+	if to_spawn.length() <= PICKUP_RANGE:
 		hammer_returned.emit()
 		queue_free()
 
-func _phase_stuck() -> void:
+func _phase_stuck(delta) -> void:
 	var spawn = owner_character.get_node("HammerProjectile").global_position
 	var to_hammer = global_position - spawn
-	var threshold = global_position - owner_character.global_position
-	if threshold.length() <= PICKUP_RANGE or threshold.dot(owner_character.velocity) < 0:
+	var offset = owner_character.global_position - spawn
+	
+	if to_hammer.length() <= PICKUP_RANGE:
+		entered_threshold = true
+	
+	if entered_threshold:
+		if to_hammer.length() >= PICKUP_RANGE:
+			owner_character.global_position = global_position
+			hammer_returned.emit()
+			queue_free()
+			return
+		if not (owner_character.is_on_floor() or owner_character.is_on_wall()):
+			owner_character.set_collision_mask_value(2,true)
+			owner_character.velocity.y = pull_speed
+			owner_character.move_and_slide()
+			return
+		owner_character.velocity.x = sign(global_position.x - owner_character.global_position.x) * MOMENTUM
 		hammer_returned.emit()
 		queue_free()
 		return
-	pull_speed += PULL_ACCELERATION * get_physics_process_delta_time()
-	owner_character.velocity = to_hammer.normalized() * pull_speed
-	owner_character.move_and_slide()
+		
+	pull_speed += PULL_ACCELERATION * delta
+	owner_character.global_position = (owner_character.global_position).move_toward(global_position + offset, pull_speed * delta)
 
 func _enter_returning() -> void:
+	velocity = Vector2.ZERO
 	phase = Phase.RETURNING
 	_start_returning_tween()
 
@@ -87,6 +109,7 @@ func _enter_stuck() -> void:
 	phase = Phase.STUCK
 	velocity = Vector2.ZERO
 	pull_speed = INITIAL_PULL_SPEED
+	entered_threshold = false
 	owner_character.set_collision_mask_value(2,false)
 
 func _on_hitbox_area_entered(area: Area2D) -> void:

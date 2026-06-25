@@ -11,5 +11,7 @@ point_count = 3
 script = ExtResource("1_sh1fq")
 attack_id = "heavyDownAir"
 animation = "heavyDownAir"
+amount = 10.0
+stunTime = 0.5
 move_y = SubResource("Curve_sh1fq")
 metadata/_custom_type_script = "uid://bshp0wfaen843"

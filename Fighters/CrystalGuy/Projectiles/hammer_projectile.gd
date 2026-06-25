@@ -10,7 +10,7 @@ const PULL_ACCELERATION = 1900.0
 const PARRY_PARTICLE_EFFECT = preload("res://Fighters/VFX/ParrySuccess.tscn")
 const MOMENTUM = 150.0
 
-enum Phase {OUTGOING, RETURNING, STUCK}
+enum Phase {OUTGOING, RETURNING, STUCK, ADJUSTING}
 
 var damage: Damage
 var facing: float = 1.0
@@ -29,9 +29,7 @@ var entered_threshold: bool = false
 
 func _ready() -> void:
 	hitbox.area_entered.connect(_on_hitbox_area_entered)
-	$Sprite2D.flip_h = facing < 0
-	$Area2D.scale.x = facing
-	velocity = Vector2(facing * THROW_SPEED, THROW_SPEED)
+	scale.x = facing
 	await get_tree().process_frame
 	spawn_position = global_position
 	_start_outgoing_tween()
@@ -41,6 +39,7 @@ func _physics_process(delta: float) -> void:
 		Phase.OUTGOING: _phase_outgoing()
 		Phase.RETURNING: _phase_returning(delta)
 		Phase.STUCK: _phase_stuck(delta)
+		Phase.ADJUSTING: _phase_adjusting(delta)
 
 func _start_outgoing_tween() -> void:
 	travel_t = 1.0
@@ -69,7 +68,8 @@ func _phase_returning(delta) -> void:
 	
 	global_position = global_position.move_toward(spawn, RETURN_SPEED * travel_t * delta)
 	
-	if to_spawn.length() <= PICKUP_RANGE:
+	if global_position == spawn:
+	#if to_spawn.length() <= PICKUP_RANGE:
 		hammer_returned.emit()
 		queue_free()
 
@@ -78,27 +78,58 @@ func _phase_stuck(delta) -> void:
 	var to_hammer = global_position - spawn
 	var offset = owner_character.global_position - spawn
 	
-	if to_hammer.length() <= PICKUP_RANGE:
-		entered_threshold = true
-	
-	if entered_threshold:
-		if to_hammer.length() >= PICKUP_RANGE:
-			owner_character.global_position = global_position
-			hammer_returned.emit()
-			queue_free()
-			return
-		if not (owner_character.is_on_floor() or owner_character.is_on_wall()):
-			owner_character.set_collision_mask_value(2,true)
-			owner_character.velocity.y = pull_speed
-			owner_character.move_and_slide()
-			return
-		owner_character.velocity.x = sign(global_position.x - owner_character.global_position.x) * MOMENTUM
-		hammer_returned.emit()
-		queue_free()
-		return
-		
 	pull_speed += PULL_ACCELERATION * delta
 	owner_character.global_position = (owner_character.global_position).move_toward(global_position + offset, pull_speed * delta)
+	
+	if owner_character.global_position == global_position + offset:
+		phase = Phase.ADJUSTING
+	
+	#if to_hammer.length() <= PICKUP_RANGE:
+		#print('1')
+		#if floor(owner_character.global_position.y) != floor(global_position.y + 21.0):
+			#owner_character.set_collision_mask_value(2,true)
+			#owner_character.global_position.y = move_toward(owner_character.global_position.y, global_position.y + 21.0, pull_speed * delta)
+			#print('2')
+			#return
+		##if floor(owner_character.global_position.y) == floor(global_position.y + 20.0):
+			##owner_character.global_position = global_position + Vector2(0, 20.0)
+			##hammer_returned.emit()
+			##queue_free()
+			##print('3')
+			##return
+		#print('3')
+		#owner_character.velocity.x = sign(global_position.x - owner_character.global_position.x) * MOMENTUM
+		#hammer_returned.emit()
+		#queue_free()
+		#return
+		#
+	#pull_speed += PULL_ACCELERATION * delta
+	#owner_character.global_position = (owner_character.global_position).move_toward(global_position + offset, pull_speed * delta)
+
+func _phase_adjusting(delta) -> void:
+	print("character: " + str(floor(owner_character.global_position)))
+	print("projectile: " + str(floor(global_position + Vector2(0,21.0))))
+	
+	if not owner_character.is_on_floor() and not owner_character.is_on_wall():
+		print('1')
+		owner_character.set_collision_mask_value(2,true)
+		if floor(owner_character.global_position.y) != floor(global_position.y + 21.0):
+			print('2')
+			owner_character.global_position.y = move_toward(owner_character.global_position.y, global_position.y + 21.0, pull_speed * delta)
+			return
+		elif floor(owner_character.global_position.y) != floor(global_position.y + 21.0):
+			print('3')
+			owner_character.global_position.x = move_toward(owner_character.global_position.x, global_position.x, pull_speed * delta)
+			return
+		else:
+			print('4')
+			owner_character.global_position.x = move_toward(owner_character.global_position.x, global_position.x + 5.0 * facing, pull_speed * delta)
+			return
+	print('5')
+	owner_character.velocity.x = facing * MOMENTUM
+	hammer_returned.emit()
+	queue_free()
+	return
 
 func _enter_returning() -> void:
 	velocity = Vector2.ZERO

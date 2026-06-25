@@ -114,7 +114,7 @@ var drop_hold_timer = 0.0
 const DROP_HOLD_THRESHOLD = 0.1
 var platform_collision_disabled = false
 var drop_grace_timer = 0.0
-const DROP_GRACE_TIME = 0.09
+const DROP_GRACE_TIME = 0.1
 
 # Fast Fall
 var is_fast_falling = false

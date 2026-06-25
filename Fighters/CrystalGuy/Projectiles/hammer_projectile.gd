@@ -25,8 +25,6 @@ var pull_speed: float = 0.0
 var travel_t: float = 0.0
 var tween: Tween
 
-var entered_threshold: bool = false
-
 func _ready() -> void:
 	hitbox.area_entered.connect(_on_hitbox_area_entered)
 	scale.x = facing
@@ -140,7 +138,6 @@ func _enter_stuck() -> void:
 	phase = Phase.STUCK
 	velocity = Vector2.ZERO
 	pull_speed = INITIAL_PULL_SPEED
-	entered_threshold = false
 	owner_character.set_collision_mask_value(2,false)
 
 func _on_hitbox_area_entered(area: Area2D) -> void:

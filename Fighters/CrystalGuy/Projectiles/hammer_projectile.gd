@@ -25,6 +25,8 @@ var pull_speed: float = 0.0
 var travel_t: float = 0.0
 var tween: Tween
 
+var is_on_flat_floor: bool = true
+
 func _ready() -> void:
 	hitbox.area_entered.connect(_on_hitbox_area_entered)
 	scale.x = facing
@@ -109,21 +111,27 @@ func _phase_adjusting(delta) -> void:
 	print("projectile: " + str(floor(global_position + Vector2(0,21.0))))
 	
 	if not owner_character.is_on_floor() and not owner_character.is_on_wall():
-		#print('1')
-		#owner_character.set_collision_mask_value(2,true)
+		print('1')
+		
+		if not is_on_flat_floor:
+			print('2')
+			owner_character.global_position.x = move_toward(owner_character.global_position.x, global_position.x + 5.0 * facing, pull_speed * delta)
+			return
+		
 		if floor(owner_character.global_position.y) != floor(global_position.y + 21.0):
-			#print('2')
+			print('3')
 			owner_character.global_position.y = move_toward(owner_character.global_position.y, global_position.y + 21.0, pull_speed * delta)
 			return
-		elif floor(owner_character.global_position.y) != floor(global_position.y + 21.0):
-			#print('3')
+		elif floor(owner_character.global_position.x) != floor(global_position.x):
+			print('4')
 			owner_character.global_position.x = move_toward(owner_character.global_position.x, global_position.x, pull_speed * delta)
 			return
 		else:
-			#print('4')
-			owner_character.global_position.x = move_toward(owner_character.global_position.x, global_position.x + 5.0 * facing, pull_speed * delta)
+			print('5')
+			is_on_flat_floor = false
 			return
-	#print('5')
+	
+	print('6')
 	owner_character.velocity.x = facing * MOMENTUM
 	hammer_returned.emit()
 	queue_free()
@@ -143,6 +151,7 @@ func _enter_stuck() -> void:
 func _enter_adjusting() -> void:
 	owner_character.set_collision_mask_value(2,true)
 	phase = Phase.ADJUSTING
+	is_on_flat_floor = true
 
 func _on_hitbox_area_entered(area: Area2D) -> void:
 	if area == owner_hurtbox:

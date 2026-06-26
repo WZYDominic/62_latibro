@@ -1,9 +1,11 @@
 extends CharacterBase
 
 @export var crystal_projectile: PackedScene
-@export var hammer_projectile: PackedScene
 
+@export var hammer_projectile: PackedScene
 var active_hammer: Node2D = null
+const HAMMER_COOLDOWN = 0.25
+var hammer_cooldown_timer: float = 0.0
 
 func _ready():
 	super._ready()
@@ -12,6 +14,8 @@ func _ready():
 # MAIN LOOP
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
+	if hammer_cooldown_timer > 0:
+		hammer_cooldown_timer -= delta
 
 # Handle Attack inputs, and sets current attack
 func input_attack():
@@ -30,6 +34,8 @@ func input_attack():
 				current_damage = attack_lookup["lightNeutral"]
 		else:
 			if vertical_direction > 0:
+				if hammer_cooldown_timer > 0:
+					return false
 				current_damage = attack_lookup["lightDownAir"]
 			elif direction != 0:
 				current_damage = attack_lookup["lightSideAir"]
@@ -110,6 +116,7 @@ func spawn_projectile(spawn_type: String):
 func _on_hammer_returned() -> void:
 	active_hammer = null
 	animation_player.speed_scale = 1
+	hammer_cooldown_timer = HAMMER_COOLDOWN
 	set_collision_mask_value(2,true)
 
 	update_direction()
@@ -120,6 +127,7 @@ func _on_hammer_returned() -> void:
 
 func cleanup_projectiles() -> void:
 	if active_hammer != null:
+		hammer_cooldown_timer = HAMMER_COOLDOWN
 		set_collision_mask_value(2,true)
 		active_hammer.queue_free()
 		active_hammer = null

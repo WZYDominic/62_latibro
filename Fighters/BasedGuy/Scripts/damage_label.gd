@@ -13,4 +13,4 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	var player = get_parent()
 	
-	damage_label.text = "P" + str(player.player_id) + "\n" + player.State.keys()[player.current_state]
+	damage_label.text = "P" + str(player.player_id) # + "\n" + player.State.keys()[player.current_state]

@@ -80,7 +80,7 @@ func _phase_stuck(delta) -> void:
 	owner_character.global_position = (owner_character.global_position).move_toward(global_position + offset, pull_speed * delta)
 	
 	if owner_character.global_position == global_position + offset:
-		phase = Phase.ADJUSTING
+		_enter_adjusting()
 	
 	#if to_hammer.length() <= PICKUP_RANGE:
 		#print('1')
@@ -110,7 +110,7 @@ func _phase_adjusting(delta) -> void:
 	
 	if not owner_character.is_on_floor() and not owner_character.is_on_wall():
 		#print('1')
-		owner_character.set_collision_mask_value(2,true)
+		#owner_character.set_collision_mask_value(2,true)
 		if floor(owner_character.global_position.y) != floor(global_position.y + 21.0):
 			#print('2')
 			owner_character.global_position.y = move_toward(owner_character.global_position.y, global_position.y + 21.0, pull_speed * delta)
@@ -139,6 +139,10 @@ func _enter_stuck() -> void:
 	velocity = Vector2.ZERO
 	pull_speed = INITIAL_PULL_SPEED
 	owner_character.set_collision_mask_value(2,false)
+
+func _enter_adjusting() -> void:
+	owner_character.set_collision_mask_value(2,true)
+	phase = Phase.ADJUSTING
 
 func _on_hitbox_area_entered(area: Area2D) -> void:
 	if area == owner_hurtbox:

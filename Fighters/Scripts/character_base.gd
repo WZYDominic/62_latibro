@@ -10,7 +10,7 @@ const ACCELERATION: float = 5.5
 const AIR_ACCELERATION: float = 5.5
 const FRICTION: float = 7.0
 const AIR_RESISTANCE: float = 3.0
-const JUMP_VELOCITY: float = -400.0
+const JUMP_VELOCITY: float = -350.0
 const ATTACK_MOVEMENT_MULTIPLIER: float = 300.0
 var curr_max_fall_speed: float = MAX_NORMAL_FALL_SPEED
 

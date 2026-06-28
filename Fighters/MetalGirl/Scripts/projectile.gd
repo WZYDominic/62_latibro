@@ -81,7 +81,7 @@ func _on_hit_box_area_entered(area: Area2D) -> void:
 	
 	# prevent self hit
 	if target.has_method("take_damage"):
-		if target.can_parry and !is_trap:
+		if target.can_parry and !is_trap and target.is_facing_parry_position(global_position.x):
 			velocity.x = -velocity.x
 			direction = -direction
 			sprite_2d.flip_h = !sprite_2d.flip_h

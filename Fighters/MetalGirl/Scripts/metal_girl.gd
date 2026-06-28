@@ -135,7 +135,7 @@ func spawn_projectile(spawn_trap: bool):
 		
 		get_parent().add_child(proj)
 		
-		proj.spawner = hurtbox
+		proj.spawner = self
 		#proj.add_collision_exception_with(hurtbox)
 
 func throw_trap():

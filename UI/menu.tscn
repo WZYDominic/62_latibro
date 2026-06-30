@@ -31,6 +31,8 @@
 [ext_resource type="Texture2D" uid="uid://da4rrstm3bn4t" path="res://UI/slider/slider_fill_1x.png" id="24_6m7h8"]
 [ext_resource type="StyleBox" uid="uid://bffoismb380d5" path="res://UI/slider/slider_track_unfilled.tres" id="24_lkn22"]
 [ext_resource type="StyleBox" uid="uid://8k2u2qxm2moq" path="res://UI/slider/slider_track_filled.tres" id="25_xafrf"]
+[ext_resource type="Script" uid="uid://caxkvo8sdhajp" path="res://UI/localPlay.gd" id="29_34ae0"]
+[ext_resource type="Script" uid="uid://trmq504h2wrq" path="res://UI/back_mode.gd" id="30_f6stn"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_emkvv"]
 shader = ExtResource("4_xbecv")
@@ -652,6 +654,56 @@ theme_override_styles/hover = ExtResource("9_5ccw6")
 text = "Back"
 script = ExtResource("4_jsrd8")
 
+[node name="GameMode" type="VBoxContainer" parent="CanvasLayer" unique_id=1628714018]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -62.5
+offset_top = 107.0
+offset_right = 62.5
+offset_bottom = 245.00024
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 50
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/GameMode" unique_id=373807778]
+layout_mode = 2
+theme_override_constants/separation = 25
+
+[node name="Offline" type="Button" parent="CanvasLayer/GameMode/VBoxContainer" unique_id=1089198857]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("2_1qvof")
+theme_override_styles/normal = ExtResource("7_e3ygf")
+theme_override_styles/pressed = ExtResource("8_cbyaf")
+theme_override_styles/hover = ExtResource("9_5ccw6")
+text = "Offline"
+
+[node name="Local" type="Button" parent="CanvasLayer/GameMode/VBoxContainer" unique_id=694065964]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("2_1qvof")
+theme_override_styles/normal = ExtResource("7_e3ygf")
+theme_override_styles/pressed = ExtResource("8_cbyaf")
+theme_override_styles/hover = ExtResource("9_5ccw6")
+text = "Local"
+script = ExtResource("29_34ae0")
+
+[node name="Back" type="Button" parent="CanvasLayer/GameMode" unique_id=416890271]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("2_1qvof")
+theme_override_styles/normal = ExtResource("7_e3ygf")
+theme_override_styles/pressed = ExtResource("8_cbyaf")
+theme_override_styles/hover = ExtResource("9_5ccw6")
+text = "Back
+"
+script = ExtResource("30_f6stn")
+
 [node name="CRT" type="ColorRect" parent="CanvasLayer" unique_id=1755009474]
 material = SubResource("ShaderMaterial_e3ygf")
 anchors_preset = 15
@@ -685,3 +737,5 @@ bus = &"SFX"
 [connection signal="value_changed" from="CanvasLayer/Settings/Audio/GridContainer/Music" to="CanvasLayer/Settings/Video" method="_on_music_value_changed"]
 [connection signal="value_changed" from="CanvasLayer/Settings/Audio/GridContainer/SFX" to="CanvasLayer/Settings/Video" method="_on_sfx_value_changed"]
 [connection signal="pressed" from="CanvasLayer/Settings/Controls/Back" to="CanvasLayer/Settings/Controls/Back" method="_on_pressed"]
+[connection signal="pressed" from="CanvasLayer/GameMode/VBoxContainer/Local" to="CanvasLayer/GameMode/VBoxContainer/Local" method="_on_pressed"]
+[connection signal="pressed" from="CanvasLayer/GameMode/Back" to="CanvasLayer/GameMode/Back" method="_on_pressed"]

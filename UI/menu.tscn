@@ -32,6 +32,7 @@
 [ext_resource type="StyleBox" uid="uid://bffoismb380d5" path="res://UI/slider/slider_track_unfilled.tres" id="24_lkn22"]
 [ext_resource type="StyleBox" uid="uid://8k2u2qxm2moq" path="res://UI/slider/slider_track_filled.tres" id="25_xafrf"]
 [ext_resource type="Script" uid="uid://caxkvo8sdhajp" path="res://UI/localPlay.gd" id="29_34ae0"]
+[ext_resource type="Script" uid="uid://cm0phukcn5s3e" path="res://UI/offline.gd" id="29_f6stn"]
 [ext_resource type="Script" uid="uid://trmq504h2wrq" path="res://UI/back_mode.gd" id="30_f6stn"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_emkvv"]
@@ -189,10 +190,9 @@ theme_override_font_sizes/font_size = 24
 theme_override_styles/tab_unselected = ExtResource("13_cbyaf")
 theme_override_styles/tab_hovered = SubResource("StyleBoxTexture_qclgv")
 theme_override_styles/tab_selected = ExtResource("15_3lojv")
-current_tab = 2
+current_tab = 0
 
 [node name="Video" type="TabBar" parent="CanvasLayer/Settings" unique_id=888853604]
-visible = false
 layout_mode = 2
 script = ExtResource("1_cayip")
 metadata/_tab_index = 0
@@ -380,6 +380,7 @@ max_value = 1.0
 step = 0.05
 
 [node name="Controls" type="TabBar" parent="CanvasLayer/Settings" unique_id=617880021]
+visible = false
 layout_mode = 2
 metadata/_tab_index = 2
 
@@ -682,6 +683,7 @@ theme_override_styles/normal = ExtResource("7_e3ygf")
 theme_override_styles/pressed = ExtResource("8_cbyaf")
 theme_override_styles/hover = ExtResource("9_5ccw6")
 text = "Offline"
+script = ExtResource("29_f6stn")
 
 [node name="Local" type="Button" parent="CanvasLayer/GameMode/VBoxContainer" unique_id=694065964]
 unique_name_in_owner = true
@@ -737,5 +739,6 @@ bus = &"SFX"
 [connection signal="value_changed" from="CanvasLayer/Settings/Audio/GridContainer/Music" to="CanvasLayer/Settings/Video" method="_on_music_value_changed"]
 [connection signal="value_changed" from="CanvasLayer/Settings/Audio/GridContainer/SFX" to="CanvasLayer/Settings/Video" method="_on_sfx_value_changed"]
 [connection signal="pressed" from="CanvasLayer/Settings/Controls/Back" to="CanvasLayer/Settings/Controls/Back" method="_on_pressed"]
+[connection signal="pressed" from="CanvasLayer/GameMode/VBoxContainer/Offline" to="CanvasLayer/GameMode/VBoxContainer/Offline" method="_on_pressed"]
 [connection signal="pressed" from="CanvasLayer/GameMode/VBoxContainer/Local" to="CanvasLayer/GameMode/VBoxContainer/Local" method="_on_pressed"]
 [connection signal="pressed" from="CanvasLayer/GameMode/Back" to="CanvasLayer/GameMode/Back" method="_on_pressed"]

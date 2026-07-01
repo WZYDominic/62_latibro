@@ -42,19 +42,6 @@ shader_parameter/wave_frequency = 132.0
 shader_parameter/movement_speed = 2.0
 shader_parameter/movement_amplitude = 5.0
 
-[sub_resource type="Theme" id="Theme_jsrd8"]
-default_font_size = 25
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qclgv"]
-texture = ExtResource("14_5ccw6")
-texture_margin_left = 15.0
-texture_margin_top = 10.0
-texture_margin_right = 15.0
-texture_margin_bottom = 10.0
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lkn22"]
-texture = ExtResource("24_6m7h8")
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_e3ygf"]
 shader = ExtResource("16_l308b")
 shader_parameter/overlay = true
@@ -78,6 +65,19 @@ shader_parameter/warp_amount = 0.0
 shader_parameter/clip_warp = true
 shader_parameter/vignette_intensity = 0.4
 shader_parameter/vignette_opacity = 0.5
+
+[sub_resource type="Theme" id="Theme_jsrd8"]
+default_font_size = 25
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qclgv"]
+texture = ExtResource("14_5ccw6")
+texture_margin_left = 15.0
+texture_margin_top = 10.0
+texture_margin_right = 15.0
+texture_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lkn22"]
+texture = ExtResource("24_6m7h8")
 
 [node name="Menu" type="Node2D" unique_id=1917520560]
 script = ExtResource("1_k0tp0")
@@ -124,6 +124,15 @@ theme_override_font_sizes/font_size = 40
 text = "Out of Orbit"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="CRT" type="ColorRect" parent="CanvasLayer" unique_id=1755009474]
+material = SubResource("ShaderMaterial_e3ygf")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="MainMenu" type="VBoxContainer" parent="CanvasLayer" unique_id=469939006]
 unique_name_in_owner = true
@@ -705,15 +714,6 @@ theme_override_styles/hover = ExtResource("9_5ccw6")
 text = "Back
 "
 script = ExtResource("30_f6stn")
-
-[node name="CRT" type="ColorRect" parent="CanvasLayer" unique_id=1755009474]
-material = SubResource("ShaderMaterial_e3ygf")
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
 
 [node name="Sounds" type="Node2D" parent="." unique_id=1624105931]
 

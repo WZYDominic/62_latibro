@@ -12,6 +12,10 @@ var passed_background: Texture2D
 #var chosen_map_scene: PackedScene
 
 @onready var carousel: CarouselContainer = $CarouselContainer
+@onready var waiting_label: Label = %WaitingLabel
+@onready var left_button: Button = %LeftButton
+@onready var right_button: Button = %RightButton
+@onready var back_button: Button = %BackButton
 
 var map_names: Array[String] = ["Forest", "Clouds", "Space", "Practice Arena"]
 var current_map_index: int = 0
@@ -21,23 +25,51 @@ func _ready() -> void:
 	connect_all_buttons(self)
 	update_map_label()
 	#apply_blur()
+	
+	if multiplayer.multiplayer_peer != null and multiplayer.get_peers().size() > 0:
+		if multiplayer.is_server():
+			_setup_as_host()
+		else:
+			_setup_as_client()
+	else:
+		_setup_as_host()
 
-func map_selected(map_path: String, thumb_texture: Texture2D, map_name: String) -> void:
-	var character_select_resource = load(character_select_scene)
-	var char_select_instance = character_select_resource.instantiate()
-	
-	char_select_instance.chosen_map_scene = load(map_path)
-	char_select_instance.passed_background = passed_background
-	char_select_instance.passed_map_thumbnail = thumb_texture
-	char_select_instance.passed_map_name = map_name
-	
-	if has_node("BackgroundGenerator"):
-		var background = $BackgroundGenerator
-		remove_child(background)
-		char_select_instance.add_child(background)
-		char_select_instance.move_child(background, 0)
-	
-	TransitionManager.fade_to_instance(char_select_instance)
+# scene setup for host
+func _setup_as_host() -> void:
+	waiting_label.hide()
+	carousel.show()
+	map_name.show()
+	left_button.show()
+	right_button.show()
+	back_button.show()
+
+# scene setup for client
+func _setup_as_client() -> void:
+	waiting_label.show()
+	carousel.hide()
+	map_name.hide()
+	left_button.hide()
+	right_button.hide()
+	back_button.hide()
+
+
+
+#func map_selected(map_path: String, thumb_texture: Texture2D, map_name: String) -> void:
+	#var character_select_resource = load(character_select_scene)
+	#var char_select_instance = character_select_resource.instantiate()
+	#
+	#char_select_instance.chosen_map_scene = load(map_path)
+	#char_select_instance.passed_background = passed_background
+	#char_select_instance.passed_map_thumbnail = thumb_texture
+	#char_select_instance.passed_map_name = map_name
+	#
+	#if has_node("BackgroundGenerator"):
+		#var background = $BackgroundGenerator
+		#remove_child(background)
+		#char_select_instance.add_child(background)
+		#char_select_instance.move_child(background, 0)
+	#
+	#TransitionManager.fade_to_instance(char_select_instance)
 	
 	#get_tree().root.add_child(char_select_instance)
 	#
@@ -58,20 +90,71 @@ func _on_right_button_pressed() -> void:
 	update_map_label()
 
 func _on_space_map_pressed() -> void:
-	var space_texture = $CarouselContainer/Control/SpaceMap.texture_normal
-	map_selected("res://Maps/map01/map_01.tscn", space_texture, "Space")
+	#var space_texture = $CarouselContainer/Control/SpaceMap.texture_normal
+	#map_selected("res://Maps/map01/map_01.tscn", space_texture, "Space")
+	if multiplayer.is_server():
+		rpc_load_map.rpc(0)
 
 func _on_clouds_pressed() -> void:
-	var clouds_texture = $CarouselContainer/Control/CloudsMap.texture_normal
-	map_selected("res://Maps/map02/map_02.tscn", clouds_texture, "Clouds")
+	#var clouds_texture = $CarouselContainer/Control/CloudsMap.texture_normal
+	#map_selected("res://Maps/map02/map_02.tscn", clouds_texture, "Clouds")
+	if multiplayer.is_server():
+		rpc_load_map.rpc(1)
 
 func _on_practice_map_pressed() -> void:
-	var prac_texture = $CarouselContainer/Control/PracticeMap.texture_normal
-	map_selected("res://Maps/practiceMap/test_scene.tscn", prac_texture, "Practice Arena")
+	#var prac_texture = $CarouselContainer/Control/PracticeMap.texture_normal
+	#map_selected("res://Maps/practiceMap/test_scene.tscn", prac_texture, "Practice Arena")
+	if multiplayer.is_server():
+		rpc_load_map.rpc(2)
 
 func _on_forest_map_pressed() -> void:
-	var for_texture = $CarouselContainer/Control/ForestMap.texture_normal
-	map_selected("res://Maps/map03/map_03.tscn", for_texture, "Forest")
+	#var for_texture = $CarouselContainer/Control/ForestMap.texture_normal
+	#map_selected("res://Maps/map03/map_03.tscn", for_texture, "Forest")
+	if multiplayer.is_server():
+		rpc_load_map.rpc(3)
+
+@rpc("call_local", "reliable")
+func rpc_load_map(map_id: int) -> void:
+	var target_map_path: String = ""
+	var target_texture: Texture2D
+	var target_name: String = ""
+	
+	match map_id:
+		0:
+			target_map_path = "res://Maps/map01/map_01.tscn"
+			target_texture = $CarouselContainer/Control/SpaceMap.texture_normal
+			target_name = "Space"
+		1:
+			target_map_path = "res://Maps/map02/map_02.tscn"
+			target_texture = $CarouselContainer/Control/CloudsMap.texture_normal
+			target_name = "Clouds"
+		2:
+			target_map_path = "res://Maps/practiceMap/test_scene.tscn"
+			target_texture = $CarouselContainer/Control/PracticeMap.texture_normal
+			target_name = "Training Arena"
+		3:
+			target_map_path = "res://Maps/map03/map_03.tscn"
+			target_texture = $CarouselContainer/Control/ForestMap.texture_normal
+			target_name = "Forest"
+	
+	_execute_map_transition(target_map_path, target_texture, target_name)
+
+func _execute_map_transition(map_path: String, thumb_texture: Texture2D, map_name: String) -> void:
+	var character_select_resource = load(character_select_scene)
+	var char_select_instance = character_select_resource.instantiate()
+	
+	char_select_instance.chosen_map_scene = load(map_path)
+	char_select_instance.passed_background = passed_background
+	char_select_instance.passed_map_thumbnail = thumb_texture
+	char_select_instance.passed_map_name = map_name
+	
+	if has_node("BackgroundGenerator"):
+		var background = $BackgroundGenerator
+		remove_child(background)
+		char_select_instance.add_child(background)
+		char_select_instance.move_child(background, 0)
+	
+	TransitionManager.fade_to_instance(char_select_instance)
 
 func connect_all_buttons(root_node: Node) -> void:
 	for child in root_node.get_children():

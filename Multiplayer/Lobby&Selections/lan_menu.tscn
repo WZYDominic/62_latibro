@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://da1rx44udlfb4"]
 
-[ext_resource type="Script" uid="uid://bmxuqi2ujuco3" path="res://Multiplayer/lan_menu.gd" id="1_4tha2"]
+[ext_resource type="Script" uid="uid://bmxuqi2ujuco3" path="res://Multiplayer/Lobby&Selections/Scripts/lan_menu.gd" id="1_4tha2"]
 
 [node name="lan_menu" type="Control" unique_id=832520046]
 layout_mode = 3

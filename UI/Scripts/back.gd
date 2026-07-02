@@ -2,7 +2,7 @@ extends Button
 
 @onready var main_menu: VBoxContainer = %MainMenu
 @onready var settings: TabContainer = %Settings
-@onready var game_title: Label = %GameTitle
+@onready var game_title: TextureRect = %GameTitle
 
 
 func _on_pressed() -> void:

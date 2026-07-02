@@ -11,8 +11,8 @@
 [ext_resource type="Script" uid="uid://toobduj4ndsr" path="res://Planets/PlanetGenerator.gd" id="2_vso1l"]
 [ext_resource type="Script" uid="uid://dctoccvncdo3d" path="res://UI/Scripts/quit.gd" id="2_wwsa2"]
 [ext_resource type="PackedScene" uid="uid://buixmcurr0hsg" path="res://UI/action_button.tscn" id="3_wwsa2"]
+[ext_resource type="Texture2D" uid="uid://du3ox0paemyhw" path="res://UI/Images/GameTitle.png" id="4_g0u6x"]
 [ext_resource type="Script" uid="uid://b6ninueirc6pd" path="res://UI/Scripts/back.gd" id="4_jsrd8"]
-[ext_resource type="Shader" uid="uid://ddby8806xr6qo" path="res://UI/curve_text.gdshader" id="4_xbecv"]
 [ext_resource type="FontFile" uid="uid://doucxa74w161n" path="res://UI/Fonts/PixelOperator8.ttf" id="6_cvc1e"]
 [ext_resource type="Script" uid="uid://mkoocg4u2jke" path="res://UI/Scripts/crt.gd" id="7_du7oo"]
 [ext_resource type="StyleBox" uid="uid://d2o4grngvmxei" path="res://UI/Buttons/Blue/blue_idle.tres" id="7_e3ygf"]
@@ -35,13 +35,6 @@
 [ext_resource type="Script" uid="uid://caxkvo8sdhajp" path="res://UI/localPlay.gd" id="29_34ae0"]
 [ext_resource type="Script" uid="uid://cm0phukcn5s3e" path="res://UI/offline.gd" id="29_f6stn"]
 [ext_resource type="Script" uid="uid://trmq504h2wrq" path="res://UI/back_mode.gd" id="30_f6stn"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_emkvv"]
-shader = ExtResource("4_xbecv")
-shader_parameter/wave_amplitude = 30.0
-shader_parameter/wave_frequency = 132.0
-shader_parameter/movement_speed = 2.0
-shader_parameter/movement_amplitude = 5.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_e3ygf"]
 shader = ExtResource("16_l308b")
@@ -107,25 +100,17 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("2_vso1l")
 
-[node name="GameTitle" type="Label" parent="CanvasLayer" unique_id=1846665914]
+[node name="GameTitle" type="TextureRect" parent="CanvasLayer" unique_id=359754476]
 unique_name_in_owner = true
-material = SubResource("ShaderMaterial_emkvv")
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -207.5
-offset_top = 112.0
-offset_right = 207.5
-offset_bottom = 240.0
-grow_horizontal = 2
-theme_override_colors/font_color = Color(1, 0.8521765, 0.63866264, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 10
-theme_override_fonts/font = ExtResource("1_dhncy")
-theme_override_font_sizes/font_size = 40
-text = "Out of Orbit"
-horizontal_alignment = 1
-vertical_alignment = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -231.5
+offset_right = 596.0
+offset_bottom = 231.5
+grow_vertical = 2
+texture = ExtResource("4_g0u6x")
+expand_mode = 1
 
 [node name="CRT" type="ColorRect" parent="CanvasLayer" unique_id=1755009474]
 visible = false
@@ -140,16 +125,16 @@ script = ExtResource("7_du7oo")
 
 [node name="MainMenu" type="VBoxContainer" parent="CanvasLayer" unique_id=469939006]
 unique_name_in_owner = true
-anchors_preset = 8
-anchor_left = 0.5
+anchors_preset = 6
+anchor_left = 1.0
 anchor_top = 0.5
-anchor_right = 0.5
+anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -70.5
-offset_top = 116.0
-offset_right = 70.5
-offset_bottom = 211.0
-grow_horizontal = 2
+offset_left = -305.0
+offset_top = -56.5
+offset_right = -164.0
+offset_bottom = 56.5
+grow_horizontal = 0
 grow_vertical = 2
 theme_override_constants/separation = 25
 
@@ -671,16 +656,16 @@ script = ExtResource("4_jsrd8")
 [node name="GameMode" type="VBoxContainer" parent="CanvasLayer" unique_id=1628714018]
 unique_name_in_owner = true
 visible = false
-anchors_preset = 8
-anchor_left = 0.5
+anchors_preset = 6
+anchor_left = 1.0
 anchor_top = 0.5
-anchor_right = 0.5
+anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -62.5
-offset_top = 107.0
-offset_right = 62.5
-offset_bottom = 245.00024
-grow_horizontal = 2
+offset_left = -298.0
+offset_top = -69.00012
+offset_right = -173.0
+offset_bottom = 69.00012
+grow_horizontal = 0
 grow_vertical = 2
 theme_override_constants/separation = 50
 

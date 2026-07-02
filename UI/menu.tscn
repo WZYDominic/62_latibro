@@ -11,7 +11,7 @@
 [ext_resource type="Script" uid="uid://toobduj4ndsr" path="res://Planets/PlanetGenerator.gd" id="2_vso1l"]
 [ext_resource type="Script" uid="uid://dctoccvncdo3d" path="res://UI/Scripts/quit.gd" id="2_wwsa2"]
 [ext_resource type="PackedScene" uid="uid://buixmcurr0hsg" path="res://UI/action_button.tscn" id="3_wwsa2"]
-[ext_resource type="Texture2D" uid="uid://du3ox0paemyhw" path="res://UI/Images/GameTitle.png" id="4_g0u6x"]
+[ext_resource type="Texture2D" uid="uid://cvguxpntcsac2" path="res://UI/Images/GameTitle.png" id="4_g0u6x"]
 [ext_resource type="Script" uid="uid://b6ninueirc6pd" path="res://UI/Scripts/back.gd" id="4_jsrd8"]
 [ext_resource type="FontFile" uid="uid://doucxa74w161n" path="res://UI/Fonts/PixelOperator8.ttf" id="6_cvc1e"]
 [ext_resource type="Script" uid="uid://mkoocg4u2jke" path="res://UI/Scripts/crt.gd" id="7_du7oo"]

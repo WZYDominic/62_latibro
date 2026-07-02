@@ -81,7 +81,7 @@ func _on_join_pressed(ip_address: String) -> void:
 func _on_player_connected(id: int) -> void:
 	if multiplayer.is_server():
 		print("Transitioning Host to character select...")
-		# TransitionManager.fade_to_file(lan_lobby_scene)
+		TransitionManager.fade_to_file(map_selection_scene)
 
 func _on_player_disconnected(id: int) -> void:
 	if multiplayer.is_server():

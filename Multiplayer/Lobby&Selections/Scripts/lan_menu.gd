@@ -6,7 +6,7 @@ extends Control
 @onready var back_button: Button = $backButton
 @onready var match_name: TextEdit = %MatchName
 
-var lan_lobby_scene: String = "res://UI/lan_lobby.tscn"
+var map_selection_scene: String = "res://UI/map_selection.tscn"
 
 var main_menu_scene: String = "res://UI/menu.tscn"
 
@@ -89,7 +89,7 @@ func _on_player_disconnected(id: int) -> void:
 
 func _on_connection_successful() -> void:
 	print("Transitioning Client to character select...")
-	# TransitionManager.fade_to_file(lan_lobby_scene)
+	TransitionManager.fade_to_file(map_selection_scene)
 
 func _on_back_pressed() -> void:
 	# 1. Clean up everything network-related first

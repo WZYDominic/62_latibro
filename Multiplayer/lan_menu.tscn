@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://da1rx44udlfb4"]
+
+[ext_resource type="Script" uid="uid://bmxuqi2ujuco3" path="res://Multiplayer/lan_menu.gd" id="1_4tha2"]
+
+[node name="lan_menu" type="Control" unique_id=832520046]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4tha2")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1556889201]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="StatusLabel" type="Label" parent="VBoxContainer" unique_id=2071948713]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Scanning for matches..."
+
+[node name="ServerList" type="VBoxContainer" parent="VBoxContainer" unique_id=673485013]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="backButton" type="Button" parent="." unique_id=2094356725]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Back"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=257970876]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -97.0
+offset_bottom = 40.0
+grow_horizontal = 0
+
+[node name="Label" type="Label" parent="HBoxContainer" unique_id=791050691]
+layout_mode = 2
+text = "Match Name: "
+
+[node name="MatchName" type="TextEdit" parent="HBoxContainer" unique_id=1116438562]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="HostButton" type="Button" parent="HBoxContainer" unique_id=1402214893]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Host Match
+"

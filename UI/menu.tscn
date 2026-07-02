@@ -14,6 +14,7 @@
 [ext_resource type="Script" uid="uid://b6ninueirc6pd" path="res://UI/Scripts/back.gd" id="4_jsrd8"]
 [ext_resource type="Shader" uid="uid://ddby8806xr6qo" path="res://UI/curve_text.gdshader" id="4_xbecv"]
 [ext_resource type="FontFile" uid="uid://doucxa74w161n" path="res://UI/Fonts/PixelOperator8.ttf" id="6_cvc1e"]
+[ext_resource type="Script" uid="uid://mkoocg4u2jke" path="res://UI/Scripts/crt.gd" id="7_du7oo"]
 [ext_resource type="StyleBox" uid="uid://d2o4grngvmxei" path="res://UI/Buttons/Blue/blue_idle.tres" id="7_e3ygf"]
 [ext_resource type="StyleBox" uid="uid://brv4v2loqjukr" path="res://UI/Buttons/Blue/blue_pressed.tres" id="8_cbyaf"]
 [ext_resource type="StyleBox" uid="uid://bxth6w0pcsab2" path="res://UI/Buttons/Blue/blue_hover.tres" id="9_5ccw6"]
@@ -97,6 +98,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="PlanetGenerator" type="Control" parent="CanvasLayer" unique_id=1652184646]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -126,6 +128,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="CRT" type="ColorRect" parent="CanvasLayer" unique_id=1755009474]
+visible = false
 material = SubResource("ShaderMaterial_e3ygf")
 anchors_preset = 15
 anchor_right = 1.0
@@ -133,6 +136,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+script = ExtResource("7_du7oo")
 
 [node name="MainMenu" type="VBoxContainer" parent="CanvasLayer" unique_id=469939006]
 unique_name_in_owner = true

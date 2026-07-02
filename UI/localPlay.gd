@@ -1,6 +1,6 @@
 extends Button
 
-const GAME_SCENE_PATH = "res://Multiplayer/lan_menu.tscn"
+const GAME_SCENE_PATH = "res://Multiplayer/Lobby&Selections/lan_menu.tscn"
 
 #
 func _on_pressed() -> void:

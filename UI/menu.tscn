@@ -94,6 +94,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="PlanetGenerator" type="Control" parent="CanvasLayer" unique_id=1652184646]
+unique_name_in_owner = true
 visible = false
 layout_mode = 3
 anchors_preset = 15

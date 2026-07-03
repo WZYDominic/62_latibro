@@ -1,7 +1,7 @@
 extends Control
 
 const PIXELS_SIZE = 230.0
-const PLANET_SCALE = 2.3
+const PLANET_SCALE = 2.1
 
 const PLANET_SCENES = {
 	"Terran Wet": preload("res://Planets/Rivers/Rivers.tscn"),

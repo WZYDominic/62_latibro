@@ -59,34 +59,34 @@ func handle_main_menu_animation():
 	
 	var game_title_tween := create_tween()
 	game_title_tween.set_parallel(true)
-	game_title_tween.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
-	game_title_tween.tween_property(game_title, "global_position", game_title_final_pos, 0.6)
-	game_title_tween.tween_property(game_title, "scale", game_title_final_scale, 0.6)
+	game_title_tween.set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_EXPO)
+	game_title_tween.tween_property(game_title, "global_position", game_title_final_pos, 0.3)
+	game_title_tween.tween_property(game_title, "scale", game_title_final_scale, 0.3)
 	
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(0.35).timeout
 	
 	# PLAY
 	var play_tween := create_tween()
 	play_tween.set_parallel(true)
-	play_tween.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
+	play_tween.set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUART)
 	play_tween.tween_property(play, "global_position", play_final_pos, 0.2)
 	play_tween.tween_property(play, "scale", play_final_scale, 0.2)
 	
-	await get_tree().create_timer(0.05).timeout
+	await get_tree().create_timer(0.1).timeout
 	
 	# OPTIONS
 	var options_tween := create_tween()
 	options_tween.set_parallel(true)
-	options_tween.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
+	options_tween.set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUART)
 	options_tween.tween_property(options, "global_position", options_final_pos, 0.2)
 	options_tween.tween_property(options, "scale", options_final_scale, 0.2)
 	
-	await get_tree().create_timer(0.05).timeout
+	await get_tree().create_timer(0.1).timeout
 	
 	# QUIT
 	var quit_tween := create_tween()
 	quit_tween.set_parallel(true)
-	quit_tween.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
+	quit_tween.set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUART)
 	quit_tween.tween_property(quit, "global_position", quit_final_pos, 0.2)
 	quit_tween.tween_property(quit, "scale", quit_final_scale, 0.2)
 	

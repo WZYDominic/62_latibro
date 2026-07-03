@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dd1efhjm60k8r"]
+
+[ext_resource type="Script" uid="uid://d4dryeukjx7sx" path="res://UI/Scripts/triangle_cursor.gd" id="1_qxja3"]
+
+[node name="TriangleCursor" type="Node2D" unique_id=899375973]
+script = ExtResource("1_qxja3")
+
+[node name="BackPolygon" type="Polygon2D" parent="." unique_id=605199734]
+color = Color(0.88979846, 0.24632138, 0.13787162, 1)
+polygon = PackedVector2Array(-170, 15, 125, -79, 108, 27)
+uv = PackedVector2Array(-153, 13, 126, -84, 109, -11)
+
+[node name="FrontPolygon" type="Polygon2D" parent="." unique_id=703583111]
+color = Color(0.87903243, 0.31345248, 0.33674932, 1)
+polygon = PackedVector2Array(114, -86, -167, 6, 107, 25)
+uv = PackedVector2Array(-138, 20)

@@ -1,4 +1,4 @@
-extends Button
+extends TextureButton
 
 @onready var settings: TabContainer = %Settings
 @onready var game_title: TextureRect = %GameTitle

@@ -1,6 +1,6 @@
 extends Button
 
-@onready var main_menu: VBoxContainer = %MainMenu
+@onready var main_menu: Control = %MainMenu
 @onready var game_mode: VBoxContainer = %GameMode
 
 

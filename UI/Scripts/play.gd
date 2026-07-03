@@ -1,8 +1,8 @@
-extends Button
+extends TextureButton
 
 @onready var game_mode: VBoxContainer = %GameMode
 
-@onready var main_menu: VBoxContainer = %MainMenu
+@onready var main_menu: Control = %MainMenu
 
 
 #const GAME_SCENE_PATH = "res://UI/map_selection.tscn"

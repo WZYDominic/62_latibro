@@ -16,9 +16,12 @@
 [ext_resource type="FontFile" uid="uid://doucxa74w161n" path="res://UI/Fonts/PixelOperator8.ttf" id="6_cvc1e"]
 [ext_resource type="Script" uid="uid://mkoocg4u2jke" path="res://UI/Scripts/crt.gd" id="7_du7oo"]
 [ext_resource type="StyleBox" uid="uid://d2o4grngvmxei" path="res://UI/Buttons/Blue/blue_idle.tres" id="7_e3ygf"]
+[ext_resource type="Texture2D" uid="uid://cmoqhyrupva5a" path="res://UI/Images/FIGHT.png" id="7_g0u6x"]
 [ext_resource type="StyleBox" uid="uid://brv4v2loqjukr" path="res://UI/Buttons/Blue/blue_pressed.tres" id="8_cbyaf"]
 [ext_resource type="StyleBox" uid="uid://bxth6w0pcsab2" path="res://UI/Buttons/Blue/blue_hover.tres" id="9_5ccw6"]
+[ext_resource type="Texture2D" uid="uid://xfnwdrafwxmx" path="res://UI/Images/OPTIONS.png" id="10_uc20q"]
 [ext_resource type="Theme" uid="uid://c6dmvka1fx8a8" path="res://UI/Fonts/normal_text.tres" id="10_wcfn6"]
+[ext_resource type="Texture2D" uid="uid://c6opg8jw8eu88" path="res://UI/Images/QUIT.png" id="12_1pra0"]
 [ext_resource type="StyleBox" uid="uid://ck0ug4t221hn4" path="res://UI/Tabs/tab_inactive.tres" id="13_cbyaf"]
 [ext_resource type="Texture2D" uid="uid://dsdg7kotrjncg" path="res://UI/Tabs/tab_hover.png" id="14_5ccw6"]
 [ext_resource type="StyleBox" uid="uid://c3fwyrxkcai21" path="res://UI/Tabs/tab_active.tres" id="15_3lojv"]
@@ -124,54 +127,74 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("7_du7oo")
 
-[node name="MainMenu" type="VBoxContainer" parent="CanvasLayer" unique_id=469939006]
+[node name="MainMenu" type="Control" parent="CanvasLayer" unique_id=1314460650]
 unique_name_in_owner = true
+layout_mode = 3
 anchors_preset = 6
 anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -305.0
+offset_left = -141.0
 offset_top = -56.5
-offset_right = -164.0
 offset_bottom = 56.5
 grow_horizontal = 0
 grow_vertical = 2
-theme_override_constants/separation = 25
 
-[node name="Play" type="Button" parent="CanvasLayer/MainMenu" unique_id=752005742]
-layout_mode = 2
-theme = ExtResource("2_1qvof")
-theme_override_fonts/font = ExtResource("1_dhncy")
-theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = ExtResource("7_e3ygf")
-theme_override_styles/pressed = ExtResource("8_cbyaf")
-theme_override_styles/hover = ExtResource("9_5ccw6")
-text = "Play"
+[node name="Play" type="TextureButton" parent="CanvasLayer/MainMenu" unique_id=307177821]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -458.0
+offset_top = -268.0
+offset_right = -11.848694
+offset_bottom = -62.75
+grow_horizontal = 0
+grow_vertical = 2
+texture_normal = ExtResource("7_g0u6x")
+ignore_texture_size = true
+stretch_mode = 5
 script = ExtResource("1_wbdvm")
-metadata/_edit_lock_ = true
 
-[node name="Options" type="Button" parent="CanvasLayer/MainMenu" unique_id=388352815]
-layout_mode = 2
+[node name="Options" type="TextureButton" parent="CanvasLayer/MainMenu" unique_id=1917653800]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -315.0
+offset_top = -1.0
+offset_right = -94.506165
+offset_bottom = 95.0
+grow_horizontal = 0
+grow_vertical = 2
 theme = ExtResource("2_1qvof")
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_fonts/font = ExtResource("1_dhncy")
-theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = ExtResource("7_e3ygf")
-theme_override_styles/pressed = ExtResource("8_cbyaf")
-theme_override_styles/hover = ExtResource("9_5ccw6")
-text = "Options"
+texture_normal = ExtResource("10_uc20q")
+ignore_texture_size = true
+stretch_mode = 5
 script = ExtResource("1_158mb")
 
-[node name="Quit" type="Button" parent="CanvasLayer/MainMenu" unique_id=865804904]
-layout_mode = 2
+[node name="Quit" type="TextureButton" parent="CanvasLayer/MainMenu" unique_id=1508032934]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -289.0
+offset_top = 142.0
+offset_right = -132.0
+offset_bottom = 214.0
+grow_horizontal = 0
+grow_vertical = 2
 theme = ExtResource("2_1qvof")
-theme_override_fonts/font = ExtResource("1_dhncy")
-theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = ExtResource("7_e3ygf")
-theme_override_styles/pressed = ExtResource("8_cbyaf")
-theme_override_styles/hover = ExtResource("9_5ccw6")
-text = "Quit"
+texture_normal = ExtResource("12_1pra0")
+ignore_texture_size = true
+stretch_mode = 5
 script = ExtResource("2_wwsa2")
 
 [node name="Settings" type="TabContainer" parent="CanvasLayer" unique_id=1161285]

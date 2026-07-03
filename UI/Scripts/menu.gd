@@ -55,7 +55,7 @@ func handle_main_menu_animation():
 	quit.disabled = true
 	
 	# Handle Animation Tweens
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(0.35).timeout
 	
 	var game_title_tween := create_tween()
 	game_title_tween.set_parallel(true)

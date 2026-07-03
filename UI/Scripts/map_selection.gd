@@ -5,6 +5,8 @@ extends Control
 
 var character_select_scene: String = "res://UI/character_selection.tscn"
 
+var multi_character_select_scene: String = "res://Multiplayer/Lobby&Selections/character_selection_multi.tscn"
+
 var main_menu_scene: String = "res://UI/menu.tscn"
 
 var passed_background: Texture2D
@@ -46,11 +48,14 @@ func _setup_as_host() -> void:
 # scene setup for client
 func _setup_as_client() -> void:
 	waiting_label.show()
-	carousel.hide()
-	map_name.hide()
 	left_button.hide()
 	right_button.hide()
 	back_button.hide()
+	var map_container = $CarouselContainer/Control
+	if map_container:
+		for child in map_container.get_children():
+			if child is BaseButton:
+				child.disabled = true
 
 
 
@@ -80,11 +85,21 @@ func _on_back_button_pressed() -> void:
 	TransitionManager.fade_to_file(main_menu_scene)
 
 func _on_left_button_pressed() -> void:
+	if multiplayer.is_server():
+		rpc_rotate_left.rpc()
+
+@rpc("call_local", "reliable")
+func rpc_rotate_left() -> void:
 	carousel._left()
 	current_map_index = max(0, current_map_index - 1)
 	update_map_label()
 
 func _on_right_button_pressed() -> void:
+	if multiplayer.is_server():
+		rpc_rotate_right.rpc()
+
+@rpc("call_local", "reliable")
+func rpc_rotate_right() -> void:
 	carousel._right()
 	current_map_index = min(map_names.size() - 1, current_map_index + 1)
 	update_map_label()
@@ -140,8 +155,14 @@ func rpc_load_map(map_id: int) -> void:
 	_execute_map_transition(target_map_path, target_texture, target_name)
 
 func _execute_map_transition(map_path: String, thumb_texture: Texture2D, map_name: String) -> void:
-	var character_select_resource = load(character_select_scene)
-	var char_select_instance = character_select_resource.instantiate()
+	var character_select_resource = null
+	var char_select_instance = null
+	if multiplayer.multiplayer_peer != null and multiplayer.multiplayer_peer is not OfflineMultiplayerPeer and multiplayer.get_peers().size() > 0:
+		character_select_resource = load(multi_character_select_scene)
+		char_select_instance = character_select_resource.instantiate()
+	else:
+		character_select_resource = load(character_select_scene)
+		char_select_instance = character_select_resource.instantiate()
 	
 	char_select_instance.chosen_map_scene = load(map_path)
 	char_select_instance.passed_background = passed_background

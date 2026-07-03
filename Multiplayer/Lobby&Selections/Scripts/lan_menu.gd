@@ -28,11 +28,11 @@ func _ready() -> void:
 	NetworkManager.start_scanning_for_lan()
 	status_label.text = "Scanning for LAN matches..."
 	
-	# for local testing
-	#var local_test_btn = Button.new()
-	#local_test_btn.text = "Join Localhost (127.0.0.1) - Solo Test"
-	#local_test_btn.pressed.connect(func(): _on_join_pressed("127.0.0.1"))
-	#server_list.add_child(local_test_btn)
+	 #for local testing
+	var local_test_btn = Button.new()
+	local_test_btn.text = "Join Localhost (127.0.0.1) - Solo Test"
+	local_test_btn.pressed.connect(func(): _on_join_pressed("127.0.0.1"))
+	server_list.add_child(local_test_btn)
 
 func _process(delta: float) -> void:
 	# handle th ehos tbutton if no match name 
@@ -53,7 +53,7 @@ func _on_server_found(ip_address: String, room_name: String) -> void:
 	# remove duplicates
 	if ip_address in discovered_ips:
 		return
-		
+	
 	discovered_ips.append(ip_address)
 	status_label.text = "Match found!"
 	
@@ -81,7 +81,14 @@ func _on_join_pressed(ip_address: String) -> void:
 func _on_player_connected(id: int) -> void:
 	if multiplayer.is_server():
 		print("Transitioning Host to character select...")
-		TransitionManager.fade_to_file(map_selection_scene)
+		var map_selection_resource = load(map_selection_scene)
+		var map_selection_instance = map_selection_resource.instantiate()
+		if has_node("BackgroundGenerator"):
+			var background = $BackgroundGenerator
+			remove_child(background)
+			map_selection_instance.add_child(background)
+			map_selection_instance.move_child(background, 0)
+		TransitionManager.fade_to_instance(map_selection_instance)
 
 func _on_player_disconnected(id: int) -> void:
 	if multiplayer.is_server():
@@ -89,7 +96,14 @@ func _on_player_disconnected(id: int) -> void:
 
 func _on_connection_successful() -> void:
 	print("Transitioning Client to character select...")
-	TransitionManager.fade_to_file(map_selection_scene)
+	var map_selection_resource = load(map_selection_scene)
+	var map_selection_instance = map_selection_resource.instantiate()
+	if has_node("BackgroundGenerator"):
+		var background = $BackgroundGenerator
+		remove_child(background)
+		map_selection_instance.add_child(background)
+		map_selection_instance.move_child(background, 0)
+	TransitionManager.fade_to_instance(map_selection_instance)
 
 func _on_back_pressed() -> void:
 	# 1. Clean up everything network-related first

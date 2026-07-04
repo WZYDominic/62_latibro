@@ -739,9 +739,6 @@ unique_name_in_owner = true
 stream = ExtResource("16_emkvv")
 bus = &"SFX"
 
-[connection signal="pressed" from="CanvasLayer/MainMenu/Play" to="CanvasLayer/MainMenu/Play" method="_on_pressed"]
-[connection signal="pressed" from="CanvasLayer/MainMenu/Options" to="CanvasLayer/MainMenu/Options" method="_on_pressed"]
-[connection signal="pressed" from="CanvasLayer/MainMenu/Quit" to="CanvasLayer/MainMenu/Quit" method="_on_pressed"]
 [connection signal="pressed" from="CanvasLayer/Settings/Video/Back" to="CanvasLayer/Settings/Video/Back" method="_on_pressed"]
 [connection signal="toggled" from="CanvasLayer/Settings/Video/GridContainer/Fullscreen" to="CanvasLayer/Settings/Video" method="_on_fullscreen_toggled"]
 [connection signal="toggled" from="CanvasLayer/Settings/Video/GridContainer/Borderless" to="CanvasLayer/Settings/Video" method="_on_borderless_toggled"]

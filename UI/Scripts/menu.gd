@@ -52,6 +52,9 @@ func handle_main_menu_animation():
 	quit.scale = Vector2.ZERO
 	
 	# Disable Buttons Until Animation Over
+	play.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	options.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	quit.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	play.disabled = true
 	options.disabled = true
 	quit.disabled = true
@@ -93,6 +96,9 @@ func handle_main_menu_animation():
 	quit_tween.tween_property(quit, "scale", quit_final_scale, 0.2)
 	
 	await quit_tween.finished
+	play.mouse_filter = Control.MOUSE_FILTER_STOP
+	options.mouse_filter = Control.MOUSE_FILTER_STOP
+	quit.mouse_filter = Control.MOUSE_FILTER_STOP
 	play.disabled = false
 	options.disabled = false
 	quit.disabled = false

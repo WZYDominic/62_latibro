@@ -136,12 +136,10 @@ visible = false
 [node name="MainMenu" type="Control" parent="CanvasLayer" unique_id=1314460650]
 unique_name_in_owner = true
 layout_mode = 3
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
+anchors_preset = 15
 anchor_right = 1.0
-anchor_bottom = 0.5
-grow_horizontal = 0
+anchor_bottom = 1.0
+grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Play" type="TextureButton" parent="CanvasLayer/MainMenu" unique_id=307177821]
@@ -152,9 +150,9 @@ anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -441.0
+offset_left = -401.0
 offset_top = -229.0
-offset_right = 5.151306
+offset_right = -54.0
 offset_bottom = -23.75
 grow_horizontal = 0
 grow_vertical = 2
@@ -168,9 +166,9 @@ stretch_mode = 5
 script = ExtResource("1_wbdvm")
 
 [node name="CursorAnchor" type="Marker2D" parent="CanvasLayer/MainMenu/Play" unique_id=225683213]
-position = Vector2(239, 127)
-rotation = -0.23387411
-scale = Vector2(1.5, 1)
+position = Vector2(189.99997, 136)
+rotation = -0.10995574
+scale = Vector2(1.5, 1.2)
 
 [node name="Options" type="TextureButton" parent="CanvasLayer/MainMenu" unique_id=1917653800]
 unique_name_in_owner = true
@@ -180,10 +178,10 @@ anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -333.0
-offset_top = 46.0
-offset_right = -126.0
-offset_bottom = 155.0
+offset_left = -337.0
+offset_top = 53.0
+offset_right = -130.0
+offset_bottom = 135.0
 grow_horizontal = 0
 grow_vertical = 2
 focus_neighbor_left = NodePath(".")
@@ -196,7 +194,7 @@ stretch_mode = 5
 script = ExtResource("1_158mb")
 
 [node name="CursorAnchor" type="Marker2D" parent="CanvasLayer/MainMenu/Options" unique_id=650669857]
-position = Vector2(102, 51)
+position = Vector2(102, 45)
 rotation = 0.34906584
 scale = Vector2(0.8, 0.8)
 
@@ -208,10 +206,10 @@ anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -335.0
-offset_top = 147.0
-offset_right = -224.0
-offset_bottom = 215.0
+offset_left = -344.0
+offset_top = 153.0
+offset_right = -233.0
+offset_bottom = 221.0
 grow_horizontal = 0
 grow_vertical = 2
 focus_neighbor_left = NodePath(".")
@@ -224,9 +222,9 @@ stretch_mode = 5
 script = ExtResource("2_wwsa2")
 
 [node name="CursorAnchor" type="Marker2D" parent="CanvasLayer/MainMenu/Quit" unique_id=1304256071]
-position = Vector2(56, 46)
+position = Vector2(56, 39)
 rotation = 0.58119464
-scale = Vector2(0.7, 0.7)
+scale = Vector2(0.6, 0.5)
 
 [node name="Settings" type="TabContainer" parent="CanvasLayer" unique_id=1161285]
 unique_name_in_owner = true

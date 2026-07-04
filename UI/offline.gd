@@ -1,15 +1,11 @@
-extends Button
+extends TextureButton
 const GAME_SCENE_PATH = "res://UI/map_selection.tscn"
 
-# Called when the node enters the scene tree for the first time.
+signal menu_focused(button: TextureButton)
+
 func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
+	mouse_entered.connect(grab_focus)
+	focus_entered.connect(func(): menu_focused.emit(self))
 
 func _on_pressed() -> void:
 	var char_select_resource = load(GAME_SCENE_PATH)

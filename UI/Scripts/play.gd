@@ -1,7 +1,9 @@
 extends TextureButton
 
-@onready var game_mode: VBoxContainer = %GameMode
+@onready var game_mode: Control = %GameMode
 @onready var main_menu: Control = %MainMenu
+@onready var game_title: TextureRect = %GameTitle
+@onready var offline: TextureButton = %Offline
 @onready var cursor_anchor: Marker2D = $CursorAnchor
 @onready var cursor: Node2D = %TriangleCursor
 
@@ -13,6 +15,7 @@ func _ready() -> void:
 	focus_entered.connect(func(): menu_focused.emit(self))
 
 func _on_pressed() -> void:
-	cursor.hide()
+	game_title.hide()
 	main_menu.hide()
 	game_mode.show()
+	offline.grab_focus()

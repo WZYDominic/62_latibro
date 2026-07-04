@@ -39,6 +39,13 @@
 [ext_resource type="Script" uid="uid://caxkvo8sdhajp" path="res://UI/localPlay.gd" id="29_34ae0"]
 [ext_resource type="Script" uid="uid://cm0phukcn5s3e" path="res://UI/offline.gd" id="29_f6stn"]
 [ext_resource type="Script" uid="uid://trmq504h2wrq" path="res://UI/back_mode.gd" id="30_f6stn"]
+[ext_resource type="Texture2D" uid="uid://bl3yngwo0ov8e" path="res://UI/Images/OFFLINE.png" id="35_ojfs8"]
+[ext_resource type="Texture2D" uid="uid://8ibcvl78ibq0" path="res://UI/Images/LOCAL.png" id="37_0o740"]
+[ext_resource type="Texture2D" uid="uid://cwsnuka46vbnv" path="res://UI/Images/TRAINING.png" id="39_iy51k"]
+[ext_resource type="Script" uid="uid://cohysla3wvkn4" path="res://UI/Scripts/training.gd" id="40_5u7h1"]
+[ext_resource type="Texture2D" uid="uid://qhtmfy2wtrdk" path="res://UI/Images/TUTORIAL.png" id="41_fy3w4"]
+[ext_resource type="Script" uid="uid://sx2v4gppkg7t" path="res://UI/Scripts/tutorial.gd" id="42_hpsvg"]
+[ext_resource type="FontFile" uid="uid://t4ruc3okqy1p" path="res://UI/Fonts/RocknRollOne-Regular.ttf" id="43_iy51k"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_e3ygf"]
 shader = ExtResource("16_l308b")
@@ -77,6 +84,16 @@ texture_margin_bottom = 10.0
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lkn22"]
 texture = ExtResource("24_6m7h8")
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_iy51k"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5u7h1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fy3w4"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hpsvg"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_88vab"]
+
 [node name="Menu" type="Node2D" unique_id=1917520560]
 script = ExtResource("1_k0tp0")
 
@@ -107,6 +124,7 @@ script = ExtResource("2_vso1l")
 
 [node name="GameTitle" type="TextureRect" parent="CanvasLayer" unique_id=359754476]
 unique_name_in_owner = true
+visible = false
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
@@ -135,6 +153,7 @@ visible = false
 
 [node name="MainMenu" type="Control" parent="CanvasLayer" unique_id=1314460650]
 unique_name_in_owner = true
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -706,56 +725,155 @@ theme_override_styles/hover = ExtResource("9_5ccw6")
 text = "Back"
 script = ExtResource("4_jsrd8")
 
-[node name="GameMode" type="VBoxContainer" parent="CanvasLayer" unique_id=1628714018]
+[node name="GameMode" type="Control" parent="CanvasLayer" unique_id=11665032]
 unique_name_in_owner = true
-visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Offline" type="TextureButton" parent="CanvasLayer/GameMode" unique_id=9350724]
+unique_name_in_owner = true
+layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -298.0
-offset_top = -69.00012
-offset_right = -173.0
-offset_bottom = 69.00012
+offset_left = -416.0
+offset_top = -275.0
+offset_right = -119.0
+offset_bottom = -46.0
 grow_horizontal = 0
 grow_vertical = 2
-theme_override_constants/separation = 50
-
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/GameMode" unique_id=373807778]
-layout_mode = 2
-theme_override_constants/separation = 25
-
-[node name="Offline" type="Button" parent="CanvasLayer/GameMode/VBoxContainer" unique_id=1089198857]
-unique_name_in_owner = true
-layout_mode = 2
-theme = ExtResource("2_1qvof")
-theme_override_styles/normal = ExtResource("7_e3ygf")
-theme_override_styles/pressed = ExtResource("8_cbyaf")
-theme_override_styles/hover = ExtResource("9_5ccw6")
-text = "Offline"
+focus_neighbor_left = NodePath("../Training")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../Local")
+texture_normal = ExtResource("35_ojfs8")
+ignore_texture_size = true
+stretch_mode = 5
 script = ExtResource("29_f6stn")
 
-[node name="Local" type="Button" parent="CanvasLayer/GameMode/VBoxContainer" unique_id=694065964]
+[node name="CursorAnchor" type="Marker2D" parent="CanvasLayer/GameMode/Offline" unique_id=196707443]
+position = Vector2(179.00003, 152.00002)
+rotation = -0.34906584
+scale = Vector2(1.5, 0.9)
+
+[node name="Local" type="TextureButton" parent="CanvasLayer/GameMode" unique_id=270407626]
 unique_name_in_owner = true
-layout_mode = 2
-theme = ExtResource("2_1qvof")
-theme_override_styles/normal = ExtResource("7_e3ygf")
-theme_override_styles/pressed = ExtResource("8_cbyaf")
-theme_override_styles/hover = ExtResource("9_5ccw6")
-text = "Local"
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -416.0
+offset_top = 35.0
+offset_right = -108.0
+offset_bottom = 199.0
+grow_horizontal = 0
+grow_vertical = 2
+focus_neighbor_left = NodePath("../Tutorial")
+focus_neighbor_top = NodePath("../Offline")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../Back")
+texture_normal = ExtResource("37_0o740")
+ignore_texture_size = true
+stretch_mode = 5
 script = ExtResource("29_34ae0")
+
+[node name="CursorAnchor" type="Marker2D" parent="CanvasLayer/GameMode/Local" unique_id=1269574947]
+position = Vector2(156, 72)
+rotation = 0.34906584
+scale = Vector2(1.3, 0.9)
+
+[node name="Training" type="TextureButton" parent="CanvasLayer/GameMode" unique_id=1595526131]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 92.0
+offset_top = -236.0
+offset_right = 385.0
+offset_bottom = -49.0
+grow_vertical = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath("../Offline")
+focus_neighbor_bottom = NodePath("../Tutorial")
+texture_normal = ExtResource("39_iy51k")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("40_5u7h1")
+
+[node name="CursorAnchor" type="Marker2D" parent="CanvasLayer/GameMode/Training" unique_id=247366141]
+position = Vector2(139, 98.00003)
+rotation = 3.4732053
+scale = Vector2(1.4, 0.8)
+
+[node name="Tutorial" type="TextureButton" parent="CanvasLayer/GameMode" unique_id=535863890]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 116.0
+offset_top = 33.0
+offset_right = 368.0
+offset_bottom = 206.0
+grow_vertical = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../Training")
+focus_neighbor_right = NodePath("../Local")
+focus_neighbor_bottom = NodePath("../Back")
+texture_normal = ExtResource("41_fy3w4")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("42_hpsvg")
+
+[node name="CursorAnchor" type="Marker2D" parent="CanvasLayer/GameMode/Tutorial" unique_id=1235748492]
+position = Vector2(114, 63)
+rotation = 2.909464
+scale = Vector2(1.2, 0.8)
 
 [node name="Back" type="Button" parent="CanvasLayer/GameMode" unique_id=416890271]
 unique_name_in_owner = true
-layout_mode = 2
-theme = ExtResource("2_1qvof")
-theme_override_styles/normal = ExtResource("7_e3ygf")
-theme_override_styles/pressed = ExtResource("8_cbyaf")
-theme_override_styles/hover = ExtResource("9_5ccw6")
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -101.0
+offset_top = -63.0
+offset_right = -16.0
+offset_bottom = -10.0
+grow_horizontal = 0
+grow_vertical = 0
+focus_neighbor_left = NodePath("../Tutorial")
+focus_neighbor_top = NodePath("../Local")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath(".")
+theme_override_fonts/font = ExtResource("43_iy51k")
+theme_override_font_sizes/font_size = 31
+theme_override_styles/normal = SubResource("StyleBoxEmpty_iy51k")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_5u7h1")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_fy3w4")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_hpsvg")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_88vab")
 text = "Back
 "
+flat = true
 script = ExtResource("30_f6stn")
+
+[node name="CursorAnchor" type="Marker2D" parent="CanvasLayer/GameMode/Back" unique_id=1708417312]
+position = Vector2(46, 32)
+rotation = 0.23212878
+scale = Vector2(0.35, 0.35)
 
 [node name="Sounds" type="Node2D" parent="." unique_id=1624105931]
 
@@ -778,6 +896,8 @@ bus = &"SFX"
 [connection signal="value_changed" from="CanvasLayer/Settings/Audio/GridContainer/Music" to="CanvasLayer/Settings/Video" method="_on_music_value_changed"]
 [connection signal="value_changed" from="CanvasLayer/Settings/Audio/GridContainer/SFX" to="CanvasLayer/Settings/Video" method="_on_sfx_value_changed"]
 [connection signal="pressed" from="CanvasLayer/Settings/Controls/Back" to="CanvasLayer/Settings/Controls/Back" method="_on_pressed"]
-[connection signal="pressed" from="CanvasLayer/GameMode/VBoxContainer/Offline" to="CanvasLayer/GameMode/VBoxContainer/Offline" method="_on_pressed"]
-[connection signal="pressed" from="CanvasLayer/GameMode/VBoxContainer/Local" to="CanvasLayer/GameMode/VBoxContainer/Local" method="_on_pressed"]
+[connection signal="pressed" from="CanvasLayer/GameMode/Offline" to="CanvasLayer/GameMode/Offline" method="_on_pressed"]
+[connection signal="pressed" from="CanvasLayer/GameMode/Local" to="CanvasLayer/GameMode/Local" method="_on_pressed"]
+[connection signal="pressed" from="CanvasLayer/GameMode/Training" to="CanvasLayer/GameMode/Training" method="_on_pressed"]
+[connection signal="pressed" from="CanvasLayer/GameMode/Tutorial" to="CanvasLayer/GameMode/Tutorial" method="_on_pressed"]
 [connection signal="pressed" from="CanvasLayer/GameMode/Back" to="CanvasLayer/GameMode/Back" method="_on_pressed"]

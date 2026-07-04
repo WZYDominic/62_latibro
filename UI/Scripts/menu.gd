@@ -129,5 +129,6 @@ func play_click_sound() -> void:
 	click.play()
 
 func _on_menu_focused(button: TextureButton) -> void:
+	hover.play()
 	var anchor: Marker2D = button.get_node("CursorAnchor")
 	cursor.move_to(anchor.global_transform)

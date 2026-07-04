@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://cvguxpntcsac2" path="res://UI/Images/GameTitle.png" id="4_g0u6x"]
 [ext_resource type="Script" uid="uid://b6ninueirc6pd" path="res://UI/Scripts/back.gd" id="4_jsrd8"]
 [ext_resource type="FontFile" uid="uid://doucxa74w161n" path="res://UI/Fonts/PixelOperator8.ttf" id="6_cvc1e"]
+[ext_resource type="PackedScene" uid="uid://dd1efhjm60k8r" path="res://UI/triangle_cursor.tscn" id="7_1pra0"]
 [ext_resource type="Script" uid="uid://mkoocg4u2jke" path="res://UI/Scripts/crt.gd" id="7_du7oo"]
 [ext_resource type="StyleBox" uid="uid://d2o4grngvmxei" path="res://UI/Buttons/Blue/blue_idle.tres" id="7_e3ygf"]
 [ext_resource type="Texture2D" uid="uid://cmoqhyrupva5a" path="res://UI/Images/FIGHT.png" id="7_g0u6x"]
@@ -128,6 +129,10 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("7_du7oo")
 
+[node name="TriangleCursor" parent="CanvasLayer" unique_id=899375973 instance=ExtResource("7_1pra0")]
+unique_name_in_owner = true
+visible = false
+
 [node name="MainMenu" type="Control" parent="CanvasLayer" unique_id=1314460650]
 unique_name_in_owner = true
 layout_mode = 3
@@ -153,10 +158,16 @@ offset_right = 5.151306
 offset_bottom = -23.75
 grow_horizontal = 0
 grow_vertical = 2
+focus_neighbor_bottom = NodePath("../Options")
 texture_normal = ExtResource("7_g0u6x")
 ignore_texture_size = true
 stretch_mode = 5
 script = ExtResource("1_wbdvm")
+
+[node name="CursorAnchor" type="Marker2D" parent="CanvasLayer/MainMenu/Play" unique_id=225683213]
+position = Vector2(239, 127)
+rotation = -0.23387411
+scale = Vector2(1.5, 1)
 
 [node name="Options" type="TextureButton" parent="CanvasLayer/MainMenu" unique_id=1917653800]
 unique_name_in_owner = true
@@ -172,10 +183,17 @@ offset_right = -126.0
 offset_bottom = 155.0
 grow_horizontal = 0
 grow_vertical = 2
+focus_neighbor_top = NodePath("../Play")
+focus_neighbor_bottom = NodePath("../Quit")
 texture_normal = ExtResource("10_uc20q")
 ignore_texture_size = true
 stretch_mode = 5
 script = ExtResource("1_158mb")
+
+[node name="CursorAnchor" type="Marker2D" parent="CanvasLayer/MainMenu/Options" unique_id=650669857]
+position = Vector2(102, 51)
+rotation = 0.34906584
+scale = Vector2(0.8, 0.8)
 
 [node name="Quit" type="TextureButton" parent="CanvasLayer/MainMenu" unique_id=1508032934]
 unique_name_in_owner = true
@@ -191,10 +209,16 @@ offset_right = -224.0
 offset_bottom = 215.0
 grow_horizontal = 0
 grow_vertical = 2
+focus_neighbor_top = NodePath("../Options")
 texture_normal = ExtResource("12_1pra0")
 ignore_texture_size = true
 stretch_mode = 5
 script = ExtResource("2_wwsa2")
+
+[node name="CursorAnchor" type="Marker2D" parent="CanvasLayer/MainMenu/Quit" unique_id=1304256071]
+position = Vector2(56, 46)
+rotation = 0.58119464
+scale = Vector2(0.7, 0.7)
 
 [node name="Settings" type="TabContainer" parent="CanvasLayer" unique_id=1161285]
 unique_name_in_owner = true

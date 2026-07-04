@@ -5,6 +5,8 @@ extends Node2D
 @onready var options: TextureButton = %Options
 @onready var quit: TextureButton = %Quit
 
+@onready var cursor: Node2D = %TriangleCursor
+
 @onready var click: AudioStreamPlayer2D = %Click
 @onready var hover: AudioStreamPlayer2D = %Hover
 
@@ -95,6 +97,12 @@ func handle_main_menu_animation():
 	options.disabled = false
 	quit.disabled = false
 	
+	cursor.global_position = screen_center
+	cursor.rotation = 0.0
+	cursor.scale = Vector2.ZERO
+	cursor.show()
+	play.grab_focus()
+	
 
 func connect_all_buttons(root_node: Node) -> void:
 	for child in root_node.get_children():
@@ -103,6 +111,8 @@ func connect_all_buttons(root_node: Node) -> void:
 				child.mouse_entered.connect(play_hover_sound)
 			if not child.pressed.is_connected(play_click_sound):
 				child.pressed.connect(play_click_sound)
+			if child.has_signal("menu_focused") and not child.menu_focused.is_connected(_on_menu_focused):
+				child.menu_focused.connect(_on_menu_focused)
 		if child.get_child_count() > 0:
 			connect_all_buttons(child)
 
@@ -111,3 +121,7 @@ func play_hover_sound() -> void:
 
 func play_click_sound() -> void:
 	click.play()
+
+func _on_menu_focused(button: TextureButton) -> void:
+	var anchor: Marker2D = button.get_node("CursorAnchor")
+	cursor.move_to(anchor.global_transform)

@@ -4,8 +4,13 @@ extends Button
 @onready var settings: TabContainer = %Settings
 @onready var game_title: TextureRect = %GameTitle
 
+@onready var options: TextureButton = %Options
+@onready var cursor: Node2D = %TriangleCursor
 
 func _on_pressed() -> void:
-	main_menu.show()
 	settings.hide()
+	main_menu.show()
 	game_title.show()
+	options.grab_focus()
+	cursor.show()
+	

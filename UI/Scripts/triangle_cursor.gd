@@ -2,6 +2,39 @@ extends Node2D
 
 var tween: Tween
 
+var idle_timer: Timer
+
+func _ready() -> void:
+	idle_timer = Timer.new()
+	idle_timer.wait_time = randf_range(2.0, 4.0)
+	idle_timer.one_shot = true
+	idle_timer.timeout.connect(_on_idle_timeout)
+	add_child(idle_timer)
+	idle_timer.start()
+
+func _on_idle_timeout() -> void:
+	if not (tween and tween.is_running()):
+		_play_twitch()
+	idle_timer.wait_time = randf_range(2.0, 4.0)
+	idle_timer.start()
+
+func _play_twitch() -> void:
+	var wobble := deg_to_rad(randf_range(5.0, 8.0)) * (1 if randi() % 2 == 0 else -1)
+	
+	var twitch_tween := create_tween()
+	twitch_tween.set_parallel(true)
+	twitch_tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	
+	# scale pulse
+	twitch_tween.tween_property(self, "scale", scale * 1.15, 0.06)
+	twitch_tween.chain().tween_property(self, "scale", scale * 0.95, 0.05)
+	twitch_tween.chain().tween_property(self, "scale", scale, 0.08)
+	
+	# rotation wobble, layered on top
+	twitch_tween.tween_property(self, "rotation", rotation + wobble, 0.06)
+	twitch_tween.chain().tween_property(self, "rotation", rotation - wobble * 0.5, 0.05)
+	twitch_tween.chain().tween_property(self, "rotation", rotation, 0.08)
+
 func move_to(target: Transform2D, duration := 0.12) -> void:
 	if tween:
 		tween.kill()

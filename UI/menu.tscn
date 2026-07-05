@@ -124,7 +124,6 @@ script = ExtResource("2_vso1l")
 
 [node name="GameTitle" type="TextureRect" parent="CanvasLayer" unique_id=359754476]
 unique_name_in_owner = true
-visible = false
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
@@ -153,7 +152,6 @@ visible = false
 
 [node name="MainMenu" type="Control" parent="CanvasLayer" unique_id=1314460650]
 unique_name_in_owner = true
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -727,6 +725,7 @@ script = ExtResource("4_jsrd8")
 
 [node name="GameMode" type="Control" parent="CanvasLayer" unique_id=11665032]
 unique_name_in_owner = true
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

@@ -955,6 +955,23 @@ _data = {
 radius = 9.0
 height = 36.0
 
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_uq2c2"]
+properties/0/path = NodePath(".:global_position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:direction")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath(".:damage_accumulate")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+properties/3/path = NodePath(".:velocity")
+properties/3/spawn = true
+properties/3/replication_mode = 1
+properties/4/path = NodePath(".:jumps_remain")
+properties/4/spawn = true
+properties/4/replication_mode = 1
+
 [node name="CrystalGuy" type="CharacterBody2D" unique_id=316962349]
 collision_layer = 4
 collision_mask = 3
@@ -1030,3 +1047,6 @@ unique_name_in_owner = true
 stream = ExtResource("21_uq2c2")
 volume_db = -3.152
 pitch_scale = 1.22
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=254398517]
+replication_config = SubResource("SceneReplicationConfig_uq2c2")

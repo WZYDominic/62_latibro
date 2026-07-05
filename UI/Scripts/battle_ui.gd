@@ -33,7 +33,13 @@ func _process(delta: float) -> void:
 	# 2. Continually update the player HUD values
 	update_hud()
 
+# Call function to pause/unpause the game for host/client
 func toggle_pause() -> void:
+	rpc_toggle_pause.rpc()
+
+# Pause/unpause the game for all host/client
+@rpc("any_peer", "call_local", "reliable")
+func rpc_toggle_pause() -> void:
 	var is_paused = get_tree().paused
 	get_tree().paused = !is_paused
 	if is_paused:
@@ -61,7 +67,13 @@ func _on_pause_button_pressed() -> void:
 	if TransitionManager.can_pause:
 		toggle_pause()
 
+# To sync the stock count and death of the player
 func _on_fighter_died(dead_player_id: int) -> void:
+	if multiplayer.is_server():
+		rpc_sync_stocks.rpc(dead_player_id)
+
+@rpc("authority", "call_local", "reliable")
+func rpc_sync_stocks(dead_player_id: int) -> void:
 	if dead_player_id == 1:
 		p1_stocks -= 1
 		update_stock_ui(p1_stock_container, p1_stocks)
@@ -84,6 +96,12 @@ func trigger_game_over(winner_id: int) -> void:
 	get_tree().paused = true # Freeze the game behind the menu
 	end_game_screen.declare_winner(winner_id)
 
+# Handling of disconnect
+func trigger_disconnect() -> void:
+	get_tree().paused = true
+	pause_menu.hide()
+	end_game_screen.declare_disconnect()
+
 func connect_all_buttons(root_node: Node) -> void:
 	for child in root_node.get_children():
 		if child is BaseButton:
@@ -98,4 +116,5 @@ func play_hover_sound() -> void:
 	hover.play()
 
 func play_click_sound() -> void:
-	click.play()
+	if is_inside_tree():
+		click.play()

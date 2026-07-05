@@ -128,6 +128,8 @@ var cancel_frames = false
 
 # Player ID
 @export var player_id = 1
+# Default moveset id for multiplayer
+var local_input_id: String = "1"
 
 # Player References
 @onready var sprite: Sprite2D = $Sprite2D
@@ -159,10 +161,17 @@ signal player_died(id: int)
 #endregion
 
 func _ready():
+	# To setup which input map is used
+	# For online use the primary "1" inputs
+	if multiplayer.multiplayer_peer != null and not multiplayer.multiplayer_peer is OfflineMultiplayerPeer:
+		local_input_id = "1"
+	else:
+		local_input_id = str(player_id)
+	
 	# Populate Actions that should be Buffered Dyanmically from Input Map
 	var action_prefixes = ["jump_", "dash_", "lightAttack_","heavyAttack_"]
 	for prefix in action_prefixes:
-		buffered_actions.append(prefix + str(player_id))
+		buffered_actions.append(prefix + str(local_input_id))
 	
 	# Popuplate attacks array
 	for attack in attacks:
@@ -204,12 +213,43 @@ func _ready():
 
 # MAIN LOOP
 func _physics_process(delta: float) -> void:
+	# Stop the script if network has disconnected
+	if not multiplayer.has_multiplayer_peer() or multiplayer.multiplayer_peer.get_connection_status() == MultiplayerPeer.CONNECTION_DISCONNECTED:
+		return
+	
 	# =============== Priority =================
 	# Record Inputs into Buffer
-	for action in buffered_actions:
-		if Input.is_action_just_pressed(action):
-			input_buffer[action] = BUFFER_TIME
-	
+	if is_multiplayer_authority(): # Check if this script owns the character
+		for action in buffered_actions:
+			if Input.is_action_just_pressed(action):
+				input_buffer[action] = BUFFER_TIME
+		
+		# === Global Function Handlers, Gating which State can call them if needed ===
+		# Updates Input Direction
+		if current_state not in [State.DASH, State.ATTACK, State.STUN, State.PARRY]:
+			update_direction()
+		if current_state not in [State.DASH, State.ATTACK, State.PARRY]:
+			update_vertical_direction()
+		
+		# Drop Through Platforms & Resets Platform-Drop Timers
+		if current_state not in [State.DASH, State.ATTACK, State.STUN, State.WALLSLIDE, State.PARRY, State.RESPAWN]:
+			_drop_through_platform(delta)
+		else:
+			if platform_collision_disabled:
+				set_collision_mask_value(PLATFORM_LAYER, true)
+				platform_collision_disabled = false
+			drop_hold_timer = 0.0
+			drop_grace_timer = 0.0
+		#if Input.is_action_just_pressed("down_" + str(player_id)):
+			#_drop_through_platform(delta)
+	else:
+		if current_state in [State.DASH, State.ATTACK, State.STUN, State.WALLSLIDE, State.PARRY, State.RESPAWN]:
+			if platform_collision_disabled:
+				set_collision_mask_value(PLATFORM_LAYER, true)
+				platform_collision_disabled = false
+			drop_hold_timer = 0.0
+			drop_grace_timer = 0.0
+		
 	# Hitlag Freeze - Skips all processing
 	if is_in_hitlag:
 		hitlag_timer -= delta
@@ -250,46 +290,45 @@ func _physics_process(delta: float) -> void:
 		State.RESPAWN: state_respawn(delta)
 	# ==========================================
 	
-	# === Global Function Handlers, Gating which State can call them if needed ===
-	# Updates Input Direction
-	if current_state not in [State.DASH, State.ATTACK, State.STUN, State.PARRY]:
-		update_direction()
-	if current_state not in [State.DASH, State.ATTACK, State.PARRY]:
-		update_vertical_direction()
-	
-	# Handle X-Axis Movement with Friction, Air Resistance & Acceleration
-	if current_state not in [State.DASH, State.ATTACK, State.STUN, State.PARRY, State.RESPAWN]:
-		handle_x_movement(delta)
-	
-	# Handle Y-Axis Movement / Gravity
-	if current_state not in [State.IDLE, State.RUN, State.DASH, State.ATTACK, State.WALLSLIDE, State.RESPAWN]:
-		handle_y_movement(delta)
+	if is_multiplayer_authority(): # Check if the script owns the character
+		# Handle X-Axis Movement with Friction, Air Resistance & Acceleration
+		if current_state not in [State.DASH, State.ATTACK, State.STUN, State.PARRY, State.RESPAWN]:
+			handle_x_movement(delta)
+		
+		# Handle Y-Axis Movement / Gravity
+		if current_state not in [State.DASH, State.ATTACK, State.WALLSLIDE, State.RESPAWN]:
+			handle_y_movement(delta)
 	
 	# Flip Sprites based on Direction
 	if current_state not in [State.DASH, State.ATTACK, State.STUN, State.WALLSLIDE, State.PARRY, State.RESPAWN]:
 		toggle_flip_sprite()
-
-	# Drop Through Platforms & Resets Platform-Drop Timers
-	if current_state not in [State.DASH, State.ATTACK, State.STUN, State.WALLSLIDE, State.PARRY, State.RESPAWN]:
-		_drop_through_platform(delta)
-	else:
-		if platform_collision_disabled:
-			set_collision_mask_value(PLATFORM_LAYER, true)
-			platform_collision_disabled = false
-		drop_hold_timer = 0.0
-		drop_grace_timer = 0.0
-	#if Input.is_action_just_pressed("down_" + str(player_id)):
-		#_drop_through_platform(delta)
-
+	
 	move_and_slide()
+
 
 # Changing States
 func change_state(new_state):
+	# RPC used to transfer the action to the other computer
+	if is_multiplayer_authority():
+		var attack_id = ""
+		if new_state == State.ATTACK and current_damage != null:
+			attack_id = current_damage.attack_id
+		rpc_sync_state.rpc(new_state, attack_id)
+	_execute_state_change(new_state)
+
+# To receive the action transmitted
+@rpc("authority", "call_remote", "reliable")
+func rpc_sync_state(new_state: int, attack_id: String) -> void:
+	if new_state == State.ATTACK and attack_id != "":
+		current_damage = attack_lookup[attack_id]
+	_execute_state_change(new_state)
+
+func _execute_state_change(new_state: int) -> void:
+	if current_state == new_state:
+		return
 	exit_state(current_state)
 	previous_state = current_state
 	current_state = new_state
-	#print("Player " + str(player_id) + " Previous State: " + State.keys()[previous_state])
-	#print("Player " + str(player_id) + " Current State: " + State.keys()[current_state])
 	enter_state(current_state)
 
 # Upon Leaving States
@@ -477,7 +516,7 @@ func state_jump(delta):
 		#return
 
 	# Fast Fall
-	if Input.is_action_just_pressed("down_" + str(player_id)):
+	if Input.is_action_just_pressed("down_" + str(local_input_id)):
 		velocity.y = 0.0
 		change_state(State.FALL)
 		return
@@ -509,7 +548,7 @@ func state_fall(delta):
 		#return
 
 	# Fast Fall
-	if Input.is_action_pressed("down_" + str(player_id)):
+	if Input.is_action_pressed("down_" + str(local_input_id)):
 		velocity += get_gravity() * delta * (FAST_FALL_MULTIPLIER - 1)
 		curr_max_fall_speed = MAX_FAST_FALL_SPEED
 		if !is_fast_falling:
@@ -545,7 +584,7 @@ func state_dash(delta):
 		#change_state(State.JUMP)
 		#return
 	
-	if Input.is_action_just_pressed("down_" + str(player_id)):
+	if Input.is_action_just_pressed("down_" + str(local_input_id)):
 		velocity.y = 0.0
 		change_state(State.FALL)
 		return
@@ -577,6 +616,9 @@ func state_dash(delta):
 		return
 
 func state_attack(delta):
+	if current_damage == null:
+		return
+	
 	# Cancel out of Attacks if Attacks Hit
 	if can_cancel and cancel_frames:
 		if input_attack(): return true
@@ -588,29 +630,30 @@ func state_attack(delta):
 	
 	# canceling of heavy down air when landing
 	if is_on_floor():
-		if current_damage.attack_id == "heavyDownAir":
+		if current_damage != null and current_damage.attack_id == "heavyDownAir":
 			update_direction()
 			change_state(State.IDLE if direction == 0 else State.RUN)
 			#return
 	
 	var progress = animation_player.current_animation_position / animation_player.current_animation_length
 	
-	# Y-Movement
-	if current_damage.move_y:
-		velocity.y = -1 * ATTACK_MOVEMENT_MULTIPLIER * current_damage.move_y.sample(progress)
-	else:
-		handle_y_movement(delta)
-	
-	# X-Movement
-	if current_damage.move_x:
-		if !current_damage.lock_movement:
-			update_direction()
-			if direction != 0: attack_facing = sign(direction)
-		velocity.x = attack_facing * ATTACK_MOVEMENT_MULTIPLIER * current_damage.move_x.sample(progress)
-	else:
-		if !current_damage.lock_movement:
-			update_direction()
-		handle_x_movement(delta)
+	if is_multiplayer_authority():
+		# Y-Movement
+		if current_damage.move_y:
+			velocity.y = -1 * ATTACK_MOVEMENT_MULTIPLIER * current_damage.move_y.sample(progress)
+		else:
+			handle_y_movement(delta)
+		
+		# X-Movement
+		if current_damage.move_x:
+			if !current_damage.lock_movement:
+				update_direction()
+				if direction != 0: attack_facing = sign(direction)
+			velocity.x = attack_facing * ATTACK_MOVEMENT_MULTIPLIER * current_damage.move_x.sample(progress)
+		else:
+			if !current_damage.lock_movement:
+				update_direction()
+			handle_x_movement(delta)
 
 func state_stun(delta):
 	stun_timer -= delta
@@ -839,14 +882,14 @@ func get_parried(parrier_x: float):
 
 # HELPERS
 func is_buffered(action_prefix: String) -> bool:
-	var action = action_prefix + str(player_id)
+	var action = action_prefix + str(local_input_id)
 	return input_buffer.has(action) and input_buffer[action] > 0
 
 func consume_buffer(action_prefix: String):
-	input_buffer.erase(action_prefix + str(player_id)) 
+	input_buffer.erase(action_prefix + str(local_input_id)) 
 
 func _drop_through_platform(delta: float) -> void:
-	var down_pressed = Input.is_action_pressed("down_" + str(player_id))
+	var down_pressed = Input.is_action_pressed("down_" + str(local_input_id))
 	
 	if down_pressed:
 		drop_hold_timer += delta
@@ -892,14 +935,14 @@ func toggle_flip_sprite_wall():
 
 func update_direction():
 	direction = Input.get_axis(
-		"left_" + str(player_id),
-		"right_" + str(player_id)
+		"left_" + str(local_input_id),
+		"right_" + str(local_input_id)
 	)
 
 func update_vertical_direction():
 	vertical_direction = Input.get_axis(
-		"jump_" + str(player_id),
-		"down_" + str(player_id)
+		"jump_" + str(local_input_id),
+		"down_" + str(local_input_id)
 	)
 
 func handle_x_movement(delta):

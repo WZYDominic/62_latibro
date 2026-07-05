@@ -81,7 +81,7 @@ func input_attack():
 	return false
 
 func state_attack(delta):
-	if current_damage and current_damage.attack_id == "heavyDownAir":
+	if current_damage != null and current_damage.attack_id == "heavyDownAir":
 		if jumps_remain > 0 and input_jump():
 			return
 	super.state_attack(delta)
@@ -105,11 +105,11 @@ func toggle_flip_sprite():
 		if projectile_spawn:
 			projectile_spawn.position.x = -abs(projectile_spawn.position.x)
 
-func update_direction():
-	direction = Input.get_axis(
-		"left_" + str(player_id),
-		"right_" + str(player_id)
-	)
+#func update_direction():
+	#direction = Input.get_axis(
+		#"left_" + str(player_id),
+		#"right_" + str(player_id)
+	#)
 
 # projectile spawn func
 func spawn_projectile(spawn_trap: bool):

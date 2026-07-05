@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://7x74lnxd2hlw"]
 
-[ext_resource type="Script" uid="uid://wlmi60ece61l" path="res://UI/Scripts/character_selection.gd" id="1_wr038"]
+[ext_resource type="Script" uid="uid://b0ckwwhlm0c7" path="res://Multiplayer/Lobby&Selections/Scripts/character_selection_multi.gd" id="1_fldhl"]
 [ext_resource type="FontFile" uid="uid://drlwx6tttn50y" path="res://UI/Fonts/PixelOperator8-Bold.ttf" id="2_7hemh"]
 [ext_resource type="StyleBox" uid="uid://d2o4grngvmxei" path="res://UI/Buttons/Blue/blue_idle.tres" id="3_myc5b"]
 [ext_resource type="StyleBox" uid="uid://brv4v2loqjukr" path="res://UI/Buttons/Blue/blue_pressed.tres" id="4_resog"]
@@ -17,7 +17,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_wr038")
+script = ExtResource("1_fldhl")
 
 [node name="BlurOverlay" type="ColorRect" parent="." unique_id=1765324895]
 unique_name_in_owner = true
@@ -134,6 +134,8 @@ horizontal_alignment = 1
 [node name="MetalGirl" type="TextureButton" parent="VBoxContainer/player" unique_id=718764048]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 texture_normal = ExtResource("6_688di")
 texture_hover = ExtResource("6_688di")
 stretch_mode = 5
@@ -142,8 +144,8 @@ stretch_mode = 5
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.33709982
-anchor_right = 0.33521658
+anchor_left = -0.8522835
+anchor_right = -0.8522835
 offset_left = 53.5
 offset_top = 2.5
 offset_right = 119.5
@@ -156,6 +158,8 @@ metadata/_edit_use_anchors_ = true
 [node name="CrystalGuy" type="TextureButton" parent="VBoxContainer/player" unique_id=1075778783]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 texture_normal = ExtResource("7_0mtuy")
 texture_hover = ExtResource("7_0mtuy")
 stretch_mode = 5
@@ -164,8 +168,8 @@ stretch_mode = 5
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.438
-anchor_right = 0.43611667
+anchor_left = -0.017008334
+anchor_right = -0.017008305
 offset_left = -0.07800293
 offset_top = -0.5
 offset_right = 65.92204

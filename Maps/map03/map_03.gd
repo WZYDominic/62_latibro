@@ -35,7 +35,10 @@ func _ready() -> void:
 	
 	# To check if can start the countdown for match start
 	if multiplayer.multiplayer_peer != null and not multiplayer.multiplayer_peer is OfflineMultiplayerPeer:
-		rpc_tell_host_ready.rpc_id(1)
+		if multiplayer.is_server():
+			rpc_tell_host_ready()
+		else:
+			rpc_tell_host_ready.rpc_id(1)
 	else:
 		_run_countdown_clock()
 	
@@ -89,7 +92,7 @@ func start_match_sequence() -> void:
 		_run_countdown_clock()
 
 # Function to check if all players joined is ready
-@rpc("any_peer", "call_local", "reliable")
+@rpc("any_peer", "reliable")
 func rpc_tell_host_ready() -> void:
 	if multiplayer.is_server():
 		players_ready_count += 1

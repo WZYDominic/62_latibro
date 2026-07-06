@@ -17,10 +17,6 @@ var p2_fighter: PackedScene
 var MGScene: String = "res://Fighters/MetalGirl/metal_girl.tscn"
 var CGScene: String = "res://Fighters/CrystalGuy/crystal_guy.tscn"
 
-#@onready var p1MGhighlight: ReferenceRect = $VBoxContainer/HBoxContainer/p1/p1MetalGirl/Highlight
-#@onready var p1CGhighlight: ReferenceRect = $VBoxContainer/HBoxContainer/p1/p1CrystalGuy/Highlight
-#@onready var p2MGhighlight: ReferenceRect = $VBoxContainer/HBoxContainer/p2/p2MetalGirl/Highlight
-#@onready var p2CGhighlight: ReferenceRect = $VBoxContainer/HBoxContainer/p2/p2CrystalGuy/Highlight
 @onready var MGbutton: TextureButton = %MetalGirl
 @onready var CGbutton: TextureButton = %CrystalGuy
 @onready var MGhighlight: ReferenceRect = %MGHighlight
@@ -164,39 +160,11 @@ func rpc_server_fight() -> void:
 	actual_map_instance.p2_incoming_fighter = p2_fighter
 	
 	TransitionManager.squares_to_instance(actual_map_instance)
-	
-	#if match_start == true:
-		#return
-	#
-	#if not p1_fighter or not p2_fighter or not chosen_map_scene:
-		#push_warning("Cannot start. Missing fighter/map.")
-		#return
-	#
-	#var actual_map_instance = chosen_map_scene.instantiate()
-	#
-	#actual_map_instance.p1_incoming_fighter = p1_fighter
-	#actual_map_instance.p2_incoming_fighter = p2_fighter
-	#
-	#TransitionManager.squares_to_instance(actual_map_instance)
-	
-	#get_tree().root.add_child(actual_map_instance)
-	#
-	#get_tree().current_scene = actual_map_instance
-	#
-	#self.queue_free()
 
 func _on_back_pressed() -> void:
 	if multiplayer.is_server():
 		rpc_go_back.rpc()
-	#TransitionManager.fade_to_file(map_select_scene)
-	#var map_scene = load(map_select_scene)
-	#var map_scene_instance = map_scene.instantiate()
-	#if has_node("BackgroundGenerator"):
-		#var background = $BackgroundGenerator
-		#remove_child(background)
-		#map_scene_instance.add_child(background)
-		#map_scene_instance.move_child(background, 0)
-	#TransitionManager.fade_to_instance(map_scene_instance)
+
 
 @rpc("call_local", "reliable")
 func rpc_go_back() -> void:

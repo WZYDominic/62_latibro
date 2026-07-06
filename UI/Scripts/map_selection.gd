@@ -28,6 +28,9 @@ func _ready() -> void:
 	update_map_label()
 	#apply_blur()
 	
+	if multiplayer.multiplayer_peer != null and not multiplayer.multiplayer_peer is OfflineMultiplayerPeer:
+		multiplayer.server_disconnected.connect(_on_server_disconnected)
+	
 	if multiplayer.multiplayer_peer != null and multiplayer.get_peers().size() > 0:
 		if multiplayer.is_server():
 			_setup_as_host()
@@ -57,31 +60,23 @@ func _setup_as_client() -> void:
 			if child is BaseButton:
 				child.disabled = true
 
-
-
-#func map_selected(map_path: String, thumb_texture: Texture2D, map_name: String) -> void:
-	#var character_select_resource = load(character_select_scene)
-	#var char_select_instance = character_select_resource.instantiate()
-	#
-	#char_select_instance.chosen_map_scene = load(map_path)
-	#char_select_instance.passed_background = passed_background
-	#char_select_instance.passed_map_thumbnail = thumb_texture
-	#char_select_instance.passed_map_name = map_name
-	#
-	#if has_node("BackgroundGenerator"):
-		#var background = $BackgroundGenerator
-		#remove_child(background)
-		#char_select_instance.add_child(background)
-		#char_select_instance.move_child(background, 0)
-	#
-	#TransitionManager.fade_to_instance(char_select_instance)
+func _on_server_disconnected() -> void:
+	carousel.hide()
+	map_name.hide()
 	
-	#get_tree().root.add_child(char_select_instance)
-	#
-	#get_tree().current_scene = char_select_instance
-	#self.queue_free()
+	waiting_label.text = "Host has disconnected"
+	waiting_label.show()
+	
+	back_button.show()
 
 func _on_back_button_pressed() -> void:
+	if multiplayer.multiplayer_peer:
+		multiplayer.multiplayer_peer.close()
+		multiplayer.multiplayer_peer = null
+	
+	if NetworkManager.has_method("reset_network_state"):
+		NetworkManager.reset_network_state()
+	
 	TransitionManager.fade_to_file(main_menu_scene)
 
 func _on_left_button_pressed() -> void:

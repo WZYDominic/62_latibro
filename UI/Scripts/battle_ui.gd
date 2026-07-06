@@ -17,6 +17,8 @@ var p2_stocks: int = 3
 @onready var click: AudioStreamPlayer2D = %Click
 @onready var hover: AudioStreamPlayer2D = %Hover
 
+@onready var pause_button: Button = $PauseButton
+
 func _ready() -> void:
 	connect_all_buttons(self)
 	pause_menu.hide()
@@ -33,13 +35,27 @@ func _process(delta: float) -> void:
 	# 2. Continually update the player HUD values
 	update_hud()
 
+# Call function to pause/unpause the game for host/client
 func toggle_pause() -> void:
+	if not TransitionManager.can_pause:
+		return
+	
+	if multiplayer.multiplayer_peer!= null and not multiplayer.multiplayer_peer is OfflineMultiplayerPeer:
+		rpc_toggle_pause.rpc()
+	else:
+		rpc_toggle_pause()
+
+# Pause/unpause the game for all host/client
+@rpc("any_peer", "call_local", "reliable")
+func rpc_toggle_pause() -> void:
 	var is_paused = get_tree().paused
 	get_tree().paused = !is_paused
 	if is_paused:
 		pause_menu.hide()
+		pause_button.show()
 	else:
 		pause_menu.show()
+		pause_button.hide()
 
 func update_hud() -> void:
 	var players = get_tree().get_nodes_in_group("Players")
@@ -61,7 +77,19 @@ func _on_pause_button_pressed() -> void:
 	if TransitionManager.can_pause:
 		toggle_pause()
 
+# To sync the stock count and death of the player
 func _on_fighter_died(dead_player_id: int) -> void:
+	var is_online = multiplayer.multiplayer_peer != null and not multiplayer.multiplayer_peer is OfflineMultiplayerPeer
+	#if multiplayer.is_server():
+		#rpc_sync_stocks.rpc(dead_player_id)
+	if is_online:
+		if multiplayer.is_server():
+			rpc_sync_stocks.rpc(dead_player_id)
+	else:
+		rpc_sync_stocks(dead_player_id)
+
+@rpc("authority", "call_local", "reliable")
+func rpc_sync_stocks(dead_player_id: int) -> void:
 	if dead_player_id == 1:
 		p1_stocks -= 1
 		update_stock_ui(p1_stock_container, p1_stocks)
@@ -82,7 +110,17 @@ func update_stock_ui(container: HBoxContainer, stocks_left: int):
 
 func trigger_game_over(winner_id: int) -> void:
 	get_tree().paused = true # Freeze the game behind the menu
+	pause_button.hide()
 	end_game_screen.declare_winner(winner_id)
+
+# Handling of disconnect
+func trigger_disconnect() -> void:
+	get_tree().paused = false #true
+	if pause_menu: pause_menu.hide()
+	pause_button.hide()
+	if end_game_screen:
+		end_game_screen.show()
+		end_game_screen.declare_disconnect()
 
 func connect_all_buttons(root_node: Node) -> void:
 	for child in root_node.get_children():
@@ -98,4 +136,5 @@ func play_hover_sound() -> void:
 	hover.play()
 
 func play_click_sound() -> void:
-	click.play()
+	if is_inside_tree():
+		click.play()

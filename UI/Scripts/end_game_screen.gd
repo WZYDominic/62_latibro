@@ -12,6 +12,14 @@ func declare_winner(winning_player_id: int):
 	self.show()
 	winner_text.text = "PLAYER " + str(winning_player_id) + " WINS"
 
+func declare_disconnect() -> void:
+	self.show()
+	winner_text.text = "OPPONENT DISCONNECTED"
+
 func _on_exit_pressed():
 	get_tree().paused = false
+	
+	if NetworkManager.has_method("reset_network_state"):
+		NetworkManager.reset_network_state()
+	
 	get_tree().change_scene_to_file(main_menu_scene)

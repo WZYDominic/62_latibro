@@ -19,8 +19,6 @@ var p2_fighter: PackedScene
 @onready var p2MGhighlight: ReferenceRect = $VBoxContainer/HBoxContainer/p2/p2MetalGirl/Highlight
 @onready var p2CGhighlight: ReferenceRect = $VBoxContainer/HBoxContainer/p2/p2CrystalGuy/Highlight
 
-
-
 @onready var click: AudioStreamPlayer2D = %Click
 @onready var hover: AudioStreamPlayer2D = %Hover
 

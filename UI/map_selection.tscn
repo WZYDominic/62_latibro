@@ -13,6 +13,7 @@
 [ext_resource type="AudioStream" uid="uid://bt467h62o36r1" path="res://Assets/Sounds/sfx/button/button_fx_verse_011_cc0_avr.wav" id="7_q6qa7"]
 [ext_resource type="Texture2D" uid="uid://qqivxh4ijnqw" path="res://Maps/map01/map01Picture.png" id="10_imoku"]
 [ext_resource type="Texture2D" uid="uid://dbgc1w8lnbgiu" path="res://Maps/practiceMap/practiceMapPicture.png" id="11_o5ujq"]
+[ext_resource type="Theme" uid="uid://c6dmvka1fx8a8" path="res://UI/Fonts/normal_text.tres" id="12_o5ujq"]
 
 [node name="MapSelection" type="Control" unique_id=106705575]
 layout_mode = 3
@@ -64,6 +65,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="BackButton" type="Button" parent="." unique_id=516103163]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -97,6 +99,7 @@ theme_override_constants/separation = 147
 alignment = 1
 
 [node name="LeftButton" type="Button" parent="HBoxContainer" unique_id=2119294477]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -108,6 +111,7 @@ theme_override_styles/hover = ExtResource("6_cyhdi")
 text = "<"
 
 [node name="RightButton" type="Button" parent="HBoxContainer" unique_id=720783852]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -216,6 +220,23 @@ mouse_filter = 2
 texture_normal = ExtResource("11_o5ujq")
 ignore_texture_size = true
 stretch_mode = 5
+
+[node name="WaitingLabel" type="Label" parent="." unique_id=331566703]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -179.0
+offset_top = -180.5
+offset_right = 179.0
+offset_bottom = -157.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("12_o5ujq")
+text = "Host is choosing map..."
 
 [node name="Sounds" type="Node2D" parent="." unique_id=265817407]
 

@@ -110,26 +110,34 @@ func rpc_rotate_right() -> void:
 func _on_space_map_pressed() -> void:
 	#var space_texture = $CarouselContainer/Control/SpaceMap.texture_normal
 	#map_selected("res://Maps/map01/map_01.tscn", space_texture, "Space")
-	if multiplayer.is_server():
+	if multiplayer.multiplayer_peer != null and not multiplayer.multiplayer_peer is OfflineMultiplayerPeer:
 		rpc_load_map.rpc(0)
+	else:
+		rpc_load_map(0)
 
 func _on_clouds_pressed() -> void:
 	#var clouds_texture = $CarouselContainer/Control/CloudsMap.texture_normal
 	#map_selected("res://Maps/map02/map_02.tscn", clouds_texture, "Clouds")
-	if multiplayer.is_server():
+	if multiplayer.multiplayer_peer != null and not multiplayer.multiplayer_peer is OfflineMultiplayerPeer:
 		rpc_load_map.rpc(1)
+	else:
+		rpc_load_map(1)
 
 func _on_practice_map_pressed() -> void:
 	#var prac_texture = $CarouselContainer/Control/PracticeMap.texture_normal
 	#map_selected("res://Maps/practiceMap/test_scene.tscn", prac_texture, "Practice Arena")
-	if multiplayer.is_server():
+	if multiplayer.multiplayer_peer != null and not multiplayer.multiplayer_peer is OfflineMultiplayerPeer:
 		rpc_load_map.rpc(2)
+	else:
+		rpc_load_map(2)
 
 func _on_forest_map_pressed() -> void:
 	#var for_texture = $CarouselContainer/Control/ForestMap.texture_normal
 	#map_selected("res://Maps/map03/map_03.tscn", for_texture, "Forest")
-	if multiplayer.is_server():
+	if multiplayer.multiplayer_peer != null and not multiplayer.multiplayer_peer is OfflineMultiplayerPeer:
 		rpc_load_map.rpc(3)
+	else:
+		rpc_load_map(3)
 
 @rpc("call_local", "reliable")
 func rpc_load_map(map_id: int) -> void:

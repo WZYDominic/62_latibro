@@ -43,7 +43,7 @@ func _ready() -> void:
 
 func spawn_fighter() -> void:
 	# To obtain the network id of the host/client
-	var client_id = 2
+	var client_id = 1
 	if multiplayer.multiplayer_peer != null and not multiplayer.multiplayer_peer is OfflineMultiplayerPeer:
 		if multiplayer.is_server():
 			var peers = multiplayer.get_peers()

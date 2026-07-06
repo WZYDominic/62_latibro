@@ -214,12 +214,13 @@ func _ready():
 # MAIN LOOP
 func _physics_process(delta: float) -> void:
 	# Stop the script if network has disconnected
-	if not multiplayer.has_multiplayer_peer() or multiplayer.multiplayer_peer.get_connection_status() == MultiplayerPeer.CONNECTION_DISCONNECTED:
-		return
+	if multiplayer.multiplayer_peer != null and not multiplayer.multiplayer_peer is OfflineMultiplayerPeer:
+		if multiplayer.multiplayer_peer.get_connection_status() == MultiplayerPeer.CONNECTION_DISCONNECTED:
+			return
 	
 	# =============== Priority =================
 	# Record Inputs into Buffer
-	if is_multiplayer_authority(): # Check if this script owns the character
+	if is_local_authority(): # Check if this script owns the character
 		for action in buffered_actions:
 			if Input.is_action_just_pressed(action):
 				input_buffer[action] = BUFFER_TIME
@@ -290,14 +291,14 @@ func _physics_process(delta: float) -> void:
 		State.RESPAWN: state_respawn(delta)
 	# ==========================================
 	
-	if is_multiplayer_authority(): # Check if the script owns the character
-		# Handle X-Axis Movement with Friction, Air Resistance & Acceleration
-		if current_state not in [State.DASH, State.ATTACK, State.STUN, State.PARRY, State.RESPAWN]:
-			handle_x_movement(delta)
-		
-		# Handle Y-Axis Movement / Gravity
-		if current_state not in [State.DASH, State.ATTACK, State.WALLSLIDE, State.RESPAWN]:
-			handle_y_movement(delta)
+
+	# Handle X-Axis Movement with Friction, Air Resistance & Acceleration
+	if current_state not in [State.DASH, State.ATTACK, State.STUN, State.PARRY, State.RESPAWN]:
+		handle_x_movement(delta)
+	
+	# Handle Y-Axis Movement / Gravity
+	if current_state not in [State.DASH, State.ATTACK, State.WALLSLIDE, State.RESPAWN]:
+		handle_y_movement(delta)
 	
 	# Flip Sprites based on Direction
 	if current_state not in [State.DASH, State.ATTACK, State.STUN, State.WALLSLIDE, State.PARRY, State.RESPAWN]:
@@ -309,11 +310,12 @@ func _physics_process(delta: float) -> void:
 # Changing States
 func change_state(new_state):
 	# RPC used to transfer the action to the other computer
-	if is_multiplayer_authority():
+	if is_local_authority():
 		var attack_id = ""
 		if new_state == State.ATTACK and current_damage != null:
 			attack_id = current_damage.attack_id
-		rpc_sync_state.rpc(new_state, attack_id)
+		if multiplayer.multiplayer_peer != null and not multiplayer.multiplayer_peer is OfflineMultiplayerPeer:
+			rpc_sync_state.rpc(new_state, attack_id)
 	_execute_state_change(new_state)
 
 # To receive the action transmitted
@@ -637,23 +639,23 @@ func state_attack(delta):
 	
 	var progress = animation_player.current_animation_position / animation_player.current_animation_length
 	
-	if is_multiplayer_authority():
-		# Y-Movement
-		if current_damage.move_y:
-			velocity.y = -1 * ATTACK_MOVEMENT_MULTIPLIER * current_damage.move_y.sample(progress)
-		else:
-			handle_y_movement(delta)
-		
-		# X-Movement
-		if current_damage.move_x:
-			if !current_damage.lock_movement:
-				update_direction()
-				if direction != 0: attack_facing = sign(direction)
-			velocity.x = attack_facing * ATTACK_MOVEMENT_MULTIPLIER * current_damage.move_x.sample(progress)
-		else:
-			if !current_damage.lock_movement:
-				update_direction()
-			handle_x_movement(delta)
+	# if is_multiplayer_authority():
+	# Y-Movement
+	if current_damage.move_y:
+		velocity.y = -1 * ATTACK_MOVEMENT_MULTIPLIER * current_damage.move_y.sample(progress)
+	else:
+		handle_y_movement(delta)
+	
+	# X-Movement
+	if current_damage.move_x:
+		if !current_damage.lock_movement:
+			update_direction()
+			if direction != 0: attack_facing = sign(direction)
+		velocity.x = attack_facing * ATTACK_MOVEMENT_MULTIPLIER * current_damage.move_x.sample(progress)
+	else:
+		if !current_damage.lock_movement:
+			update_direction()
+		handle_x_movement(delta)
 
 func state_stun(delta):
 	stun_timer -= delta
@@ -934,6 +936,8 @@ func toggle_flip_sprite_wall():
 		hitbox.scale.x = 1
 
 func update_direction():
+	if not is_local_authority(): return
+	
 	direction = Input.get_axis(
 		"left_" + str(local_input_id),
 		"right_" + str(local_input_id)
@@ -1078,3 +1082,9 @@ func die():
 	#velocity = Vector2.ZERO
 	#hitbox.monitoring = false
 	#hitbox.visible = false
+
+
+func is_local_authority() -> bool:
+	if not multiplayer.has_multiplayer_peer() or multiplayer.multiplayer_peer is OfflineMultiplayerPeer:
+		return true
+	return is_multiplayer_authority()

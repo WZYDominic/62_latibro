@@ -115,10 +115,12 @@ func trigger_game_over(winner_id: int) -> void:
 
 # Handling of disconnect
 func trigger_disconnect() -> void:
-	get_tree().paused = true
-	pause_menu.hide()
+	get_tree().paused = false #true
+	if pause_menu: pause_menu.hide()
 	pause_button.hide()
-	end_game_screen.declare_disconnect()
+	if end_game_screen:
+		end_game_screen.show()
+		end_game_screen.declare_disconnect()
 
 func connect_all_buttons(root_node: Node) -> void:
 	for child in root_node.get_children():

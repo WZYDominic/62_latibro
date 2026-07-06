@@ -156,5 +156,9 @@ func _on_server_disconnected() -> void:
 	_handle_network_failure()
 
 func _handle_network_failure() -> void:
+	get_tree().paused = false
+	
+	TransitionManager.can_pause = true
+	
 	if is_instance_valid(gui):
 		gui.trigger_disconnect()

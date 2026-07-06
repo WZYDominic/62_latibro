@@ -38,6 +38,7 @@ func _ready() -> void:
 		rpc_tell_host_ready.rpc_id(1)
 	else:
 		_run_countdown_clock()
+	
 	#start_match_sequence()
 
 func spawn_fighter() -> void:
@@ -110,16 +111,28 @@ func _run_countdown_clock():
 	# Small timer to wait for all the connections to be established
 	await get_tree().create_timer(0.5).timeout
 	
-	rpc_update_countdown.rpc("3")
-	await get_tree().create_timer(1.0).timeout
-	rpc_update_countdown.rpc("2")
-	await get_tree().create_timer(1.0).timeout
-	rpc_update_countdown.rpc("1")
-	await get_tree().create_timer(1.0).timeout
-	rpc_update_countdown.rpc("FIGHT!")
-	rpc_unlock_players.rpc()
-	await get_tree().create_timer(1.0).timeout
-	rpc_hide_countdown.rpc()
+	if multiplayer.multiplayer_peer != null and not multiplayer.multiplayer_peer is OfflineMultiplayerPeer:
+		rpc_update_countdown.rpc("3")
+		await get_tree().create_timer(1.0).timeout
+		rpc_update_countdown.rpc("2")
+		await get_tree().create_timer(1.0).timeout
+		rpc_update_countdown.rpc("1")
+		await get_tree().create_timer(1.0).timeout
+		rpc_update_countdown.rpc("FIGHT!")
+		rpc_unlock_players.rpc()
+		await get_tree().create_timer(1.0).timeout
+		rpc_hide_countdown.rpc()
+	else:
+		rpc_update_countdown("3")
+		await get_tree().create_timer(1.0).timeout
+		rpc_update_countdown("2")
+		await get_tree().create_timer(1.0).timeout
+		rpc_update_countdown("1")
+		await get_tree().create_timer(1.0).timeout
+		rpc_update_countdown("FIGHT!")
+		rpc_unlock_players()
+		await get_tree().create_timer(1.0).timeout
+		rpc_hide_countdown()
 
 @rpc("call_local", "reliable")
 func rpc_update_countdown(text: String) -> void:

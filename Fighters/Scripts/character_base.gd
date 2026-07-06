@@ -213,6 +213,9 @@ func _ready():
 
 # MAIN LOOP
 func _physics_process(delta: float) -> void:
+	if not is_inside_tree():
+		return
+	
 	# Stop the script if network has disconnected
 	if multiplayer.multiplayer_peer != null and not multiplayer.multiplayer_peer is OfflineMultiplayerPeer:
 		if multiplayer.multiplayer_peer.get_connection_status() == MultiplayerPeer.CONNECTION_DISCONNECTED:

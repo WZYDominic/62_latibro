@@ -37,6 +37,9 @@ func _process(delta: float) -> void:
 
 # Call function to pause/unpause the game for host/client
 func toggle_pause() -> void:
+	if not TransitionManager.can_pause:
+		return
+	
 	if multiplayer.multiplayer_peer!= null and not multiplayer.multiplayer_peer is OfflineMultiplayerPeer:
 		rpc_toggle_pause.rpc()
 	else:

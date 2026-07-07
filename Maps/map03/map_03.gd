@@ -33,9 +33,6 @@ func _ready() -> void:
 	for player in players.get_children():
 		player.process_mode = Node.PROCESS_MODE_DISABLED
 	
-	# A delay to ensure all peers are connected properly in the required state
-	await get_tree().create_timer(0.2).timeout
-	
 	# To check if can start the countdown for match start
 	if multiplayer.multiplayer_peer != null and not multiplayer.multiplayer_peer is OfflineMultiplayerPeer:
 		if multiplayer.is_server():

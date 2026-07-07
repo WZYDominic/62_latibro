@@ -329,8 +329,8 @@ func rpc_sync_state(new_state: int, attack_id: String) -> void:
 	_execute_state_change(new_state)
 
 func _execute_state_change(new_state: int) -> void:
-	if current_state == new_state:
-		return
+	#if current_state == new_state:
+		#return
 	exit_state(current_state)
 	previous_state = current_state
 	current_state = new_state

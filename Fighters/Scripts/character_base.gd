@@ -902,7 +902,6 @@ func _drop_through_platform(delta: float) -> void:
 		if drop_hold_timer >= DROP_HOLD_THRESHOLD and not platform_collision_disabled:
 			set_collision_mask_value(PLATFORM_LAYER, false)
 			platform_collision_disabled = true
-			position.y += 1
 	else:
 		if platform_collision_disabled:
 			drop_grace_timer += delta

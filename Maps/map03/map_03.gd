@@ -147,6 +147,9 @@ func rpc_unlock_players() -> void:
 	for player in players.get_children():
 		player.process_mode = Node.PROCESS_MODE_INHERIT
 	TransitionManager.can_pause = true
+	
+	if is_instance_valid(gui) and gui.has_method("show_pause_button"):
+		gui.show_pause_button()
 
 @rpc("call_local", "reliable")
 func rpc_hide_countdown() -> void:

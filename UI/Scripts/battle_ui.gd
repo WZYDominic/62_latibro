@@ -22,10 +22,14 @@ var p2_stocks: int = 3
 func _ready() -> void:
 	connect_all_buttons(self)
 	pause_menu.hide()
+	pause_button.hide()
 	await get_tree().process_frame
 	var players = get_tree().get_nodes_in_group("Players")
 	for player in players:
 		player.player_died.connect(_on_fighter_died)
+
+func show_pause_button() -> void:
+	pause_button.show()
 
 func _process(delta: float) -> void:
 	# 1. Listen for pause keyboard inputs
@@ -53,9 +57,17 @@ func rpc_toggle_pause() -> void:
 	if is_paused:
 		pause_menu.hide()
 		pause_button.show()
+		p1_stock_container.show()
+		p2_stock_container.show()
+		player_1_damage.show()
+		player_2_damage.show()
 	else:
 		pause_menu.show()
 		pause_button.hide()
+		p1_stock_container.hide()
+		p2_stock_container.hide()
+		player_1_damage.hide()
+		player_2_damage.hide()
 
 func update_hud() -> void:
 	var players = get_tree().get_nodes_in_group("Players")

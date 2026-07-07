@@ -1425,6 +1425,12 @@ properties/3/replication_mode = 1
 properties/4/path = NodePath(".:jumps_remain")
 properties/4/spawn = true
 properties/4/replication_mode = 1
+properties/5/path = NodePath("Sprite2D:flip_h")
+properties/5/spawn = true
+properties/5/replication_mode = 1
+properties/6/path = NodePath("HitBox:scale")
+properties/6/spawn = true
+properties/6/replication_mode = 1
 
 [node name="MetalGirl" type="CharacterBody2D" unique_id=197933086]
 scale = Vector2(0.9, 0.9)

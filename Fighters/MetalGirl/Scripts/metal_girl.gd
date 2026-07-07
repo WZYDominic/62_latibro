@@ -88,8 +88,8 @@ func state_attack(delta):
 
 func toggle_flip_sprite():
 	# Prevents flipping sprites in any of the Attacks
-	if current_state == State.ATTACK:
-		return
+	#if current_state == State.ATTACK:
+		#return
 
 	if direction > 0:
 		sprite.flip_h = false

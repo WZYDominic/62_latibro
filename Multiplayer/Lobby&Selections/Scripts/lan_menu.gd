@@ -4,13 +4,15 @@ extends Control
 @onready var status_label: Label = %StatusLabel
 @onready var server_list: VBoxContainer = %ServerList
 @onready var back_button: Button = $backButton
-@onready var match_name: TextEdit = %MatchName
+@onready var match_name: LineEdit = %MatchName
 
 var map_selection_scene: String = "res://UI/map_selection.tscn"
 
 var main_menu_scene: String = "res://UI/menu.tscn"
 
 var discovered_ips: Array = [] 
+
+var btn_font = preload("res://UI/Fonts/normal_text.tres")
 
 func _ready() -> void:
 	host_button.pressed.connect(_on_host_pressed)
@@ -31,6 +33,7 @@ func _ready() -> void:
 	 #for local testing
 	var local_test_btn = Button.new()
 	local_test_btn.text = "Join Localhost (127.0.0.1) - Solo Test"
+	local_test_btn.theme = btn_font
 	local_test_btn.pressed.connect(func(): _on_join_pressed("127.0.0.1"))
 	server_list.add_child(local_test_btn)
 
@@ -60,6 +63,7 @@ func _on_server_found(ip_address: String, room_name: String) -> void:
 	# create button for the new match
 	var join_btn = Button.new()
 	join_btn.text = "Join " + room_name + " (" + ip_address + ")"
+	join_btn.theme = btn_font
 	
 	# pass ip addr to join function when clicked
 	join_btn.pressed.connect(func(): _on_join_pressed(ip_address))

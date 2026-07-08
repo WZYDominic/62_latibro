@@ -1,6 +1,11 @@
 [gd_scene format=3 uid="uid://da1rx44udlfb4"]
 
 [ext_resource type="Script" uid="uid://bmxuqi2ujuco3" path="res://Multiplayer/Lobby&Selections/Scripts/lan_menu.gd" id="1_4tha2"]
+[ext_resource type="Theme" uid="uid://c6dmvka1fx8a8" path="res://UI/Fonts/normal_text.tres" id="2_34r71"]
+[ext_resource type="Theme" uid="uid://dnx5imm1q5fdt" path="res://UI/Fonts/button1.tres" id="3_03qhk"]
+[ext_resource type="StyleBox" uid="uid://d2o4grngvmxei" path="res://UI/Buttons/Blue/blue_idle.tres" id="4_umtm5"]
+[ext_resource type="StyleBox" uid="uid://brv4v2loqjukr" path="res://UI/Buttons/Blue/blue_pressed.tres" id="5_gxxvm"]
+[ext_resource type="StyleBox" uid="uid://bxth6w0pcsab2" path="res://UI/Buttons/Blue/blue_hover.tres" id="6_rb3v7"]
 
 [node name="lan_menu" type="Control" unique_id=832520046]
 layout_mode = 3
@@ -24,20 +29,33 @@ offset_right = 20.0
 offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 15
 
 [node name="StatusLabel" type="Label" parent="VBoxContainer" unique_id=2071948713]
 unique_name_in_owner = true
 layout_mode = 2
+theme = ExtResource("2_34r71")
 text = "Scanning for matches..."
 
 [node name="ServerList" type="VBoxContainer" parent="VBoxContainer" unique_id=673485013]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_constants/separation = 10
 
 [node name="backButton" type="Button" parent="." unique_id=2094356725]
-layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -41.0
+offset_right = 55.0
+offset_bottom = -10.0
+grow_vertical = 0
+theme = ExtResource("3_03qhk")
+theme_override_styles/normal = ExtResource("4_umtm5")
+theme_override_styles/pressed = ExtResource("5_gxxvm")
+theme_override_styles/hover = ExtResource("6_rb3v7")
 text = "Back"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=257970876]
@@ -45,15 +63,22 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -97.0
-offset_bottom = 40.0
+offset_left = -423.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = 50.0
 grow_horizontal = 0
+theme_override_constants/separation = 30
 
-[node name="Label" type="Label" parent="HBoxContainer" unique_id=791050691]
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer" unique_id=190428644]
 layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/HBoxContainer" unique_id=791050691]
+layout_mode = 2
+theme = ExtResource("2_34r71")
 text = "Match Name: "
 
-[node name="MatchName" type="TextEdit" parent="HBoxContainer" unique_id=1116438562]
+[node name="MatchName" type="LineEdit" parent="HBoxContainer/HBoxContainer" unique_id=825758308]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
@@ -61,5 +86,9 @@ layout_mode = 2
 [node name="HostButton" type="Button" parent="HBoxContainer" unique_id=1402214893]
 unique_name_in_owner = true
 layout_mode = 2
+theme = ExtResource("3_03qhk")
+theme_override_styles/normal = ExtResource("4_umtm5")
+theme_override_styles/pressed = ExtResource("5_gxxvm")
+theme_override_styles/hover = ExtResource("6_rb3v7")
 text = "Host Match
 "

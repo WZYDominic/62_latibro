@@ -3,6 +3,13 @@
 [ext_resource type="Script" uid="uid://bshp0wfaen843" path="res://Fighters/Scripts/Damage.gd" id="1_5270o"]
 
 [sub_resource type="Curve" id="Curve_5270o"]
+_data = [Vector2(0.22500001, 1), 0.0, 0.0, 0, 0, Vector2(0.42499995, 0.1685394), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_pao62"]
+_limits = [-1.0, 0.0, 0.0, 1.0]
+_data = [Vector2(0.24999999, 0), 0.0, 0.0, 0, 0, Vector2(1, -0.46067417), 0.0, 0.0, 0, 0]
+point_count = 2
 
 [resource]
 script = ExtResource("1_5270o")
@@ -14,5 +21,6 @@ knock_x = 200.0
 knock_y = -200.0
 knock_scaling = 0.0
 move_x = SubResource("Curve_5270o")
+move_y = SubResource("Curve_pao62")
 lock_movement = true
 metadata/_custom_type_script = "uid://bshp0wfaen843"

@@ -112,7 +112,10 @@ const PARRY_PARTICLE_EFFECT = preload("res://Fighters/VFX/ParrySuccess.tscn")
 const PLATFORM_LAYER = 2
 var drop_hold_timer = 0.0
 const DROP_HOLD_THRESHOLD = 0.1
-var platform_collision_disabled = false
+var platform_collision_disabled: bool = false:
+	set(value):
+		platform_collision_disabled = value
+		set_collision_mask_value(PLATFORM_LAYER, not value)
 var drop_grace_timer = 0.0
 const DROP_GRACE_TIME = 0.1
 
@@ -239,38 +242,13 @@ func _physics_process(delta: float) -> void:
 		if current_state not in [State.DASH, State.ATTACK, State.STUN, State.WALLSLIDE, State.PARRY, State.RESPAWN]:
 			_drop_through_platform(delta)
 		else:
-			if platform_collision_disabled:
-				set_collision_mask_value(PLATFORM_LAYER, true)
-				platform_collision_disabled = false
+			platform_collision_disabled = false
 			drop_hold_timer = 0.0
 			drop_grace_timer = 0.0
-		#if Input.is_action_just_pressed("down_" + str(player_id)):
-			#_drop_through_platform(delta)
-	else:
-		if current_state in [State.DASH, State.ATTACK, State.STUN, State.WALLSLIDE, State.PARRY, State.RESPAWN]:
-			if platform_collision_disabled:
-				set_collision_mask_value(PLATFORM_LAYER, true)
-				platform_collision_disabled = false
-			drop_hold_timer = 0.0
-			drop_grace_timer = 0.0
-		
+	
 	# Hitlag Freeze - Skips all processing
 	if is_in_hitlag:
-		hitlag_timer -= delta
-		if hitlag_timer <= 0:
-			is_in_hitlag = false
-			animation_player.speed_scale = 1
-			if pending_damage: # Applies Damage using stored data after hitlag ends
-				var dmg = pending_damage
-				var attacker = pending_attacker_x
-				pending_damage = null
-				_trigger_camera_shake(dmg.amount * 0.4, 0.3)
-				take_damage(dmg, attacker)
-			elif pending_parry:
-				pending_parry = false
-				var parrier_x = pending_parrier_x
-				_trigger_camera_shake(3.0, 0.3)
-				get_parried(parrier_x)
+		_process_hitlag(delta)
 		return
 	
 	# Tick Down Buffer Timers
@@ -822,12 +800,7 @@ func take_damage(damage : Damage, attacker_x: float = 0.0):
 
 # Hitbox Signal
 func _on_hitbox_area_entered(area: Area2D) -> void:
-	
-	if area == hurtbox:
-		return
-	if current_state != State.ATTACK:
-		return
-	if current_damage == null:
+	if area == hurtbox or current_state != State.ATTACK or current_damage == null:
 		return
 	
 	# Hitlag carries out first, then take_damage and get_parried is called in physics process
@@ -894,19 +867,23 @@ func consume_buffer(action_prefix: String):
 	input_buffer.erase(action_prefix + str(local_input_id)) 
 
 func _drop_through_platform(delta: float) -> void:
+	if not is_local_authority():
+		return
+	
 	var down_pressed = Input.is_action_pressed("down_" + str(local_input_id))
 	
 	if down_pressed:
 		drop_hold_timer += delta
 		drop_grace_timer = 0.0
 		if drop_hold_timer >= DROP_HOLD_THRESHOLD and not platform_collision_disabled:
-			set_collision_mask_value(PLATFORM_LAYER, false)
+			# set_collision_mask_value(PLATFORM_LAYER, false)
 			platform_collision_disabled = true
+			position.y += 5.0
 	else:
 		if platform_collision_disabled:
 			drop_grace_timer += delta
 			if drop_grace_timer >= DROP_GRACE_TIME:
-				set_collision_mask_value(PLATFORM_LAYER, true)
+				# set_collision_mask_value(PLATFORM_LAYER, true)
 				platform_collision_disabled = false
 				drop_hold_timer = 0.0
 				drop_grace_timer = 0.0
@@ -1086,6 +1063,22 @@ func die():
 	#hitbox.monitoring = false
 	#hitbox.visible = false
 
+func _process_hitlag(delta: float) -> void:
+	hitlag_timer -= delta
+	if hitlag_timer <= 0:
+		is_in_hitlag = false
+		animation_player.speed_scale = 1
+		if pending_damage: # Applies Damage using stored data after hitlag ends
+			var dmg = pending_damage
+			var attacker = pending_attacker_x
+			pending_damage = null
+			_trigger_camera_shake(dmg.amount * 0.4, 0.3)
+			take_damage(dmg, attacker)
+		elif pending_parry:
+			pending_parry = false
+			var parrier_x = pending_parrier_x
+			_trigger_camera_shake(3.0, 0.3)
+			get_parried(parrier_x)
 
 func is_local_authority() -> bool:
 	if not multiplayer.has_multiplayer_peer() or multiplayer.multiplayer_peer is OfflineMultiplayerPeer:

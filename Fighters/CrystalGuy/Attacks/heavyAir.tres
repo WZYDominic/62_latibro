@@ -15,5 +15,4 @@ stunTime = 0.5
 knock_x = 50.0
 knock_y = -100.0
 move_y = SubResource("Curve_lkbtf")
-lock_movement = true
 metadata/_custom_type_script = "uid://bshp0wfaen843"

@@ -2,13 +2,17 @@
 
 [ext_resource type="Script" uid="uid://bshp0wfaen843" path="res://Fighters/Scripts/Damage.gd" id="1_ddbm0"]
 
+[sub_resource type="Curve" id="Curve_ddbm0"]
+
 [resource]
 script = ExtResource("1_ddbm0")
 attack_id = "lightDown"
 animation = "lightDown"
 amount = 3.0
-stunTime = 0.5
-knock_x = 150.0
-knock_y = -370.0
+stunTime = 0.4
+knock_x = 100.0
+knock_y = -350.0
 knock_scaling = 0.0
+move_x = SubResource("Curve_ddbm0")
+lock_movement = true
 metadata/_custom_type_script = "uid://bshp0wfaen843"

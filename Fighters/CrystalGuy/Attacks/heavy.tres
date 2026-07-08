@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bshp0wfaen843" path="res://Fighters/Scripts/Damage.gd" id="1_3qhe4"]
 
+[sub_resource type="Curve" id="Curve_3qhe4"]
+
 [resource]
 script = ExtResource("1_3qhe4")
 attack_id = "heavyNeutral"
@@ -10,5 +12,6 @@ amount = 10.0
 stunTime = 0.5
 knock_x = 100.0
 knock_y = -200.0
+move_x = SubResource("Curve_3qhe4")
 lock_movement = true
 metadata/_custom_type_script = "uid://bshp0wfaen843"

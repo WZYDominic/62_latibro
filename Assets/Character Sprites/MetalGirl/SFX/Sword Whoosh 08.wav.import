@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bkase2j6xmaqh"
+path="res://.godot/imported/Sword Whoosh 08.wav-07a37a5c81baaf5fd7c6e39698b154de.sample"
+
+[deps]
+
+source_file="res://Assets/Character Sprites/MetalGirl/SFX/Sword Whoosh 08.wav"
+dest_files=["res://.godot/imported/Sword Whoosh 08.wav-07a37a5c81baaf5fd7c6e39698b154de.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-@export var speed: float = 600.0
+@export var speed: float = 800.0
 @export var custom_gravity: float = 50.0
 
 # var to access damage arr

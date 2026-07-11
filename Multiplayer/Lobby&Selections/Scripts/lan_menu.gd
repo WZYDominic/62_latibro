@@ -1,10 +1,13 @@
 extends Control
 
-@onready var host_button: Button = %HostButton
 @onready var status_label: Label = %StatusLabel
 @onready var server_list: VBoxContainer = %ServerList
 @onready var back_button: Button = $backButton
+
+@onready var host_button: Button = %HostButton
 @onready var match_name: LineEdit = %MatchName
+@onready var join_ip_button: Button = %JoinIpButton
+@onready var ip_input: LineEdit = %IpAddress
 
 var map_selection_scene: String = "res://UI/map_selection.tscn"
 
@@ -16,6 +19,7 @@ var btn_font = preload("res://UI/Fonts/normal_text.tres")
 
 func _ready() -> void:
 	host_button.pressed.connect(_on_host_pressed)
+	join_ip_button.pressed.connect(_on_join_ip_pressed)
 	back_button.pressed.connect(_on_back_pressed)
 	
 	# Listen to the NetworkManager
@@ -30,7 +34,7 @@ func _ready() -> void:
 	NetworkManager.start_scanning_for_lan()
 	status_label.text = "Scanning for LAN matches..."
 	
-	 #for local testing
+	# for local testing
 	var local_test_btn = Button.new()
 	local_test_btn.text = "Join Localhost (127.0.0.1) - Solo Test"
 	local_test_btn.theme = btn_font
@@ -51,6 +55,26 @@ func _on_host_pressed() -> void:
 	
 	# hide server list since hosting
 	server_list.hide() 
+
+func _on_join_ip_pressed() -> void:
+	var ip_text := ip_input.text.strip_edges()
+	if not _is_valid_ip(ip_text):
+		status_label.text = "Enter a valid IP Address"
+		return
+	_on_join_pressed(ip_text)
+	
+
+func _is_valid_ip(ip: String) -> bool:
+	var regex := RegEx.new()
+	regex.compile("^(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3})$")
+	var result := regex.search(ip)
+	if result == null:
+		return false
+	for i in range(1, 5):
+		var octet := int(result.get_string(i))
+		if octet < 0 or octet > 255:
+			return false
+	return true
 
 func _on_server_found(ip_address: String, room_name: String) -> void:
 	# remove duplicates
@@ -73,6 +97,7 @@ func _on_server_found(ip_address: String, room_name: String) -> void:
 func _on_join_pressed(ip_address: String) -> void:
 	NetworkManager.join_match(ip_address)
 	host_button.disabled = true
+	join_ip_button.disabled = true
 	status_label.text = "Connecting..."
 	
 	# disable the other server buttons
@@ -118,6 +143,7 @@ func _on_back_pressed() -> void:
 func _on_connection_failed() -> void:
 	status_label.text = "Connection failed. Please try again."
 	host_button.disabled = false
+	join_ip_button.disabled = false
 	
 	# Re-enable the buttons so they can try clicking again
 	for child in server_list.get_children():
@@ -127,6 +153,7 @@ func _on_connection_failed() -> void:
 func _on_server_disconnected() -> void:
 	status_label.text = "Lost connection to host"
 	host_button.disabled = false
+	join_ip_button.disabled = false
 	
 	for child in server_list.get_children():
 		if child is Button:

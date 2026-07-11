@@ -6,6 +6,7 @@
 [ext_resource type="StyleBox" uid="uid://d2o4grngvmxei" path="res://UI/Buttons/Blue/blue_idle.tres" id="4_umtm5"]
 [ext_resource type="StyleBox" uid="uid://brv4v2loqjukr" path="res://UI/Buttons/Blue/blue_pressed.tres" id="5_gxxvm"]
 [ext_resource type="StyleBox" uid="uid://bxth6w0pcsab2" path="res://UI/Buttons/Blue/blue_hover.tres" id="6_rb3v7"]
+[ext_resource type="FontFile" uid="uid://doucxa74w161n" path="res://UI/Fonts/PixelOperator8.ttf" id="7_03qhk"]
 
 [node name="lan_menu" type="Control" unique_id=832520046]
 layout_mode = 3
@@ -58,7 +59,7 @@ theme_override_styles/pressed = ExtResource("5_gxxvm")
 theme_override_styles/hover = ExtResource("6_rb3v7")
 text = "Back"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=257970876]
+[node name="HBox1" type="HBoxContainer" parent="." unique_id=257970876]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -70,20 +71,21 @@ offset_bottom = 50.0
 grow_horizontal = 0
 theme_override_constants/separation = 30
 
-[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer" unique_id=190428644]
+[node name="HBoxContainer" type="HBoxContainer" parent="HBox1" unique_id=190428644]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="HBoxContainer/HBoxContainer" unique_id=791050691]
+[node name="Label" type="Label" parent="HBox1/HBoxContainer" unique_id=791050691]
 layout_mode = 2
 theme = ExtResource("2_34r71")
+theme_override_font_sizes/font_size = 24
 text = "Match Name: "
 
-[node name="MatchName" type="LineEdit" parent="HBoxContainer/HBoxContainer" unique_id=825758308]
+[node name="MatchName" type="LineEdit" parent="HBox1/HBoxContainer" unique_id=825758308]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 
-[node name="HostButton" type="Button" parent="HBoxContainer" unique_id=1402214893]
+[node name="HostButton" type="Button" parent="HBox1" unique_id=1402214893]
 unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("3_03qhk")
@@ -91,4 +93,39 @@ theme_override_styles/normal = ExtResource("4_umtm5")
 theme_override_styles/pressed = ExtResource("5_gxxvm")
 theme_override_styles/hover = ExtResource("6_rb3v7")
 text = "Host Match
+"
+
+[node name="HBox2" type="HBoxContainer" parent="." unique_id=1995605902]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -73.0
+offset_top = 79.0
+offset_bottom = 119.0
+grow_horizontal = 0
+theme_override_constants/separation = 30
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBox2" unique_id=1971537452]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBox2/HBoxContainer" unique_id=1936945090]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("7_03qhk")
+theme_override_font_sizes/font_size = 24
+text = "Enter IP: "
+
+[node name="IpAddress" type="LineEdit" parent="HBox2/HBoxContainer" unique_id=298883704]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="JoinIpButton" type="Button" parent="HBox2" unique_id=1249477707]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("3_03qhk")
+theme_override_styles/normal = ExtResource("4_umtm5")
+theme_override_styles/pressed = ExtResource("5_gxxvm")
+theme_override_styles/hover = ExtResource("6_rb3v7")
+text = "Connect
 "

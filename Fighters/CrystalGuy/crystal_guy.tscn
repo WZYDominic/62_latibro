@@ -974,12 +974,9 @@ properties/4/replication_mode = 2
 properties/5/path = NodePath("HitBox:scale")
 properties/5/spawn = true
 properties/5/replication_mode = 2
-properties/6/path = NodePath(".:is_in_hitlag")
+properties/6/path = NodePath(".:platform_collision_disabled")
 properties/6/spawn = true
 properties/6/replication_mode = 2
-properties/7/path = NodePath(".:platform_collision_disabled")
-properties/7/spawn = true
-properties/7/replication_mode = 2
 
 [node name="CrystalGuy" type="CharacterBody2D" unique_id=316962349]
 collision_layer = 4

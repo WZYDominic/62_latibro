@@ -921,7 +921,7 @@ tracks/8/keys = {
 "times": PackedFloat32Array(0.25),
 "transitions": PackedFloat32Array(1),
 "values": [{
-"args": [false],
+"args": [true],
 "method": &"set_cancel_frames"
 }]
 }
@@ -1575,12 +1575,9 @@ properties/4/replication_mode = 2
 properties/5/path = NodePath("HitBox:scale")
 properties/5/spawn = true
 properties/5/replication_mode = 2
-properties/6/path = NodePath(".:is_in_hitlag")
+properties/6/path = NodePath(".:platform_collision_disabled")
 properties/6/spawn = true
 properties/6/replication_mode = 2
-properties/7/path = NodePath(".:platform_collision_disabled")
-properties/7/spawn = true
-properties/7/replication_mode = 2
 
 [node name="MetalGirl" type="CharacterBody2D" unique_id=197933086]
 scale = Vector2(0.9, 0.9)

@@ -1,5 +1,9 @@
 extends Control
 
+@onready var tab_container: TabContainer = $TabContainer
+const HOST_TAB := 0
+const JOIN_TAB := 1
+
 # Hosting
 @onready var match_name: LineEdit = %MatchName
 @onready var host_button: Button = %HostButton
@@ -57,16 +61,13 @@ func _process(delta: float) -> void:
 func _on_host_pressed() -> void:
 	NetworkManager.host_match(match_name.text)
 	host_button.disabled = true
+	match_name.editable = false
 	status_label_host.text = "Hosting... Waiting for player...\n\nYour Available IP Addresses:\n"
 	_display_local_ips()
 	
 	# hide server list since hosting
 	# server_list.hide() 
-	join_ip_button.disabled = true
-	ip_input.editable = false
-	for child in server_list.get_children():
-		if child is Button:
-			child.disabled = true
+	tab_container.set_tab_disabled(JOIN_TAB, true)
 
 func _display_local_ips() -> void:
 	for child in ip_address_list.get_children():
@@ -158,6 +159,7 @@ func _on_join_pressed(ip_address: String) -> void:
 	NetworkManager.join_match(ip_address)
 	host_button.disabled = true
 	join_ip_button.disabled = true
+	ip_input.editable = false
 	status_label_join.text = "Connecting..."
 	
 	# disable the other server buttons
@@ -165,8 +167,7 @@ func _on_join_pressed(ip_address: String) -> void:
 		if child is Button:
 			child.disabled = true
 	
-	host_button.disabled = true
-	match_name.editable = false
+	tab_container.set_tab_disabled(HOST_TAB, true)
 	
 
 # SCENE TRANSITIONS
@@ -212,10 +213,16 @@ func _on_connection_failed() -> void:
 	ip_input.editable = true
 	match_name.editable = true
 	
+	for child in ip_address_list.get_children():
+		child.queue_free()
+	
 	# Re-enable the buttons so they can try clicking again
 	for child in server_list.get_children():
 		if child is Button:
 			child.disabled = false
+	
+	tab_container.set_tab_disabled(HOST_TAB, false)
+	tab_container.set_tab_disabled(JOIN_TAB, false)
 
 func _on_server_disconnected() -> void:
 	status_label_join.text = "Lost connection to host. Please try again."

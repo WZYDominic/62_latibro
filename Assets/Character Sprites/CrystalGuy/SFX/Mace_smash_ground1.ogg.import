@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dq7bop1utvloa"
+path="res://.godot/imported/Mace_smash_ground1.ogg-719be49df226b0a6347599de758d6abd.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Character Sprites/CrystalGuy/SFX/Mace_smash_ground1.ogg"
+dest_files=["res://.godot/imported/Mace_smash_ground1.ogg-719be49df226b0a6347599de758d6abd.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

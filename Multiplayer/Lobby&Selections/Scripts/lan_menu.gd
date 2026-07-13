@@ -1,13 +1,19 @@
 extends Control
 
-@onready var status_label: Label = %StatusLabel
-@onready var server_list: VBoxContainer = %ServerList
-@onready var back_button: Button = $backButton
-
-@onready var host_button: Button = %HostButton
+# Hosting
 @onready var match_name: LineEdit = %MatchName
-@onready var join_ip_button: Button = %JoinIpButton
+@onready var host_button: Button = %HostButton
+@onready var status_label_host: Label = %StatusLabelHost
+@onready var ip_address_list: VBoxContainer = %IpAddressList
+
+# Joining
+@onready var status_label_join: Label = %StatusLabelJoin
+@onready var server_list: VBoxContainer = %ServerList
 @onready var ip_input: LineEdit = %IpAddress
+@onready var join_ip_button: Button = %JoinIpButton
+
+# Back
+@onready var back_button: Button = $backButton
 
 var map_selection_scene: String = "res://UI/map_selection.tscn"
 
@@ -32,7 +38,7 @@ func _ready() -> void:
 	
 	# start scanning once entered
 	NetworkManager.start_scanning_for_lan()
-	status_label.text = "Scanning for LAN matches..."
+	status_label_join.text = "Scanning for LAN matches..."
 	
 	# for local testing
 	var local_test_btn = Button.new()
@@ -51,15 +57,69 @@ func _process(delta: float) -> void:
 func _on_host_pressed() -> void:
 	NetworkManager.host_match(match_name.text)
 	host_button.disabled = true
-	status_label.text = "Hosting... Waiting for player."
+	status_label_host.text = "Hosting... Waiting for player...\n\nYour Available IP Addresses:\n"
+	_display_local_ips()
 	
 	# hide server list since hosting
-	server_list.hide() 
+	# server_list.hide() 
+	join_ip_button.disabled = true
+	ip_input.editable = false
+	for child in server_list.get_children():
+		if child is Button:
+			child.disabled = true
+
+func _display_local_ips() -> void:
+	for child in ip_address_list.get_children():
+		child.queue_free()
+	
+	for addr in IP.get_local_addresses():
+		if addr.contains(":"):
+			continue  # skip IPv6
+		if addr.begins_with("127."):
+			continue  # skip loopback
+		if addr.begins_with("169.254."):
+			continue  # skip link-local/APIPA — not a usable address
+		if not (_is_lan_range(addr) or _is_tailscale_range(addr)):
+			continue  # skip VPN/virtual adapters, anything not LAN or Tailscale
+		
+		var label_text := addr
+		if _is_tailscale_range(addr):
+			label_text += " (Tailnet IP)"
+		elif _is_lan_range(addr):
+			label_text += "  (LAN)"
+		
+		var ip_label := Label.new()
+		ip_label.text = label_text
+		ip_label.theme = btn_font
+		
+		ip_address_list.add_child(ip_label)
+
+func _is_lan_range(addr: String) -> bool:
+	return addr.begins_with("192.168.") or addr.begins_with("10.") or _is_172_private(addr)
+
+func _is_172_private(addr: String) -> bool:
+	if not addr.begins_with("172."):
+		return false
+	var parts = addr.split(".")
+	if parts.size() < 2:
+		return false
+	var second_octet = int(parts[1])
+	return second_octet >= 16 and second_octet <= 31
+
+func _is_tailscale_range(addr: String) -> bool:
+	# Tailscale CGNAT range is 100.64.0.0/10, i.e. second octet 64-127
+	if not addr.begins_with("100."):
+		return false
+	var parts = addr.split(".")
+	if parts.size() < 2:
+		return false
+	var second_octet = int(parts[1])
+	return second_octet >= 64 and second_octet <= 127
 
 func _on_join_ip_pressed() -> void:
 	var ip_text := ip_input.text.strip_edges()
 	if not _is_valid_ip(ip_text):
-		status_label.text = "Enter a valid IP Address"
+		status_label_join.text = "Enter a valid IP Address"
 		return
 	_on_join_pressed(ip_text)
 	
@@ -82,7 +142,7 @@ func _on_server_found(ip_address: String, room_name: String) -> void:
 		return
 	
 	discovered_ips.append(ip_address)
-	status_label.text = "Match found!"
+	status_label_join.text = "Match found!"
 	
 	# create button for the new match
 	var join_btn = Button.new()
@@ -98,12 +158,16 @@ func _on_join_pressed(ip_address: String) -> void:
 	NetworkManager.join_match(ip_address)
 	host_button.disabled = true
 	join_ip_button.disabled = true
-	status_label.text = "Connecting..."
+	status_label_join.text = "Connecting..."
 	
 	# disable the other server buttons
 	for child in server_list.get_children():
 		if child is Button:
 			child.disabled = true
+	
+	host_button.disabled = true
+	match_name.editable = false
+	
 
 # SCENE TRANSITIONS
 
@@ -121,7 +185,7 @@ func _on_player_connected(id: int) -> void:
 
 func _on_player_disconnected(id: int) -> void:
 	if multiplayer.is_server():
-		status_label.text = "Player has disconnected. Waiting for new player..."
+		status_label_host.text = "Player has disconnected. Waiting for new player..."
 
 func _on_connection_successful() -> void:
 	print("Transitioning Client to character select...")
@@ -141,9 +205,12 @@ func _on_back_pressed() -> void:
 	get_tree().change_scene_to_file(main_menu_scene)
 
 func _on_connection_failed() -> void:
-	status_label.text = "Connection failed. Please try again."
+	status_label_join.text = "Connection failed. Please try again."
+	status_label_host.text = "Connection failed. Please try again."
 	host_button.disabled = false
 	join_ip_button.disabled = false
+	ip_input.editable = true
+	match_name.editable = true
 	
 	# Re-enable the buttons so they can try clicking again
 	for child in server_list.get_children():
@@ -151,7 +218,8 @@ func _on_connection_failed() -> void:
 			child.disabled = false
 
 func _on_server_disconnected() -> void:
-	status_label.text = "Lost connection to host"
+	status_label_join.text = "Lost connection to host. Please try again."
+	status_label_host.text = "Lost connection to host. Please try again."
 	host_button.disabled = false
 	join_ip_button.disabled = false
 	

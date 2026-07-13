@@ -1,5 +1,7 @@
 extends Node
 
+signal host_match_failed(reason: String)
+
 var isLanMatch: bool = false
 var clientPeerId: int = 0 
 var matchName : String = "Orbits"
@@ -72,6 +74,12 @@ func host_match(givenMatchName : String) -> void:
 	var error = enet_peer.create_server(GAME_PORT)
 	if error != OK:
 		print("Failed to host game", GAME_PORT)
+		var reason := "Unknown error (code %d)" % error
+		if error == ERR_ALREADY_IN_USE:
+			reason = "Port %d is already in use. Another instance may already be hosting on this device." % GAME_PORT
+		elif error == ERR_CANT_CREATE:
+			reason = "Could not create server socket"
+		host_match_failed.emit(reason)
 		return
 		
 	multiplayer.multiplayer_peer = enet_peer

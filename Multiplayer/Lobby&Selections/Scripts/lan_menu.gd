@@ -28,6 +28,8 @@ var discovered_ips: Array = []
 
 var btn_font = preload("res://UI/Fonts/normal_text.tres")
 
+var has_hosting_error: bool = false
+
 @export var notification_node : PackedScene = preload("res://UI/notification.tscn")
 
 func _ready() -> void:
@@ -42,6 +44,7 @@ func _ready() -> void:
 	NetworkManager.connection_successful.connect(_on_connection_successful)
 	NetworkManager.connection_failed.connect(_on_connection_failed)
 	NetworkManager.server_disconnected.connect(_on_server_disconnected)
+	NetworkManager.host_match_failed.connect(_on_host_failed)
 	
 	# start scanning once entered
 	NetworkManager.start_scanning_for_lan()
@@ -62,13 +65,16 @@ func _ready() -> void:
 		#host_button.disabled = false
 
 func _on_host_pressed() -> void:
+	has_hosting_error = false
 	if match_name.text == "":
 		show_notification("Enter a valid name")
 		return
 	NetworkManager.host_match(match_name.text)
+	if has_hosting_error:
+		return
 	host_button.disabled = true
 	match_name.editable = false
-	status_label_host.text = "Hosting... Waiting for player... Your Available IP Addresses: "
+	status_label_host.text = "Hosting... Waiting for player...\nYour Available IP Addresses: "
 	_display_local_ips()
 	
 	# hide server list since hosting
@@ -213,7 +219,6 @@ func _on_back_pressed() -> void:
 
 func _on_connection_failed() -> void:
 	status_label_join.text = "Connection failed. Please try again."
-	status_label_host.text = "Connection failed. Please try again."
 	host_button.disabled = false
 	join_ip_button.disabled = false
 	ip_input.editable = true
@@ -232,13 +237,21 @@ func _on_connection_failed() -> void:
 
 func _on_server_disconnected() -> void:
 	status_label_join.text = "Lost connection to host. Please try again."
-	status_label_host.text = "Lost connection to host. Please try again."
 	host_button.disabled = false
 	join_ip_button.disabled = false
+	ip_input.editable = true
+	match_name.editable = true
 	
 	for child in server_list.get_children():
 		if child is Button:
 			child.disabled = false
+	
+	tab_container.set_tab_disabled(HOST_TAB, false)
+	tab_container.set_tab_disabled(JOIN_TAB, false)
+
+func _on_host_failed(reason: String) -> void:
+	show_notification("Hosting Failed: " + reason)
+	has_hosting_error = true
 
 func show_notification(message = "Item"):
 	var notification : Label = notification_node.instantiate()

@@ -169,7 +169,6 @@ func _on_server_found(ip_address: String, room_name: String) -> void:
 
 func _on_join_pressed(ip_address: String) -> void:
 	NetworkManager.join_match(ip_address)
-	host_button.disabled = true
 	join_ip_button.disabled = true
 	ip_input.editable = false
 	status_label_join.text = "Connecting..."
@@ -219,10 +218,8 @@ func _on_back_pressed() -> void:
 
 func _on_connection_failed() -> void:
 	status_label_join.text = "Connection failed. Please try again."
-	host_button.disabled = false
 	join_ip_button.disabled = false
 	ip_input.editable = true
-	match_name.editable = true
 	
 	for child in ip_address_list.get_children():
 		child.queue_free()
@@ -233,21 +230,17 @@ func _on_connection_failed() -> void:
 			child.disabled = false
 	
 	tab_container.set_tab_disabled(HOST_TAB, false)
-	tab_container.set_tab_disabled(JOIN_TAB, false)
 
 func _on_server_disconnected() -> void:
 	status_label_join.text = "Lost connection to host. Please try again."
-	host_button.disabled = false
 	join_ip_button.disabled = false
 	ip_input.editable = true
-	match_name.editable = true
 	
 	for child in server_list.get_children():
 		if child is Button:
 			child.disabled = false
 	
 	tab_container.set_tab_disabled(HOST_TAB, false)
-	tab_container.set_tab_disabled(JOIN_TAB, false)
 
 func _on_host_failed(reason: String) -> void:
 	show_notification("Hosting Failed: " + reason)

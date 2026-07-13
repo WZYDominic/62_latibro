@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cxioni8umh3k0"]
+
+[ext_resource type="Theme" uid="uid://c6dmvka1fx8a8" path="res://UI/Fonts/normal_text.tres" id="1_jx85d"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_dj3cc"]
+content_margin_left = 10.0
+color = Color(0.789199, 0, 0.25364152, 1)
+thickness = 5
+vertical = true
+
+[node name="Notification" type="Label" unique_id=1566025447]
+custom_minimum_size = Vector2(289, 16)
+theme = ExtResource("1_jx85d")
+theme_override_colors/font_shadow_color = Color(0.11119685, 0.11119684, 0.11119684, 0)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxLine_dj3cc")
+text = "This is a message"
+vertical_alignment = 1
+autowrap_mode = 3

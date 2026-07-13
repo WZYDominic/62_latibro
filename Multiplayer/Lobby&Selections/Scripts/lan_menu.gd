@@ -15,6 +15,7 @@ const JOIN_TAB := 1
 @onready var server_list: VBoxContainer = %ServerList
 @onready var ip_input: LineEdit = %IpAddress
 @onready var join_ip_button: Button = %JoinIpButton
+@onready var notifications: VBoxContainer = %Notifications
 
 # Back
 @onready var back_button: Button = $backButton
@@ -26,6 +27,8 @@ var main_menu_scene: String = "res://UI/menu.tscn"
 var discovered_ips: Array = [] 
 
 var btn_font = preload("res://UI/Fonts/normal_text.tres")
+
+@export var notification_node : PackedScene = preload("res://UI/notification.tscn")
 
 func _ready() -> void:
 	host_button.pressed.connect(_on_host_pressed)
@@ -51,18 +54,21 @@ func _ready() -> void:
 	local_test_btn.pressed.connect(func(): _on_join_pressed("127.0.0.1"))
 	server_list.add_child(local_test_btn)
 
-func _process(delta: float) -> void:
-	# handle th ehos tbutton if no match name 
-	if match_name.text == "":
-		host_button.disabled = true
-	else:
-		host_button.disabled = false
+#func _process(delta: float) -> void:
+	## handle th ehos tbutton if no match name 
+	#if match_name.text == "":
+		#host_button.disabled = true
+	#else:
+		#host_button.disabled = false
 
 func _on_host_pressed() -> void:
+	if match_name.text == "":
+		show_notification("Enter a valid name")
+		return
 	NetworkManager.host_match(match_name.text)
 	host_button.disabled = true
 	match_name.editable = false
-	status_label_host.text = "Hosting... Waiting for player...\n\nYour Available IP Addresses:\n"
+	status_label_host.text = "Hosting... Waiting for player... Your Available IP Addresses: "
 	_display_local_ips()
 	
 	# hide server list since hosting
@@ -120,7 +126,7 @@ func _is_tailscale_range(addr: String) -> bool:
 func _on_join_ip_pressed() -> void:
 	var ip_text := ip_input.text.strip_edges()
 	if not _is_valid_ip(ip_text):
-		status_label_join.text = "Enter a valid IP Address"
+		show_notification("Enter a valid IP address")
 		return
 	_on_join_pressed(ip_text)
 	
@@ -233,4 +239,12 @@ func _on_server_disconnected() -> void:
 	for child in server_list.get_children():
 		if child is Button:
 			child.disabled = false
+
+func show_notification(message = "Item"):
+	var notification : Label = notification_node.instantiate()
+	notification.text = message
+	notifications.add_child(notification)
 	
+	var tween : Tween = notification.create_tween()
+	tween.tween_interval(2.5)
+	tween.tween_callback(notification.queue_free)

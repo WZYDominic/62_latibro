@@ -2,11 +2,14 @@
 
 [ext_resource type="Script" uid="uid://bmxuqi2ujuco3" path="res://Multiplayer/Lobby&Selections/Scripts/lan_menu.gd" id="1_4tha2"]
 [ext_resource type="Theme" uid="uid://c6dmvka1fx8a8" path="res://UI/Fonts/normal_text.tres" id="2_34r71"]
+[ext_resource type="FontFile" uid="uid://drlwx6tttn50y" path="res://UI/Fonts/PixelOperator8-Bold.ttf" id="2_rb3v7"]
 [ext_resource type="Theme" uid="uid://dnx5imm1q5fdt" path="res://UI/Fonts/button1.tres" id="3_03qhk"]
+[ext_resource type="StyleBox" uid="uid://ck0ug4t221hn4" path="res://UI/Tabs/tab_inactive.tres" id="3_wcbfj"]
 [ext_resource type="StyleBox" uid="uid://d2o4grngvmxei" path="res://UI/Buttons/Blue/blue_idle.tres" id="4_umtm5"]
+[ext_resource type="StyleBox" uid="uid://cpio6dlb0leng" path="res://UI/Tabs/tab_hovered.tres" id="4_vhh8x"]
 [ext_resource type="StyleBox" uid="uid://brv4v2loqjukr" path="res://UI/Buttons/Blue/blue_pressed.tres" id="5_gxxvm"]
+[ext_resource type="StyleBox" uid="uid://c3fwyrxkcai21" path="res://UI/Tabs/tab_active.tres" id="5_j26gk"]
 [ext_resource type="StyleBox" uid="uid://bxth6w0pcsab2" path="res://UI/Buttons/Blue/blue_hover.tres" id="6_rb3v7"]
-[ext_resource type="FontFile" uid="uid://doucxa74w161n" path="res://UI/Fonts/PixelOperator8.ttf" id="7_03qhk"]
 
 [node name="lan_menu" type="Control" unique_id=832520046]
 layout_mode = 3
@@ -25,6 +28,12 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_colors/font_unselected_color = Color(0.2509804, 0.2509804, 0.2509804, 1)
+theme_override_fonts/font = ExtResource("2_rb3v7")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/tab_unselected = ExtResource("3_wcbfj")
+theme_override_styles/tab_hovered = ExtResource("4_vhh8x")
+theme_override_styles/tab_selected = ExtResource("5_j26gk")
 tab_alignment = 1
 current_tab = 0
 
@@ -32,33 +41,37 @@ current_tab = 0
 layout_mode = 2
 metadata/_tab_index = 0
 
-[node name="HBoxContainer" type="HBoxContainer" parent="TabContainer/Host" unique_id=257970876]
+[node name="VBoxContainer2" type="VBoxContainer" parent="TabContainer/Host" unique_id=480038256]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -329.5
-offset_top = 112.0
+offset_top = 72.0
 offset_right = 329.5
-offset_bottom = 152.0
+offset_bottom = 179.0
 grow_horizontal = 2
+theme_override_constants/separation = 40
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TabContainer/Host/VBoxContainer2" unique_id=257970876]
+layout_mode = 2
 theme_override_constants/separation = 30
 
-[node name="HBoxContainer" type="HBoxContainer" parent="TabContainer/Host/HBoxContainer" unique_id=190428644]
+[node name="HBoxContainer" type="HBoxContainer" parent="TabContainer/Host/VBoxContainer2/HBoxContainer" unique_id=190428644]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="TabContainer/Host/HBoxContainer/HBoxContainer" unique_id=791050691]
+[node name="Label" type="Label" parent="TabContainer/Host/VBoxContainer2/HBoxContainer/HBoxContainer" unique_id=791050691]
 layout_mode = 2
 theme = ExtResource("2_34r71")
 theme_override_font_sizes/font_size = 24
 text = "Match Name: "
 
-[node name="MatchName" type="LineEdit" parent="TabContainer/Host/HBoxContainer/HBoxContainer" unique_id=825758308]
+[node name="MatchName" type="LineEdit" parent="TabContainer/Host/VBoxContainer2/HBoxContainer/HBoxContainer" unique_id=825758308]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 
-[node name="HostButton" type="Button" parent="TabContainer/Host/HBoxContainer" unique_id=1402214893]
+[node name="HostButton" type="Button" parent="TabContainer/Host/VBoxContainer2/HBoxContainer" unique_id=1402214893]
 unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("3_03qhk")
@@ -68,30 +81,21 @@ theme_override_styles/hover = ExtResource("6_rb3v7")
 text = "Host Match
 "
 
-[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Host" unique_id=742704393]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -224.0
-offset_top = -48.0
-offset_right = 224.0
-offset_bottom = -8.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="StatusLabelHost" type="Label" parent="TabContainer/Host/VBoxContainer" unique_id=1673967883]
-unique_name_in_owner = true
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Host/VBoxContainer2" unique_id=742704393]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("7_03qhk")
-theme_override_font_sizes/font_size = 16
-text = "Click on Host Match to Start Hosting"
-horizontal_alignment = 1
-vertical_alignment = 1
+theme_override_constants/separation = 15
 
-[node name="IpAddressList" type="VBoxContainer" parent="TabContainer/Host/VBoxContainer" unique_id=933812934]
+[node name="StatusLabelHost" type="Label" parent="TabContainer/Host/VBoxContainer2/VBoxContainer" unique_id=1673967883]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(574, 21)
+layout_mode = 2
+theme = ExtResource("2_34r71")
+theme_override_constants/line_spacing = 15
+text = "Click on Host Match to Start Hosting"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="IpAddressList" type="VBoxContainer" parent="TabContainer/Host/VBoxContainer2/VBoxContainer" unique_id=933812934]
 unique_name_in_owner = true
 layout_mode = 2
 
@@ -110,49 +114,26 @@ offset_top = 72.0
 offset_right = 184.0
 offset_bottom = 112.0
 grow_horizontal = 2
-theme_override_constants/separation = 15
+theme_override_constants/separation = 40
 
-[node name="StatusLabelJoin" type="Label" parent="TabContainer/Join/VBoxContainer" unique_id=2071948713]
-unique_name_in_owner = true
+[node name="HBoxContainer" type="HBoxContainer" parent="TabContainer/Join/VBoxContainer" unique_id=1995605902]
 layout_mode = 2
-theme = ExtResource("2_34r71")
-text = "Scanning for matches..."
-
-[node name="ServerList" type="VBoxContainer" parent="TabContainer/Join/VBoxContainer" unique_id=673485013]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_constants/separation = 10
-
-[node name="HBoxContainer" type="HBoxContainer" parent="TabContainer/Join" unique_id=1995605902]
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -274.5
-offset_top = -130.0
-offset_right = 274.5
-offset_bottom = -90.0
-grow_horizontal = 2
-grow_vertical = 0
 theme_override_constants/separation = 30
 
-[node name="HBoxContainer" type="HBoxContainer" parent="TabContainer/Join/HBoxContainer" unique_id=1971537452]
+[node name="HBoxContainer" type="HBoxContainer" parent="TabContainer/Join/VBoxContainer/HBoxContainer" unique_id=1971537452]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="TabContainer/Join/HBoxContainer/HBoxContainer" unique_id=1936945090]
+[node name="Label" type="Label" parent="TabContainer/Join/VBoxContainer/HBoxContainer/HBoxContainer" unique_id=1936945090]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("7_03qhk")
-theme_override_font_sizes/font_size = 24
+theme = ExtResource("2_34r71")
 text = "Enter IP: "
 
-[node name="IpAddress" type="LineEdit" parent="TabContainer/Join/HBoxContainer/HBoxContainer" unique_id=298883704]
+[node name="IpAddress" type="LineEdit" parent="TabContainer/Join/VBoxContainer/HBoxContainer/HBoxContainer" unique_id=298883704]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 
-[node name="JoinIpButton" type="Button" parent="TabContainer/Join/HBoxContainer" unique_id=1249477707]
+[node name="JoinIpButton" type="Button" parent="TabContainer/Join/VBoxContainer/HBoxContainer" unique_id=1249477707]
 unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("3_03qhk")
@@ -161,6 +142,36 @@ theme_override_styles/pressed = ExtResource("5_gxxvm")
 theme_override_styles/hover = ExtResource("6_rb3v7")
 text = "Connect
 "
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Join/VBoxContainer" unique_id=263669889]
+layout_mode = 2
+
+[node name="StatusLabelJoin" type="Label" parent="TabContainer/Join/VBoxContainer/VBoxContainer" unique_id=2071948713]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("2_34r71")
+text = "Scanning for matches..."
+
+[node name="ServerList" type="VBoxContainer" parent="TabContainer/Join/VBoxContainer/VBoxContainer" unique_id=673485013]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Notifications" type="VBoxContainer" parent="." unique_id=1585163912]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -299.0
+offset_top = -31.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/separation = 9
 
 [node name="backButton" type="Button" parent="." unique_id=2094356725]
 layout_mode = 1

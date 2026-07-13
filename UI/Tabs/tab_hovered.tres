@@ -1,0 +1,10 @@
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://cpio6dlb0leng"]
+
+[ext_resource type="Texture2D" uid="uid://dsdg7kotrjncg" path="res://UI/Tabs/tab_hover.png" id="1_ehe1v"]
+
+[resource]
+texture = ExtResource("1_ehe1v")
+texture_margin_left = 15.0
+texture_margin_top = 10.0
+texture_margin_right = 15.0
+texture_margin_bottom = 10.0

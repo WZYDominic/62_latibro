@@ -5,8 +5,8 @@ var active_tween: Tween = null
 var is_stopping := false
 
 # Music Fades In From Initial to Final, Fades Out From Final to Initial
-const INITIAL_VOLUME = -40
-const FINAL_VOLUME = 0
+const INITIAL_VOLUME = -50
+const FINAL_VOLUME = -10
 const FADE_TIME = 1.0
 
 func _ready() -> void:

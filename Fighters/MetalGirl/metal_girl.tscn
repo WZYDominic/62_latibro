@@ -1652,19 +1652,23 @@ unique_name_in_owner = true
 stream = ExtResource("20_q3xf0")
 volume_db = -3.152
 pitch_scale = 1.22
+bus = &"SFX"
 
 [node name="Projectile" type="AudioStreamPlayer2D" parent="Sfx" unique_id=338203956]
 stream = ExtResource("21_431mn")
 volume_db = -3.439
 pitch_scale = 1.05
+bus = &"SFX"
 
 [node name="Sword" type="AudioStreamPlayer2D" parent="Sfx" unique_id=2104311744]
 stream = ExtResource("22_p3tld")
 volume_db = -3.355
 pitch_scale = 1.2
+bus = &"SFX"
 
 [node name="HeavyDown" type="AudioStreamPlayer2D" parent="Sfx" unique_id=396943503]
 stream = ExtResource("23_47adg")
+bus = &"SFX"
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=772920719]
 replication_config = SubResource("SceneReplicationConfig_q3xf0")

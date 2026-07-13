@@ -19,6 +19,7 @@
 [ext_resource type="Resource" uid="uid://bu34b36hx1hui" path="res://Fighters/CrystalGuy/Attacks/lightSideAir.tres" id="12_2372f"]
 [ext_resource type="Resource" uid="uid://bve0sh8ujm0xd" path="res://Fighters/CrystalGuy/Attacks/lightDownAir.tres" id="13_80wpr"]
 [ext_resource type="Texture2D" uid="uid://dh8g0jdmsi43f" path="res://Assets/Character Sprites/CrystalGuy/animations/spritesheet/crystal_mauler.png" id="18_80wpr"]
+[ext_resource type="AudioStream" uid="uid://m5ywniwl35sk" path="res://Assets/Character Sprites/CrystalGuy/SFX/Mace_smash_ground4.ogg" id="20_cbu15"]
 [ext_resource type="AudioStream" uid="uid://dej736h3j1mue" path="res://Assets/Sounds/sfx/Character/General/land_2.wav" id="20_uq2c2"]
 [ext_resource type="AudioStream" uid="uid://c1hv83txixo0p" path="res://Assets/Sounds/sfx/Character/General/take_hit_1.wav" id="21_uq2c2"]
 
@@ -89,6 +90,18 @@ tracks/3/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [PackedVector2Array(-1, -24, 26, -24, 26, -38, -1, -38)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sfx/lightNeutral:playing")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
 }
 
 [sub_resource type="Animation" id="Animation_jjgla"]
@@ -729,6 +742,18 @@ tracks/4/keys = {
 "method": &"set_cancel_frames"
 }]
 }
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Sfx/lightNeutral:playing")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.16666669),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
 [sub_resource type="Animation" id="Animation_cbu15"]
 resource_name = "lightSideAir"
@@ -1053,6 +1078,13 @@ unique_name_in_owner = true
 stream = ExtResource("21_uq2c2")
 volume_db = -3.152
 pitch_scale = 1.22
+bus = &"SFX"
+
+[node name="lightNeutral" type="AudioStreamPlayer2D" parent="Sfx" unique_id=1540971320]
+stream = ExtResource("20_cbu15")
+volume_db = -5.0
+pitch_scale = 0.9
+bus = &"SFX"
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=254398517]
 replication_config = SubResource("SceneReplicationConfig_uq2c2")

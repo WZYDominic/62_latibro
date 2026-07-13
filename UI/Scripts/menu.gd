@@ -25,6 +25,7 @@ func _ready() -> void:
 	
 	connect_all_buttons(self)
 	
+	MusicManager.play_track(preload("res://Assets/Sounds/home-werefinallylanding-trimmed.mp3"))
 
 func handle_main_menu_animation():
 	# Get Screen Center

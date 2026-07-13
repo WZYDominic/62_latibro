@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 Persistence="*uid://1eel68p4ryb8"
 TransitionManager="*uid://bxqgqpg55mj70"
 NetworkManager="*uid://c5c6ew6ughvl6"
+MusicManager="*uid://cmarvhxuoqynw"
 
 [display]
 

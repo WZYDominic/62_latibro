@@ -11,8 +11,9 @@ var targets_hit: Array[Area2D] = []
 
 var spawner: Node2D
 
-# indicate if trap or projectile
-@export var is_trap: bool = false 
+# projectile type: normal, trap, knife
+@export var proj_type: String = "normal" 
+var is_planted: bool = false
 
 var direction: float = 1.0
 
@@ -20,6 +21,10 @@ var direction: float = 1.0
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var hit_box: Area2D = $HitBox
 @onready var collision_shape: CollisionShape2D = $HitBox/CollisionShape2D
+
+@onready var tp_zone: Area2D = $TPZone
+@onready var tp_shape: CollisionShape2D = $TPZone/CollisionShape2D
+@onready var tp_image: MeshInstance2D = $TPZone/Sprite2D
 
 func _ready() -> void:
 	hit_box.area_entered.connect(_on_hit_box_area_entered)
@@ -34,26 +39,47 @@ func _ready() -> void:
 		sprite_2d.flip_h = false
 		hit_box.scale.x = 1
 	
-	if is_trap:
+	if proj_type == "trap":
 		var angle = deg_to_rad(55.0)
 		velocity.x = speed * cos(angle) * direction
 		velocity.y = speed * sin(angle)
 		animation_player.play("trapThrow") 
+	elif proj_type == "knife":
+		tp_zone.hide()
+		velocity.x = 0.0
+		velocity.y = speed
+		animation_player.play("teleport")
 	else:
 		# projectiles goes straight ahead
 		velocity.x = speed * direction
 		velocity.y = 0.0
 		animation_player.play("throw") 
+	
+	await get_tree().physics_frame
+	if is_inside_tree():
+		_check_initial_killzone()
+
+func _check_initial_killzone() -> void:
+	for area in hit_box.get_overlapping_areas():
+		if "Killzone" in area.name or area.is_in_group("Killzone"):
+			queue_free()
+			return
 
 func _physics_process(delta: float) -> void:
-	if not is_on_floor():
+	for area in hit_box.get_overlapping_areas():
+		if "Killzone" in area.name or area.is_in_group("Killzone"):
+			#set_physics_process(false)
+			queue_free()
+			return
+	
+	if not is_on_floor() and not is_on_wall():
 		# make proj drop while in air due to gravity
 		velocity.y += custom_gravity * delta
 	else:
 		# Stop moving left/right when it hits the floor
 		velocity.x = move_toward(velocity.x, 0, 50.0)
 		
-		if is_trap:
+		if proj_type == "trap":
 			# reset record so trap detonation hurts
 			targets_hit.clear()
 			
@@ -62,6 +88,12 @@ func _physics_process(delta: float) -> void:
 			await animation_player.animation_finished
 			queue_free()
 			return
+		elif proj_type == "knife":
+			velocity = Vector2.ZERO
+			if not is_planted:
+				is_planted = true
+				tp_zone.show()
+				tp_image.show()
 		else:
 			# destroy projectile if on ground
 			queue_free() 
@@ -69,6 +101,10 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func _on_hit_box_area_entered(area: Area2D) -> void:
+	if "Killzone" in area.name or area.is_in_group("Killzone"):
+		set_physics_process(false)
+		queue_free()
+		return
 	
 	# prevents the projectile from re-hitting the same body
 	if area in targets_hit:
@@ -81,7 +117,7 @@ func _on_hit_box_area_entered(area: Area2D) -> void:
 	
 	# prevent self hit
 	if target.has_method("take_damage"):
-		if target.can_parry and !is_trap and target.is_facing_parry_position(global_position.x):
+		if target.can_parry and proj_type == "normal" and target.is_facing_parry_position(global_position.x):
 			velocity.x = -velocity.x
 			direction = -direction
 			sprite_2d.flip_h = !sprite_2d.flip_h
@@ -95,7 +131,7 @@ func _on_hit_box_area_entered(area: Area2D) -> void:
 			targets_hit.append(area)
 		
 		# allows trap to pass through body and not de-spawn
-		if is_trap: 
+		if proj_type == "trap" or proj_type == "knife":
 			return
 		
 		set_physics_process(false)
@@ -103,3 +139,14 @@ func _on_hit_box_area_entered(area: Area2D) -> void:
 	else:
 		set_physics_process(false)
 		queue_free() # Destroy the projectile
+
+func is_player_in_zone(player: CharacterBody2D) -> bool:
+	if not is_planted:
+		return false
+	
+	var distance = global_position.distance_to(player.global_position)
+	
+	if distance <= tp_shape.shape.radius:
+		return true
+	else:
+		return false

@@ -2,11 +2,6 @@
 
 [ext_resource type="Script" uid="uid://bshp0wfaen843" path="res://Fighters/Scripts/Damage.gd" id="1_6cefy"]
 
-[sub_resource type="Curve" id="Curve_6cefy"]
-_limits = [-2.0, 1.0, 0.0, 1.0]
-_data = [Vector2(0.29398665, -1.6471334), 0.0, 0.0, 0, 0]
-point_count = 1
-
 [resource]
 script = ExtResource("1_6cefy")
 attack_id = "heavyDownAir"
@@ -14,5 +9,4 @@ animation = "heavyDownAir"
 amount = 10.0
 stunTime = 0.3
 knock_y = 50.0
-move_y = SubResource("Curve_6cefy")
 metadata/_custom_type_script = "uid://bshp0wfaen843"

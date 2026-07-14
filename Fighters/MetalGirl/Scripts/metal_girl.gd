@@ -7,6 +7,9 @@ extends CharacterBase
 const LIGHTSIDEAIRMAX = 2
 var lightSideAirCount: int = LIGHTSIDEAIRMAX
 
+var active_knife: Node2D = null
+var is_teleporting: bool = false
+
 func _ready():
 	super._ready()
 	TRAIL_AIR_COLOR = Color("#CB5CFFE6")
@@ -53,44 +56,80 @@ func input_attack():
 	#if Input.is_action_just_pressed("heavyAttack_" + str(player_id)):
 	if is_buffered("heavyAttack_"):
 		consume_buffer("heavyAttack_")
+		
+		if vertical_direction > 0.2:
+			if is_instance_valid(active_knife) and active_knife.is_player_in_zone(self):
+				is_teleporting = true
+				update_direction()
+				toggle_flip_sprite()
+				current_damage = attack_lookup["heavyDownAir"]
+				change_state(State.ATTACK)
+				return true
+			else:
+				is_teleporting = false
+				update_direction()
+				toggle_flip_sprite()
+				current_damage = attack_lookup["heavyDown"]
+				change_state(State.ATTACK)
+				return true
+		
 		update_direction()
 		update_vertical_direction()
 		toggle_flip_sprite()
 		
 		if is_on_floor():
-			if vertical_direction > 0.2: 
-				current_damage = attack_lookup["heavyDown"]
+			if direction != 0:
+				current_damage = attack_lookup["heavySide"]
 			else:
-				if direction != 0:
-					current_damage = attack_lookup["heavySide"]
-				else:
-					current_damage = attack_lookup["heavyNeutral"]
-			
+				current_damage = attack_lookup["heavyNeutral"]
 		else:
-			if vertical_direction > 0.2:
-				current_damage = attack_lookup["heavyDownAir"]
+			if recoveries_remain > 0:
+				recoveries_remain -= 1
+				current_damage = attack_lookup["heavyAir"]
 			else:
-				if recoveries_remain > 0:
-					recoveries_remain -= 1
-					current_damage = attack_lookup["heavyAir"]
-				else:
-					return false
+				return false
 		change_state(State.ATTACK)
 		return true
 
 	return false
 
+func die():
+	cleanup_projectiles()
+	super.die()
+
 func state_attack(delta):
 	if current_damage != null and current_damage.attack_id == "heavyDownAir":
 		if jumps_remain > 0 and input_jump():
 			return
+	
+	if "is_teleporting" in self and self.is_teleporting and is_on_floor() and current_damage != null and current_damage.attack_id == "heavyDownAir":
+		if can_cancel and cancel_frames:
+			if input_attack() or input_jump():
+				return true
+		
+		z_index = -1
+		var progress = 0.0
+		if animation_player.current_animation_length > 0:
+			progress = animation_player.current_animation_position / animation_player.current_animation_length
+		if current_damage.move_y:
+			velocity.y = -1 * ATTACK_MOVEMENT_MULTIPLIER * current_damage.move_y.sample(progress)
+		else:
+			handle_y_movement(delta)
+		
+		if current_damage.move_x:
+			if !current_damage.lock_movement:
+				update_direction()
+				if direction != 0: attack_facing = sign(direction)
+			velocity.x = attack_facing * ATTACK_MOVEMENT_MULTIPLIER * current_damage.move_x.sample(progress)
+		else:
+			if !current_damage.lock_movement:
+				update_direction()
+			handle_x_movement(delta)
+		return
+	
 	super.state_attack(delta)
 
 func toggle_flip_sprite():
-	# Prevents flipping sprites in any of the Attacks
-	#if current_state == State.ATTACK:
-		#return
-
 	if direction > 0:
 		sprite.flip_h = false
 		hitbox.scale.x = 1
@@ -112,9 +151,12 @@ func toggle_flip_sprite():
 	#)
 
 # projectile spawn func
-func spawn_projectile(spawn_trap: bool):
+func spawn_projectile(p_type: String):
 
 	if projectile_scene:
+		if p_type == "knife" and is_instance_valid(active_knife):
+			active_knife.queue_free()
+		
 		var proj = projectile_scene.instantiate()
 		
 		if sprite.flip_h:
@@ -125,24 +167,46 @@ func spawn_projectile(spawn_trap: bool):
 			proj.direction = 1.0
 		
 		proj.global_position = projectile_spawn.global_position
+		proj.proj_type = p_type
 		
-		if spawn_trap:
+		if p_type == "trap":
 			proj.damage_resource = attack_lookup["heavyAir"]
-			proj.is_trap = true
+		elif p_type == "knife":
+			proj.damage_resource = attack_lookup["heavyDown"]
 		else:
 			proj.damage_resource = attack_lookup["heavyNeutral"]
-			proj.is_trap = false
 		
 		get_parent().add_child(proj)
-		
 		proj.spawner = self
-		#proj.add_collision_exception_with(hurtbox)
+		
+		if p_type == "knife":
+			active_knife = proj
+			proj.tree_exited.connect(func(): if active_knife == proj: active_knife = null)
 
 func throw_trap():
-	spawn_projectile(true)
+	spawn_projectile("trap")
 
 func throw_normal():
-	spawn_projectile(false)
+	spawn_projectile("normal")
+
+func throw_knife():
+	if is_teleporting:
+		execute_teleport()
+		is_teleporting = false
+	else:
+		spawn_projectile("knife")
+
+func execute_teleport():
+	if is_instance_valid(active_knife):
+		global_position = active_knife.global_position
+		active_knife.queue_free()
+		active_knife = null
+
+func cleanup_projectiles() -> void:
+	is_teleporting = false
+	if is_instance_valid(active_knife):
+		active_knife.queue_free()
+		active_knife = null
 
 func _on_hitbox_area_entered(area: Area2D) -> void:
 	super._on_hitbox_area_entered(area)

@@ -855,7 +855,7 @@ _data = {
 }
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_fvtkx"]
-radius = 220.0
+radius = 270.0
 
 [sub_resource type="SphereMesh" id="SphereMesh_b6kyn"]
 
@@ -903,6 +903,6 @@ debug_color = Color(1, 1, 1, 0.12156863)
 [node name="Sprite2D" type="MeshInstance2D" parent="TPZone" unique_id=827768931]
 visible = false
 modulate = Color(0.64, 0.62762666, 0.4544, 0.15686275)
-position = Vector2(-3.7252903e-06, -53.99993)
-scale = Vector2(440.49887, 440.0001)
+position = Vector2(-7.6293945e-06, -53.99994)
+scale = Vector2(540.6123, 540.00006)
 mesh = SubResource("SphereMesh_b6kyn")

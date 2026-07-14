@@ -23,6 +23,17 @@ shader_parameter/modulate_tint = Color(1, 1, 1, 1)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pf2tu"]
 size = Vector2(18.41864, 38.25087)
 
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_6pii0"]
+properties/0/path = NodePath(".:global_transform")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:velocity")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath(".:facing")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+
 [node name="hammer_projectile" type="CharacterBody2D" unique_id=1230409101]
 collision_layer = 4
 collision_mask = 3
@@ -47,3 +58,6 @@ position = Vector2(0.54491997, 0.5135062)
 rotation = 2.3265238
 shape = SubResource("RectangleShape2D_pf2tu")
 debug_color = Color(1, 0, 0.15686275, 0.41960785)
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1226148201]
+replication_config = SubResource("SceneReplicationConfig_6pii0")

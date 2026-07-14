@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cgt7myvwwvbko"
+path="res://.godot/imported/mace_air1.ogg-97d277faf8a72e335f18b1668a35ccd9.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Character Sprites/CrystalGuy/SFX/mace_air1.ogg"
+dest_files=["res://.godot/imported/mace_air1.ogg-97d277faf8a72e335f18b1668a35ccd9.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

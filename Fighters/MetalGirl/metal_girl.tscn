@@ -1522,29 +1522,6 @@ height = 42.0
 radius = 6.666668
 height = 34.666668
 
-[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_q3xf0"]
-properties/0/path = NodePath(".:global_position")
-properties/0/spawn = true
-properties/0/replication_mode = 1
-properties/1/path = NodePath(".:direction")
-properties/1/spawn = true
-properties/1/replication_mode = 2
-properties/2/path = NodePath(".:damage_accumulate")
-properties/2/spawn = true
-properties/2/replication_mode = 1
-properties/3/path = NodePath(".:velocity")
-properties/3/spawn = true
-properties/3/replication_mode = 1
-properties/4/path = NodePath("Sprite2D:flip_h")
-properties/4/spawn = true
-properties/4/replication_mode = 2
-properties/5/path = NodePath("HitBox:scale")
-properties/5/spawn = true
-properties/5/replication_mode = 2
-properties/6/path = NodePath(".:platform_collision_disabled")
-properties/6/spawn = true
-properties/6/replication_mode = 2
-
 [node name="MetalGirl" type="CharacterBody2D" unique_id=197933086]
 scale = Vector2(0.9, 0.9)
 collision_layer = 4
@@ -1636,7 +1613,3 @@ bus = &"SFX"
 [node name="HeavyDown" type="AudioStreamPlayer2D" parent="Sfx" unique_id=396943503]
 stream = ExtResource("23_47adg")
 bus = &"SFX"
-
-[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=772920719]
-replication_config = SubResource("SceneReplicationConfig_q3xf0")
-visibility_update_mode = 1

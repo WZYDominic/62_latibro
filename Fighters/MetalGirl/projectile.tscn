@@ -859,6 +859,23 @@ radius = 270.0
 
 [sub_resource type="SphereMesh" id="SphereMesh_b6kyn"]
 
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_b6kyn"]
+properties/0/path = NodePath(".:velocity")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:global_position")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath(".:direction")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+properties/3/path = NodePath("Sprite2D:flip_h")
+properties/3/spawn = true
+properties/3/replication_mode = 1
+properties/4/path = NodePath("HitBox:scale")
+properties/4/spawn = true
+properties/4/replication_mode = 1
+
 [node name="Projectile" type="CharacterBody2D" unique_id=1480656599]
 collision_layer = 4
 collision_mask = 3
@@ -906,3 +923,6 @@ modulate = Color(0.64, 0.62762666, 0.4544, 0.15686275)
 position = Vector2(-7.6293945e-06, -53.99994)
 scale = Vector2(540.6123, 540.00006)
 mesh = SubResource("SphereMesh_b6kyn")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1929060152]
+replication_config = SubResource("SceneReplicationConfig_b6kyn")

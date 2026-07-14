@@ -265,7 +265,7 @@ tracks/6/path = NodePath("HitBox/CollisionShape2D:visible")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
-"times": PackedFloat32Array(0.083341666),
+"times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [false]
@@ -277,7 +277,7 @@ tracks/7/path = NodePath("HitBox/CollisionShape2D:disabled")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
-"times": PackedFloat32Array(0.083341666),
+"times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
@@ -470,10 +470,10 @@ tracks/14/keys = {
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ukxtt"]
 resource_local_to_scene = true
-size = Vector2(3.000001, 2)
+size = Vector2(2, 10)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fj6lp"]
-size = Vector2(2, 12.727922)
+size = Vector2(0, 0)
 
 [sub_resource type="Animation" id="Animation_4ahyx"]
 resource_name = "trapLand"
@@ -889,7 +889,7 @@ texture = ExtResource("6_fvtkx")
 libraries/ = SubResource("AnimationLibrary_s1gc5")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1108096129]
-position = Vector2(3.5, -1)
+position = Vector2(1.0000005, 4)
 scale = Vector2(0.9999999, 0.9999999)
 shape = SubResource("RectangleShape2D_ukxtt")
 debug_color = Color(0, 0.5948965, 0.7303337, 0.41960785)
@@ -900,8 +900,7 @@ collision_mask = 17
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=1396699288]
 visible = false
-position = Vector2(4.7683716e-07, -4)
-rotation = 2.3561945
+position = Vector2(1.4999998, -5)
 scale = Vector2(0.9999999, 0.9999999)
 shape = SubResource("RectangleShape2D_fj6lp")
 disabled = true

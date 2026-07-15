@@ -243,4 +243,4 @@ func exit_state(state):
 		var col_shape = get_node_or_null("CollisionShape2D")
 		if col_shape:
 			col_shape.visible = true
-			col_shape.set_defered("disabled", false)
+			col_shape.set_deferred("disabled", false)

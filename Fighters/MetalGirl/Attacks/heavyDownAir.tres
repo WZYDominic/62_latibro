@@ -9,4 +9,5 @@ animation = "heavyDownAir"
 amount = 10.0
 stunTime = 0.3
 knock_y = 50.0
+lock_movement = true
 metadata/_custom_type_script = "uid://bshp0wfaen843"

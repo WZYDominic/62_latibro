@@ -133,6 +133,7 @@ func toggle_flip_sprite():
 	if direction > 0:
 		sprite.flip_h = false
 		hitbox.scale.x = 1
+		hurtbox.scale.x = 1
 		#proj spawn
 		if projectile_spawn:
 			projectile_spawn.position.x = abs(projectile_spawn.position.x)
@@ -140,6 +141,7 @@ func toggle_flip_sprite():
 	elif direction < 0:
 		sprite.flip_h = true
 		hitbox.scale.x = -1
+		hurtbox.scale.x = -1
 		#proj spawn
 		if projectile_spawn:
 			projectile_spawn.position.x = -abs(projectile_spawn.position.x)
@@ -219,3 +221,26 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 				lightSideAirCount += 1
 			velocity.y = JUMP_VELOCITY * 1.1
 			can_cancel = false
+
+@rpc("authority", "call_remote", "reliable")
+func rpc_sync_is_teleporting(val: bool) -> void:
+	is_teleporting = val
+
+func change_state(new_state):
+	if is_local_authority():
+		if multiplayer.multiplayer_peer != null and not multiplayer.multiplayer_peer is OfflineMultiplayerPeer:
+			rpc_sync_is_teleporting.rpc(is_teleporting)
+	super.change_state(new_state)
+
+func exit_state(state):
+	super.exit_state(state)
+	
+	if state == State.ATTACK:
+		if hurtbox:
+			hurtbox.visible = true
+			hurtbox.set_deferred("monitorable", true)
+		
+		var col_shape = get_node_or_null("CollisionShape2D")
+		if col_shape:
+			col_shape.visible = true
+			col_shape.set_defered("disabled", false)

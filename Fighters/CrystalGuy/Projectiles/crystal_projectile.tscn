@@ -172,6 +172,9 @@ properties/2/replication_mode = 1
 properties/3/path = NodePath(".:launched")
 properties/3/spawn = true
 properties/3/replication_mode = 1
+properties/4/path = NodePath("Sprite2D:flip_h")
+properties/4/spawn = true
+properties/4/replication_mode = 1
 
 [node name="CrystalProjectile" type="CharacterBody2D" unique_id=1219674913]
 collision_layer = 4

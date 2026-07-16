@@ -755,7 +755,6 @@ func _on_animation_finished(anim_name: String) -> void:
 
 # DAMAGE & KNOCKBACK
 func take_damage(damage : Damage, attacker_x: float = 0.0):
-	print('1')
 	#prints("take_damage on", name, "| my unique_id:", multiplayer.get_unique_id(), "| node authority:", get_multiplayer_authority(), "| amount:", damage.amount)
 	hurtSfx.play()
 

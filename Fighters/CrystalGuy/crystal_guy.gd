@@ -155,7 +155,7 @@ func spawn_hammer_networked(spawn_pos: Vector2, facing_dir: float, attack_id: St
 	active_hammer = proj
 
 func _on_hammer_returned() -> void:
-	print(name, " _on_hammer_returned fired | unique_id: ", multiplayer.get_unique_id())
+	#print(name, " _on_hammer_returned fired | unique_id: ", multiplayer.get_unique_id())
 	active_hammer = null
 	hammer_cooldown_timer = HAMMER_COOLDOWN
 	set_collision_mask_value(2,true)

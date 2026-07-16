@@ -755,8 +755,8 @@ func _on_animation_finished(anim_name: String) -> void:
 
 # DAMAGE & KNOCKBACK
 func take_damage(damage : Damage, attacker_x: float = 0.0):
-	#prints(damage.amount)
-	#prints(damage.attack_id)
+	print('1')
+	#prints("take_damage on", name, "| my unique_id:", multiplayer.get_unique_id(), "| node authority:", get_multiplayer_authority(), "| amount:", damage.amount)
 	hurtSfx.play()
 
 	# Handle Taking Damage
@@ -832,6 +832,16 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 	target.pending_damage = current_damage
 	target.pending_attacker_x = global_position.x
 	can_cancel = true
+
+# Called by projectile scenes for syncing projectiles
+@rpc("any_peer", "call_local", "reliable")
+func request_take_damage(attack_id: String, attacker_x: float) -> void:
+	if not is_local_authority():
+		return
+	if not attack_lookup.has(attack_id):
+		push_error("request_take_damage: unknown attack_id " + attack_id)
+		return
+	take_damage(attack_lookup[attack_id], attacker_x)
 
 # Called in AnimationPlayer
 func set_cancel_frames(value: bool) -> void:
@@ -1084,3 +1094,6 @@ func is_local_authority() -> bool:
 	if not multiplayer.has_multiplayer_peer() or multiplayer.multiplayer_peer is OfflineMultiplayerPeer:
 		return true
 	return is_multiplayer_authority()
+
+func is_networked() -> bool:
+	return multiplayer.multiplayer_peer != null and not multiplayer.multiplayer_peer is OfflineMultiplayerPeer

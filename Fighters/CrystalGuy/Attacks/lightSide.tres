@@ -4,14 +4,14 @@
 
 [sub_resource type="Curve" id="Curve_fr0ld"]
 _limits = [-1.0, 0.0, 0.0, 1.0]
-_data = [Vector2(0.07000001, -0.21348321), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+_data = [Vector2(0, -0.13483146), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [resource]
 script = ExtResource("1_fr0ld")
 attack_id = "lightSide"
 animation = "lightSide"
-amount = 3.0
+amount = 5.0
 stunTime = 0.3
 knock_x = 100.0
 knock_y = -100.0

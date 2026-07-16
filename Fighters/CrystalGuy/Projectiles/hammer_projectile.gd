@@ -32,9 +32,12 @@ func _ready() -> void:
 	scale.x = facing
 	await get_tree().process_frame
 	spawn_position = global_position
-	_start_outgoing_tween()
+	if owner_character.is_local_authority():
+		_start_outgoing_tween()
 
 func _physics_process(delta: float) -> void:
+	if not owner_character.is_local_authority():
+		return
 	match phase:
 		Phase.OUTGOING: _phase_outgoing()
 		Phase.RETURNING: _phase_returning(delta)
@@ -71,7 +74,8 @@ func _phase_returning(delta) -> void:
 	if global_position == spawn:
 	#if to_spawn.length() <= PICKUP_RANGE:
 		hammer_returned.emit()
-		queue_free()
+		_despawn()
+		#queue_free()
 
 func _phase_stuck(delta) -> void:
 	var spawn = owner_character.get_node("HammerProjectile").global_position
@@ -134,7 +138,8 @@ func _phase_adjusting(delta) -> void:
 	#print('6')
 	owner_character.velocity.x = facing * MOMENTUM
 	hammer_returned.emit()
-	queue_free()
+	_despawn()
+	#queue_free()
 	return
 
 func _enter_returning() -> void:
@@ -154,6 +159,9 @@ func _enter_adjusting() -> void:
 	is_on_flat_floor = true
 
 func _on_hitbox_area_entered(area: Area2D) -> void:
+	if not owner_character.is_local_authority():
+		return
+	
 	if area == owner_hurtbox:
 		return
 	
@@ -171,4 +179,21 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 			_enter_returning()
 			return
 	
-	target.take_damage(damage, global_position.x)
+	if owner_character.is_networked():
+		target.rpc_id(target.get_multiplayer_authority(), "request_take_damage", damage.attack_id, global_position.x)
+	else:
+		target.request_take_damage(damage.attack_id, global_position.x)
+	#target.take_damage(damage, global_position.x)
+	
+
+func _despawn() -> void:
+	if not owner_character.is_local_authority():
+		return
+	if owner_character.is_networked():
+		rpc("_do_despawn")
+	else:
+		_do_despawn()
+
+@rpc("call_local", "reliable")
+func _do_despawn() -> void:
+	queue_free()

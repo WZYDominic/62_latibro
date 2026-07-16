@@ -23,13 +23,16 @@ func _ready() -> void:
 	
 
 func _physics_process(delta: float) -> void:
+	if not owner_character.is_local_authority():
+		return
 	if not launched:
 		global_position = owner_character.get_node("CrystalProjectile").global_position
 		return
 	velocity.x = facing * current_speed
 	move_and_slide()
 	if is_on_wall() or is_on_floor():
-		queue_free()
+		_despawn()
+		#queue_free()
 
 func _on_spawn_finished(anim_name: String) -> void:
 	if anim_name != "crystalSpawn":
@@ -38,6 +41,9 @@ func _on_spawn_finished(anim_name: String) -> void:
 	launched = true
 
 func _on_hitbox_area_entered(area: Area2D) -> void:
+	if not owner_character.is_local_authority():
+		return
+	
 	if area == owner_hurtbox:
 		return
 		
@@ -56,9 +62,23 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 			owner_hurtbox = area
 			return
 	
-	target.take_damage(damage, global_position.x)
-	queue_free()
+	if owner_character.is_networked():
+		target.rpc_id(target.get_multiplayer_authority(), "request_take_damage", damage.attack_id, global_position.x)
+	else:
+		target.request_take_damage(damage.attack_id, global_position.x)
+	#target.take_damage(damage, global_position.x)
+	_despawn()
+	#queue_free()
 
 # Killzone Queue Free
-func die():
+func _despawn() -> void:
+	if not owner_character.is_local_authority():
+		return
+	if owner_character.is_networked():
+		rpc("_do_despawn")
+	else:
+		_do_despawn()
+ 
+@rpc("call_local", "reliable")
+func _do_despawn() -> void:
 	queue_free()

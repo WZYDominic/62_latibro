@@ -90,36 +90,95 @@ func spawn_projectile(spawn_type: String):
 	if current_state != State.ATTACK:
 		return
 	
+	if not is_local_authority():
+		return
+	
 	match spawn_type:
 		"crystal":
 			$CrystalProjectile.position.x = abs($CrystalProjectile.position.x) * attack_facing
-			var proj = crystal_projectile.instantiate()
-			proj.facing = attack_facing
-			proj.damage = current_damage
-			proj.owner_hurtbox = hurtbox
-			proj.owner_character = self
-			get_parent().add_child(proj)
-			proj.global_position = $CrystalProjectile.global_position
+			var spawn_id = "%d_%d" % [multiplayer.get_unique_id(), Time.get_ticks_msec()]
+			if is_networked():
+				rpc("spawn_crystal_networked", $CrystalProjectile.global_position, attack_facing, current_damage.attack_id, spawn_id)
+			else:
+				spawn_crystal_networked($CrystalProjectile.global_position, attack_facing, current_damage.attack_id, spawn_id)
+			#$CrystalProjectile.position.x = abs($CrystalProjectile.position.x) * attack_facing
+			#var proj = crystal_projectile.instantiate()
+			#proj.facing = attack_facing
+			#proj.damage = current_damage
+			#proj.owner_hurtbox = hurtbox
+			#proj.owner_character = self
+			#get_parent().add_child(proj)
+			#proj.global_position = $CrystalProjectile.global_position
 		
 		"hammer":
 			$HammerProjectile.position.x = abs($HammerProjectile.position.x) * attack_facing
-			var proj = hammer_projectile.instantiate()
-			proj.facing = attack_facing
-			proj.damage = current_damage
-			proj.owner_hurtbox = hurtbox
-			proj.owner_character = self
-			proj.hammer_returned.connect(_on_hammer_returned)
-			get_parent().add_child(proj)
-			proj.global_position = $HammerProjectile.global_position
-			active_hammer = proj
+			var spawn_id = "%d_%d" % [multiplayer.get_unique_id(), Time.get_ticks_msec()]
+			if is_networked():
+				rpc("spawn_hammer_networked", $HammerProjectile.global_position, attack_facing, current_damage.attack_id, spawn_id)
+			else:
+				spawn_hammer_networked($HammerProjectile.global_position, attack_facing, current_damage.attack_id, spawn_id)
+			#$HammerProjectile.position.x = abs($HammerProjectile.position.x) * attack_facing
+			#var proj = hammer_projectile.instantiate()
+			#proj.facing = attack_facing
+			#proj.damage = current_damage
+			#proj.owner_hurtbox = hurtbox
+			#proj.owner_character = self
+			#proj.hammer_returned.connect(_on_hammer_returned)
+			#get_parent().add_child(proj)
+			#proj.global_position = $HammerProjectile.global_position
+			#active_hammer = proj
+
+@rpc("call_local", "reliable")
+func spawn_crystal_networked(spawn_pos: Vector2, facing_dir: float, attack_id: String, spawn_id: String) -> void:
+	var proj = crystal_projectile.instantiate()
+	proj.name = "Crystal_" + spawn_id
+	proj.facing = facing_dir
+	proj.damage = attack_lookup[attack_id]
+	proj.owner_hurtbox = hurtbox
+	proj.owner_character = self
+	proj.set_multiplayer_authority(get_multiplayer_authority())
+	get_parent().add_child(proj)
+	proj.global_position = spawn_pos
+
+@rpc("call_local", "reliable")
+func spawn_hammer_networked(spawn_pos: Vector2, facing_dir: float, attack_id: String, spawn_id: String) -> void:
+	var proj = hammer_projectile.instantiate()
+	proj.name = "Hammer_" + spawn_id
+	proj.facing = facing_dir
+	proj.damage = attack_lookup[attack_id]
+	proj.owner_hurtbox = hurtbox
+	proj.owner_character = self
+	proj.set_multiplayer_authority(get_multiplayer_authority())
+	proj.hammer_returned.connect(_on_hammer_returned)
+	get_parent().add_child(proj)
+	proj.global_position = spawn_pos
+	active_hammer = proj
 
 func _on_hammer_returned() -> void:
+	print(name, " _on_hammer_returned fired | unique_id: ", multiplayer.get_unique_id())
 	active_hammer = null
-	animation_player.speed_scale = 1
 	hammer_cooldown_timer = HAMMER_COOLDOWN
 	set_collision_mask_value(2,true)
-
 	update_direction()
+	
+	if is_networked():
+		rpc("_sync_hammer_returned")
+	else:
+		_sync_hammer_returned()
+	#active_hammer = null
+	#animation_player.speed_scale = 1
+	#hammer_cooldown_timer = HAMMER_COOLDOWN
+	#set_collision_mask_value(2,true)
+#
+	#update_direction()
+	#if is_on_floor():
+		#change_state(State.IDLE if direction == 0 else State.RUN)
+	#else:
+		#change_state(State.FALL)
+
+@rpc("call_local", "reliable")
+func _sync_hammer_returned() -> void:
+	animation_player.speed_scale = 1
 	if is_on_floor():
 		change_state(State.IDLE if direction == 0 else State.RUN)
 	else:

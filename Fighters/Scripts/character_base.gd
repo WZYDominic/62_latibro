@@ -5,7 +5,7 @@ class_name CharacterBase
 
 #region Initialisations
 # Movement Stats
-const SPEED: float = 200.0
+const SPEED: float = 170.0
 const ACCELERATION: float = 5.5
 const AIR_ACCELERATION: float = 5.5
 const FRICTION: float = 7.0

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bpk4m4oua7gql"
+path="res://.godot/imported/yodguard-warp-magic-6-382387.wav-ddcc3643a71f0784c7d8eaea4aac7188.sample"
+
+[deps]
+
+source_file="res://Assets/Character Sprites/MetalGirl/SFX/yodguard-warp-magic-6-382387.wav"
+dest_files=["res://.godot/imported/yodguard-warp-magic-6-382387.wav-ddcc3643a71f0784c7d8eaea4aac7188.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

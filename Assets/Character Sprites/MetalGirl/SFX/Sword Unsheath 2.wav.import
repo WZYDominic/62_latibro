@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dpw0u8aw7rlu3"
+path="res://.godot/imported/Sword Unsheath 2.wav-813bd7c45a8284df69dace66cf9c0147.sample"
+
+[deps]
+
+source_file="res://Assets/Character Sprites/MetalGirl/SFX/Sword Unsheath 2.wav"
+dest_files=["res://.godot/imported/Sword Unsheath 2.wav-813bd7c45a8284df69dace66cf9c0147.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

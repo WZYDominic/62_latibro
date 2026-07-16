@@ -23,6 +23,8 @@
 [ext_resource type="AudioStream" uid="uid://di0kqdhq1dpvk" path="res://Assets/Character Sprites/MetalGirl/SFX/Projectile.wav" id="21_431mn"]
 [ext_resource type="AudioStream" uid="uid://0uuhf17slecq" path="res://Assets/Character Sprites/MetalGirl/SFX/Sword Attack 2.wav" id="22_p3tld"]
 [ext_resource type="AudioStream" uid="uid://ct6vj310ktm11" path="res://Assets/Character Sprites/MetalGirl/SFX/Rock Wall 2.wav" id="23_47adg"]
+[ext_resource type="AudioStream" uid="uid://de02o6wtv46v7" path="res://Assets/Character Sprites/MetalGirl/SFX/Sword Impact Hit 3.wav" id="24_vh2lf"]
+[ext_resource type="AudioStream" uid="uid://bpk4m4oua7gql" path="res://Assets/Character Sprites/MetalGirl/SFX/yodguard-warp-magic-6-382387.wav" id="25_k8kld"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lv3fw"]
 resource_local_to_scene = true
@@ -366,6 +368,18 @@ tracks/6/keys = {
 "update": 0,
 "values": [Vector2(22.222223, -24.444447)]
 }
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Sfx/TPplace:playing")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.083333336),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
 [sub_resource type="Animation" id="Animation_p3tld"]
 resource_name = "heavyDownAir"
@@ -443,6 +457,18 @@ tracks/5/keys = {
 "args": [],
 "method": &"execute_teleport"
 }]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Sfx/TP:playing")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.26666668),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
 [sub_resource type="Animation" id="Animation_1bx3s"]
@@ -1636,6 +1662,14 @@ bus = &"SFX"
 [node name="HeavyDown" type="AudioStreamPlayer2D" parent="Sfx" unique_id=396943503]
 stream = ExtResource("23_47adg")
 bus = &"SFX"
+
+[node name="TPplace" type="AudioStreamPlayer2D" parent="Sfx" unique_id=123705726]
+stream = ExtResource("24_vh2lf")
+pitch_scale = 1.26
+
+[node name="TP" type="AudioStreamPlayer2D" parent="Sfx" unique_id=767159683]
+stream = ExtResource("25_k8kld")
+pitch_scale = 0.89
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=772920719]
 replication_config = SubResource("SceneReplicationConfig_q3xf0")

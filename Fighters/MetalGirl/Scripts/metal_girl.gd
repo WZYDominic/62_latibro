@@ -200,6 +200,8 @@ func throw_knife():
 
 func execute_teleport():
 	if is_instance_valid(active_knife):
+		input_buffer.clear()
+		velocity = Vector2.ZERO
 		global_position = active_knife.global_position
 		active_knife.queue_free()
 		active_knife = null

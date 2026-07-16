@@ -1570,6 +1570,9 @@ properties/5/replication_mode = 2
 properties/6/path = NodePath(".:platform_collision_disabled")
 properties/6/spawn = true
 properties/6/replication_mode = 2
+properties/7/path = NodePath(".:stun_timer")
+properties/7/spawn = true
+properties/7/replication_mode = 1
 
 [node name="MetalGirl" type="CharacterBody2D" unique_id=197933086]
 scale = Vector2(0.9, 0.9)

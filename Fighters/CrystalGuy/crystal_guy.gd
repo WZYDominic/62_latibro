@@ -188,7 +188,8 @@ func cleanup_projectiles() -> void:
 	if active_hammer != null:
 		hammer_cooldown_timer = HAMMER_COOLDOWN
 		set_collision_mask_value(2,true)
-		active_hammer.queue_free()
+		active_hammer._despawn()
+		#active_hammer.queue_free()
 		active_hammer = null
 
 func take_damage(damage: Damage, attacker_x: float = 0.0):

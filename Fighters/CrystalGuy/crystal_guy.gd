@@ -96,7 +96,7 @@ func spawn_projectile(spawn_type: String):
 	match spawn_type:
 		"crystal":
 			$CrystalProjectile.position.x = abs($CrystalProjectile.position.x) * attack_facing
-			var spawn_id = "%d_%d" % [multiplayer.get_unique_id(), Time.get_ticks_msec()]
+			var spawn_id = "%d_%d" % [player_id, Time.get_ticks_msec()]
 			if is_networked():
 				rpc("spawn_crystal_networked", $CrystalProjectile.global_position, attack_facing, current_damage.attack_id, spawn_id)
 			else:
@@ -112,7 +112,7 @@ func spawn_projectile(spawn_type: String):
 		
 		"hammer":
 			$HammerProjectile.position.x = abs($HammerProjectile.position.x) * attack_facing
-			var spawn_id = "%d_%d" % [multiplayer.get_unique_id(), Time.get_ticks_msec()]
+			var spawn_id = "%d_%d" % [player_id, Time.get_ticks_msec()]
 			if is_networked():
 				rpc("spawn_hammer_networked", $HammerProjectile.global_position, attack_facing, current_damage.attack_id, spawn_id)
 			else:

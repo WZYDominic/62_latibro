@@ -8,6 +8,10 @@ func _ready() -> void:
 	focus_entered.connect(func(): menu_focused.emit(self))
 
 func _on_pressed() -> void:
+	if multiplayer.multiplayer_peer:
+		multiplayer.multiplayer_peer.close()
+	multiplayer.multiplayer_peer = null
+	
 	var char_select_resource = load(GAME_SCENE_PATH)
 	var next_scene = char_select_resource.instantiate()
 	

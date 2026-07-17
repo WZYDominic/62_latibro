@@ -872,6 +872,13 @@ func get_parried(parrier_x: float):
 	
 	change_state(State.STUN)
 
+@rpc("call_local", "reliable")
+func _spawn_parry_particles(pos: Vector2) -> void:
+	var effect = PARRY_PARTICLE_EFFECT.instantiate()
+	get_tree().current_scene.add_child(effect)
+	effect.global_position = pos
+	effect.burst()
+
 # HELPERS
 func is_buffered(action_prefix: String) -> bool:
 	var action = action_prefix + str(local_input_id)

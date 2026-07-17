@@ -170,10 +170,15 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 	if target.can_parry and target.current_state == target.State.PARRY:
 		if target.is_facing_parry_position(global_position.x):
 			# Particle Effect
-			var effect = PARRY_PARTICLE_EFFECT.instantiate()
-			get_tree().current_scene.add_child(effect)
-			effect.global_position = target.global_position - Vector2(0,31.5)
-			effect.burst()
+			var effect_pos = target.global_position - Vector2(0, 31.5)
+			if owner_character.is_networked():
+				owner_character.rpc("_spawn_parry_particles", effect_pos)
+			else:
+				owner_character._spawn_parry_particles(effect_pos)
+			#var effect = PARRY_PARTICLE_EFFECT.instantiate()
+			#get_tree().current_scene.add_child(effect)
+			#effect.global_position = target.global_position - Vector2(0,31.5)
+			#effect.burst()
 			# Handle Parry
 			owner_character.set_collision_mask_value(2, true)
 			_enter_returning()

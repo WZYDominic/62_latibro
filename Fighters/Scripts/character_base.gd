@@ -872,6 +872,7 @@ func get_parried(parrier_x: float):
 	
 	change_state(State.STUN)
 
+# Called by Projectiles to sync the Particle Effects
 @rpc("call_local", "reliable")
 func _spawn_parry_particles(pos: Vector2) -> void:
 	var effect = PARRY_PARTICLE_EFFECT.instantiate()

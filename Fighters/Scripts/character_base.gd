@@ -745,6 +745,8 @@ func input_dash_parry():
 func input_attack(): pass
 
 func _on_animation_finished(anim_name: String) -> void:
+	if not is_local_authority():
+		return
 	
 	if current_state == State.ATTACK or current_state == State.PARRY:
 		update_direction()
@@ -755,7 +757,7 @@ func _on_animation_finished(anim_name: String) -> void:
 
 # DAMAGE & KNOCKBACK
 func take_damage(damage : Damage, attacker_x: float = 0.0):
-	#prints("take_damage on", name, "| my unique_id:", multiplayer.get_unique_id(), "| node authority:", get_multiplayer_authority(), "| amount:", damage.amount)
+	print("[take_damage] ENTER on ", name, " | my_id=", multiplayer.get_unique_id(), " | amount=", damage.amount, " | frame=", Engine.get_physics_frames())
 	hurtSfx.play()
 
 	# Handle Taking Damage
@@ -834,13 +836,16 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 
 # Called by projectile scenes for syncing projectiles
 @rpc("any_peer", "call_local", "reliable")
-func request_take_damage(attack_id: String, attacker_x: float) -> void:
+func request_take_damage(attacker_path: NodePath, attack_id: String, attacker_x: float) -> void:
+	print("[request_take_damage] target=", name, " my_id=", multiplayer.get_unique_id(), " node_authority=", get_multiplayer_authority(), " sender=", multiplayer.get_remote_sender_id(), " is_local_authority=", is_local_authority())
 	if not is_local_authority():
 		return
-	if not attack_lookup.has(attack_id):
+	var attacker = get_node_or_null(attacker_path)
+	if attacker == null or not attacker.attack_lookup.has(attack_id):
 		push_error("request_take_damage: unknown attack_id " + attack_id)
 		return
-	take_damage(attack_lookup[attack_id], attacker_x)
+	print("[request_take_damage] APPLYING damage from", attacker.name)
+	take_damage(attacker.attack_lookup[attack_id], attacker_x)
 
 # Called in AnimationPlayer
 func set_cancel_frames(value: bool) -> void:

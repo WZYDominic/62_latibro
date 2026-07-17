@@ -180,9 +180,9 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 			return
 	
 	if owner_character.is_networked():
-		target.rpc_id(target.get_multiplayer_authority(), "request_take_damage", damage.attack_id, global_position.x)
+		target.rpc_id(target.get_multiplayer_authority(), "request_take_damage", owner_character.get_path(), damage.attack_id, global_position.x)
 	else:
-		target.request_take_damage(damage.attack_id, global_position.x)
+		target.request_take_damage(owner_character.get_path(), damage.attack_id, global_position.x)
 	#target.take_damage(damage, global_position.x)
 	
 

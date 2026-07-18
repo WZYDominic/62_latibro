@@ -3,8 +3,8 @@
 [ext_resource type="Script" uid="uid://bshp0wfaen843" path="res://Fighters/Scripts/Damage.gd" id="1_77oo6"]
 
 [sub_resource type="Curve" id="Curve_77oo6"]
-_data = [Vector2(0.21, 1), 0.0, 0.0, 0, 0, Vector2(0.43, 0.46067423), 0.0, 0.0, 0, 0, Vector2(0.99, 0.15730345), 0.0, 0.0, 0, 0]
-point_count = 3
+_data = [Vector2(0.165, 0.516854), 0.0, 0.0, 0, 0, Vector2(0.32999998, 0.08988774), 0.0, 0.0, 0, 0]
+point_count = 2
 
 [resource]
 script = ExtResource("1_77oo6")

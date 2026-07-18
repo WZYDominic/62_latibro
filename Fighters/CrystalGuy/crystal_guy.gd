@@ -7,9 +7,17 @@ var active_hammer: Node2D = null
 const HAMMER_COOLDOWN = 0.25
 var hammer_cooldown_timer: float = 0.0
 
+@onready var sfx_player: AudioStreamPlayer2D = %attackSfx
+
 func _ready():
 	super._ready()
+	
 	TRAIL_AIR_COLOR = Color("#5CE1FFE6")
+	
+	var poly_stream = AudioStreamPolyphonic.new()
+	poly_stream.polyphony = 8
+	sfx_player.stream = poly_stream
+	sfx_player.play()
 
 # MAIN LOOP
 func _physics_process(delta: float) -> void:
@@ -195,3 +203,9 @@ func cleanup_projectiles() -> void:
 func take_damage(damage: Damage, attacker_x: float = 0.0):
 	cleanup_projectiles()
 	super.take_damage(damage, attacker_x)
+
+func play_sfx(stream: AudioStream, volume_db: float = 0.0, pitch_scale: float = 1.0, start_offset: float = 0.0) -> void:
+	var playback: AudioStreamPlaybackPolyphonic = sfx_player.get_stream_playback()
+	if playback == null:
+		return
+	playback.play_stream(stream, start_offset, volume_db, pitch_scale)

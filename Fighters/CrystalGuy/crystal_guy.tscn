@@ -19,9 +19,11 @@
 [ext_resource type="Resource" uid="uid://bu34b36hx1hui" path="res://Fighters/CrystalGuy/Attacks/lightSideAir.tres" id="12_2372f"]
 [ext_resource type="Resource" uid="uid://bve0sh8ujm0xd" path="res://Fighters/CrystalGuy/Attacks/lightDownAir.tres" id="13_80wpr"]
 [ext_resource type="Texture2D" uid="uid://dh8g0jdmsi43f" path="res://Assets/Character Sprites/CrystalGuy/animations/spritesheet/crystal_mauler.png" id="18_80wpr"]
-[ext_resource type="AudioStream" uid="uid://m5ywniwl35sk" path="res://Assets/Character Sprites/CrystalGuy/SFX/mace_ground4.ogg" id="20_cbu15"]
+[ext_resource type="AudioStream" uid="uid://dq7bop1utvloa" path="res://Assets/Character Sprites/CrystalGuy/SFX/mace_ground1.ogg" id="20_om47d"]
 [ext_resource type="AudioStream" uid="uid://dej736h3j1mue" path="res://Assets/Sounds/sfx/Character/General/land_2.wav" id="20_uq2c2"]
+[ext_resource type="AudioStream" uid="uid://dx7h2ooqwt1uc" path="res://Assets/Character Sprites/CrystalGuy/SFX/crystallising.mp3" id="21_4rk5x"]
 [ext_resource type="AudioStream" uid="uid://c1hv83txixo0p" path="res://Assets/Sounds/sfx/Character/General/take_hit_1.wav" id="21_uq2c2"]
+[ext_resource type="AudioStream" uid="uid://bujasbj4uwvy8" path="res://Assets/Character Sprites/CrystalGuy/SFX/mace_air2.ogg" id="22_ty1dh"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_y0ai3"]
 radius = 9.0
@@ -730,6 +732,20 @@ tracks/4/keys = {
 "method": &"set_cancel_frames"
 }]
 }
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath(".")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.25),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [ExtResource("20_om47d"), -5.0, 1.2, 0.0],
+"method": &"play_sfx"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_cbu15"]
 resource_name = "lightSideAir"
@@ -773,6 +789,23 @@ tracks/2/keys = {
 "values": [{
 "args": [true],
 "method": &"set_cancel_frames"
+}]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.33333334),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [ExtResource("21_4rk5x"), 0.0, 1.0, 2.5],
+"method": &"play_sfx"
+}, {
+"args": [ExtResource("22_ty1dh"), -5.0, 1.2, 0.0],
+"method": &"play_sfx"
 }]
 }
 
@@ -1060,9 +1093,7 @@ pitch_scale = 1.22
 bus = &"SFX"
 
 [node name="attackSfx" type="AudioStreamPlayer2D" parent="Sfx" unique_id=1540971320]
-stream = ExtResource("20_cbu15")
-volume_db = -5.0
-pitch_scale = 2.67
+unique_name_in_owner = true
 bus = &"SFX"
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=254398517]

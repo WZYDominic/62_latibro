@@ -19,11 +19,14 @@
 [ext_resource type="Resource" uid="uid://bu34b36hx1hui" path="res://Fighters/CrystalGuy/Attacks/lightSideAir.tres" id="12_2372f"]
 [ext_resource type="Resource" uid="uid://bve0sh8ujm0xd" path="res://Fighters/CrystalGuy/Attacks/lightDownAir.tres" id="13_80wpr"]
 [ext_resource type="Texture2D" uid="uid://dh8g0jdmsi43f" path="res://Assets/Character Sprites/CrystalGuy/animations/spritesheet/crystal_mauler.png" id="18_80wpr"]
+[ext_resource type="AudioStream" uid="uid://bwnjxgh5wns4r" path="res://Assets/Character Sprites/CrystalGuy/SFX/mace_swoosh.mp3" id="20_4rk5x"]
 [ext_resource type="AudioStream" uid="uid://dq7bop1utvloa" path="res://Assets/Character Sprites/CrystalGuy/SFX/mace_ground1.ogg" id="20_om47d"]
 [ext_resource type="AudioStream" uid="uid://dej736h3j1mue" path="res://Assets/Sounds/sfx/Character/General/land_2.wav" id="20_uq2c2"]
 [ext_resource type="AudioStream" uid="uid://dx7h2ooqwt1uc" path="res://Assets/Character Sprites/CrystalGuy/SFX/crystallising.mp3" id="21_4rk5x"]
+[ext_resource type="AudioStream" uid="uid://by27st0whe68i" path="res://Assets/Character Sprites/CrystalGuy/SFX/mace_ground3.ogg" id="21_ty1dh"]
 [ext_resource type="AudioStream" uid="uid://c1hv83txixo0p" path="res://Assets/Sounds/sfx/Character/General/take_hit_1.wav" id="21_uq2c2"]
 [ext_resource type="AudioStream" uid="uid://bujasbj4uwvy8" path="res://Assets/Character Sprites/CrystalGuy/SFX/mace_air2.ogg" id="22_ty1dh"]
+[ext_resource type="AudioStream" uid="uid://dfll7lnra6gqn" path="res://Assets/Character Sprites/CrystalGuy/SFX/weapon_swing.wav" id="24_vx868"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_y0ai3"]
 radius = 9.0
@@ -196,6 +199,20 @@ tracks/4/keys = {
 "method": &"set_cancel_frames"
 }]
 }
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath(".")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [ExtResource("20_4rk5x"), -10.0, 2.1, 1.0],
+"method": &"play_sfx"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_2372f"]
 resource_name = "heavyDown"
@@ -261,6 +278,20 @@ tracks/4/keys = {
 "values": [{
 "args": [true],
 "method": &"set_cancel_frames"
+}]
+}
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath(".")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.25),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [ExtResource("21_ty1dh"), -5.0, 1.0, 0.0],
+"method": &"play_sfx"
 }]
 }
 
@@ -330,6 +361,20 @@ tracks/4/keys = {
 "method": &"set_cancel_frames"
 }]
 }
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath(".")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [ExtResource("21_4rk5x"), 0.0, 0.6, 3.5],
+"method": &"play_sfx"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_sd008"]
 resource_name = "heavyNeutral"
@@ -397,6 +442,23 @@ tracks/4/keys = {
 "method": &"set_cancel_frames"
 }]
 }
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath(".")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.16666667, 0.5833333),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [ExtResource("20_om47d"), -5.0, 1.5, 0.0],
+"method": &"play_sfx"
+}, {
+"args": [ExtResource("21_ty1dh"), -5.0, 1.0, 0.0],
+"method": &"play_sfx"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_jhjlo"]
 resource_name = "heavySide"
@@ -462,6 +524,20 @@ tracks/4/keys = {
 "values": [{
 "args": [true],
 "method": &"set_cancel_frames"
+}]
+}
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath(".")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.083333336),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [ExtResource("20_4rk5x"), -9.0, 1.3, 1.0],
+"method": &"play_sfx"
 }]
 }
 
@@ -565,6 +641,20 @@ tracks/4/keys = {
 "values": [{
 "args": [true],
 "method": &"set_cancel_frames"
+}]
+}
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath(".")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.16666667),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [ExtResource("24_vx868"), 3.0, 1.1, 0.3],
+"method": &"play_sfx"
 }]
 }
 

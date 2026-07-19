@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dfll7lnra6gqn"
+path="res://.godot/imported/weapon_swing.wav-dbc4a25a7183b3c85de75f4966a1c773.sample"
+
+[deps]
+
+source_file="res://Assets/Character Sprites/CrystalGuy/SFX/weapon_swing.wav"
+dest_files=["res://.godot/imported/weapon_swing.wav-dbc4a25a7183b3c85de75f4966a1c773.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

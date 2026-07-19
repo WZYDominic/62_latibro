@@ -650,10 +650,10 @@ tracks/5/path = NodePath(".")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"times": PackedFloat32Array(0.16666667),
+"times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "values": [{
-"args": [ExtResource("24_vx868"), 3.0, 1.1, 0.3],
+"args": [ExtResource("24_vx868"), 3.0, 1.1, 0.0],
 "method": &"play_sfx"
 }]
 }
@@ -724,6 +724,20 @@ tracks/4/keys = {
 "method": &"set_cancel_frames"
 }]
 }
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath(".")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.16666667),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [ExtResource("20_om47d"), -6.0, 0.9, 0.0],
+"method": &"play_sfx"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_hr4na"]
 resource_name = "lightDownAir"
@@ -753,6 +767,20 @@ tracks/1/keys = {
 "values": [{
 "args": ["hammer"],
 "method": &"spawn_projectile"
+}]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [ExtResource("24_vx868"), 0.0, 1.3, 0.1],
+"method": &"play_sfx"
 }]
 }
 
@@ -963,6 +991,20 @@ tracks/4/keys = {
 "values": [{
 "args": [true],
 "method": &"set_cancel_frames"
+}]
+}
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath(".")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [ExtResource("24_vx868"), 0.0, 0.8, 0.0],
+"method": &"play_sfx"
 }]
 }
 

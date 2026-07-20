@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://denqq8lwwigj2"
-path="res://.godot/imported/Smoke VFX3.png-cc5fb478e28466819455073306db1612.ctex"
+uid="uid://dxuinpyhlps2r"
+path="res://.godot/imported/Free Smoke Fx  Pixel 05.png-9183f84b1631022292f54b262f1509d4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Character Sprites/Smoke VFX3.png"
-dest_files=["res://.godot/imported/Smoke VFX3.png-cc5fb478e28466819455073306db1612.ctex"]
+source_file="res://Assets/VFX/Free Smoke Fx  Pixel 05.png"
+dest_files=["res://.godot/imported/Free Smoke Fx  Pixel 05.png-9183f84b1631022292f54b262f1509d4.ctex"]
 
 [params]
 

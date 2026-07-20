@@ -154,21 +154,33 @@ func toggle_flip_sprite():
 
 # projectile spawn func
 func spawn_projectile(p_type: String):
+	if current_state != State.ATTACK:
+		return
+	
+	if not is_local_authority():
+		return
+	
+	var spawn_id = "%d_%d" % [multiplayer.get_unique_id(),Time.get_ticks_msec()]
+	
+	var proj_dir = -1.0 if sprite.flip_h else 1.0
+	var spawn_pos = projectile_spawn.global_position
+	
+	if multiplayer.multiplayer_peer != null and not multiplayer.multiplayer_peer is OfflineMultiplayerPeer:
+		rpc("spawn_projectile_networked", spawn_pos, proj_dir, p_type, spawn_id)
+	else:
+		spawn_projectile_networked(spawn_pos, proj_dir, p_type, spawn_id)
 
+@rpc("call_local", "reliable")
+func spawn_projectile_networked(spawn_pos: Vector2, proj_dir: float, p_type: String, spawn_id: String) -> void:
 	if projectile_scene:
 		if p_type == "knife" and is_instance_valid(active_knife):
 			active_knife.queue_free()
 		
 		var proj = projectile_scene.instantiate()
+		proj.name = "MetalProj_" + spawn_id
 		
-		if sprite.flip_h:
-			projectile_spawn.position.x = -abs(projectile_spawn.position.x)
-			proj.direction = -1.0
-		else:
-			projectile_spawn.position.x = abs(projectile_spawn.position.x)
-			proj.direction = 1.0
-		
-		proj.global_position = projectile_spawn.global_position
+		proj.direction = proj_dir
+		proj.global_position = spawn_pos
 		proj.proj_type = p_type
 		
 		if p_type == "trap":
@@ -178,12 +190,34 @@ func spawn_projectile(p_type: String):
 		else:
 			proj.damage_resource = attack_lookup["heavyNeutral"]
 		
+		proj.set_multiplayer_authority(get_multiplayer_authority())
+		
 		get_parent().add_child(proj)
+		
 		proj.spawner = self
 		
 		if p_type == "knife":
 			active_knife = proj
 			proj.tree_exited.connect(func(): if active_knife == proj: active_knife = null)
+		
+		#if sprite.flip_h:
+			#projectile_spawn.position.x = -abs(projectile_spawn.position.x)
+			#proj.direction = -1.0
+		#else:
+			#projectile_spawn.position.x = abs(projectile_spawn.position.x)
+			#proj.direction = 1.0
+		#
+		#proj.global_position = projectile_spawn.global_position
+		#proj.proj_type = p_type
+		#
+
+		#
+		#get_parent().add_child(proj)
+		#proj.spawner = self
+		#
+		#if p_type == "knife":
+			#active_knife = proj
+			#proj.tree_exited.connect(func(): if active_knife == proj: active_knife = null)
 
 func throw_trap():
 	spawn_projectile("trap")

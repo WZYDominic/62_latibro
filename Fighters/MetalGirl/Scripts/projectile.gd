@@ -26,6 +26,8 @@ var direction: float = 1.0
 @onready var tp_shape: CollisionShape2D = $TPZone/CollisionShape2D
 @onready var tp_image: MeshInstance2D = $TPZone/Sprite2D
 
+var PARRY_EFFECT = preload("res://Fighters/VFX/ParrySuccess.tscn")
+
 func _ready() -> void:
 	hit_box.area_entered.connect(_on_hit_box_area_entered)
 	
@@ -111,34 +113,97 @@ func _on_hit_box_area_entered(area: Area2D) -> void:
 		return
 	
 	var target = area.get_parent()
-	
 	if target == spawner:
 		return
 	
-	# prevent self hit
-	if target.has_method("take_damage"):
-		if target.can_parry and proj_type == "normal" and target.is_facing_parry_position(global_position.x):
-			velocity.x = -velocity.x
-			direction = -direction
-			sprite_2d.flip_h = !sprite_2d.flip_h
-			hit_box.scale.x = -hit_box.scale.x
-			targets_hit.clear()
-			spawner = target
+	if not is_multiplayer_authority():
+		return
+	
+	if target.has_method("take_damage") or target.has_method("request_take_damage"):
+		if target.get("can_parry") != null and target.can_parry and proj_type == "normal" and target.is_facing_parry_position(global_position.x):
+			if multiplayer.multiplayer_peer != null and not multiplayer.multiplayer_peer is OfflineMultiplayerPeer:
+				rpc("_sync_parry", target.get_path())
+			else:
+				_sync_parry(target.get_path())
 			return
 		
 		if damage_resource != null:
-			target.take_damage(damage_resource, global_position.x)
-			targets_hit.append(area)
+			if target.has_method("request_take_damage") and multiplayer.multiplayer_peer != null and not multiplayer.multiplayer_peer is OfflineMultiplayerPeer:
+				target.rpc_id(target.get_multiplayer_authority(), "request_take_damage", spawner.get_path(), damage_resource.attack_id, global_position.x)
+			else:
+				target.take_damage(damage_resource, global_position.x)
 		
-		# allows trap to pass through body and not de-spawn
-		if proj_type == "trap" or proj_type == "knife":
-			return
-		
-		set_physics_process(false)
-		queue_free() # Destroy the projectile
+		if multiplayer.multiplayer_peer != null and not multiplayer.multiplayer_peer is OfflineMultiplayerPeer:
+			rpc("_sync_hit", area.get_path())
+		else:
+			_sync_hit(area.get_path())
 	else:
-		set_physics_process(false)
-		queue_free() # Destroy the projectile
+		if multiplayer.multiplayer_peer != null and not multiplayer.multiplayer_peer is OfflineMultiplayerPeer:
+			rpc("_sync_destroy")
+		else:
+			_sync_destroy()
+
+@rpc("call_local", "reliable")
+func _sync_parry(target_path: NodePath) -> void:
+	var target = get_node_or_null(target_path)
+	if target:
+		# parry effect
+		if PARRY_EFFECT:
+			var effect = PARRY_EFFECT.instantiate()
+			get_tree().current_scene.add_child(effect)
+			effect.global_position = target.global_position - Vector2(0, 31.5)
+			if effect.has_method("burst"): effect.burst()
+		
+		spawner = target
+		set_multiplayer_authority(target.get_multiplayer_authority())
+	
+	velocity.x = -velocity.x
+	direction = -direction
+	sprite_2d.flip_h = !sprite_2d.flip_h
+	hit_box.scale.x = -hit_box.scale.x
+	targets_hit.clear()
+
+@rpc("call_local", "reliable")
+func _sync_hit(area_path: NodePath) -> void:
+	var area = get_node_or_null(area_path)
+	if area:
+		targets_hit.append(area)
+	
+	if proj_type == "trap" or proj_type == "knife":
+		return
+	
+	set_physics_process(false)
+	queue_free()
+
+@rpc("call_local", "reliable")
+func _sync_destroy() -> void:
+	set_physics_process(false)
+	queue_free()
+
+	## prevent self hit
+	#if target.has_method("take_damage"):
+		#if target.can_parry and proj_type == "normal" and target.is_facing_parry_position(global_position.x):
+			#velocity.x = -velocity.x
+			#direction = -direction
+			#sprite_2d.flip_h = !sprite_2d.flip_h
+			#hit_box.scale.x = -hit_box.scale.x
+			#targets_hit.clear()
+			#spawner = target
+			#return
+		#
+		#if damage_resource != null:
+			#target.take_damage(damage_resource, global_position.x)
+			#targets_hit.append(area)
+		#
+		## allows trap to pass through body and not de-spawn
+		#if proj_type == "trap" or proj_type == "knife":
+			#return
+		#
+		#set_physics_process(false)
+		#queue_free() # Destroy the projectile
+	#else:
+		#set_physics_process(false)
+		#queue_free() # Destroy the projectile
 
 func is_player_in_zone(player: CharacterBody2D) -> bool:
 	if not is_planted:

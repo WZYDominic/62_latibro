@@ -116,29 +116,32 @@ func _on_hit_box_area_entered(area: Area2D) -> void:
 	if target == spawner:
 		return
 	
-	if not is_multiplayer_authority():
+	if not is_local_authority():
 		return
 	
 	if target.has_method("take_damage") or target.has_method("request_take_damage"):
 		if target.get("can_parry") != null and target.can_parry and proj_type == "normal" and target.is_facing_parry_position(global_position.x):
-			if multiplayer.multiplayer_peer != null and not multiplayer.multiplayer_peer is OfflineMultiplayerPeer:
+			if is_networked():
 				rpc("_sync_parry", target.get_path())
 			else:
 				_sync_parry(target.get_path())
 			return
 		
 		if damage_resource != null:
-			if target.has_method("request_take_damage") and multiplayer.multiplayer_peer != null and not multiplayer.multiplayer_peer is OfflineMultiplayerPeer:
-				target.rpc_id(target.get_multiplayer_authority(), "request_take_damage", spawner.get_path(), damage_resource.attack_id, global_position.x)
+			if target.has_method("request_take_damage"):
+				if is_networked():
+					target.rpc_id(target.get_multiplayer_authority(), "request_take_damage", spawner.get_path(), damage_resource.attack_id, global_position.x)
+				else:
+					target.request_take_damage(spawner.get_path(), damage_resource.attack_id, global_position.x)
 			else:
 				target.take_damage(damage_resource, global_position.x)
 		
-		if multiplayer.multiplayer_peer != null and not multiplayer.multiplayer_peer is OfflineMultiplayerPeer:
+		if is_networked():
 			rpc("_sync_hit", area.get_path())
 		else:
 			_sync_hit(area.get_path())
 	else:
-		if multiplayer.multiplayer_peer != null and not multiplayer.multiplayer_peer is OfflineMultiplayerPeer:
+		if is_networked():
 			rpc("_sync_destroy")
 		else:
 			_sync_destroy()
@@ -215,3 +218,11 @@ func is_player_in_zone(player: CharacterBody2D) -> bool:
 		return true
 	else:
 		return false
+
+func is_local_authority() -> bool:
+	if not multiplayer.has_multiplayer_peer() or multiplayer.multiplayer_peer is OfflineMultiplayerPeer:
+		return true
+	return is_multiplayer_authority()
+
+func is_networked() -> bool:
+	return multiplayer.multiplayer_peer != null and not multiplayer.multiplayer_peer is OfflineMultiplayerPeer

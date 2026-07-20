@@ -12,7 +12,7 @@ var is_teleporting: bool = false
 
 func _ready():
 	super._ready()
-	TRAIL_AIR_COLOR = Color("#CB5CFFE6")
+	TRAIL_COLOR = Color("#CB5CFFE6")
 
 # MAIN LOOP
 func _physics_process(delta: float) -> void:

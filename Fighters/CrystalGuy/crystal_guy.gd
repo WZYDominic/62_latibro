@@ -12,7 +12,7 @@ var hammer_cooldown_timer: float = 0.0
 func _ready():
 	super._ready()
 	
-	TRAIL_AIR_COLOR = Color("#5CE1FFE6")
+	TRAIL_COLOR = Color("#5CE1FFE6")
 	
 	var poly_stream = AudioStreamPolyphonic.new()
 	poly_stream.polyphony = 8

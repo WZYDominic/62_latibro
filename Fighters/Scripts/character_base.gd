@@ -13,6 +13,7 @@ const AIR_RESISTANCE: float = 3.0
 const JUMP_VELOCITY: float = -350.0
 const ATTACK_MOVEMENT_MULTIPLIER: float = 300.0
 var curr_max_fall_speed: float = MAX_NORMAL_FALL_SPEED
+const JUMP_LAND_SMOKE_SCENE = preload("res://Fighters/VFX/jump_land_smoke.tscn")
 
 # enum STATE MACHINE
 enum State {
@@ -67,18 +68,22 @@ var X_DASH_DECELERATION = 0.96
 var Y_DASH_DECELERATION = 0.96
 const MAX_DASHES = 2
 var dashes_remain = MAX_DASHES
+const DASH_SMOKE_SCENE = preload("res://Fighters/VFX/dash_smoke.tscn")
 
 # Ghost Trail Effect
 var trail_timer = 0.0
-const TRAIL_GROUND_INTERVAL = 0.08 # Seconds between Trail Spawns
-const TRAIL_AIR_INTERVAL = 0.05
+const TRAIL_INTERVAL = 0.05
+#const TRAIL_GROUND_INTERVAL = 0.08 # Seconds between Trail Spawns
+#const TRAIL_AIR_INTERVAL = 0.05
 const TRAIL_FADE_TIME = 0.1 # How long each Trail lasts
 const TRAIL_OFFSET = 0.05 # Distance the Trail Spawns away from Character
-var trail_is_on_floor = true
+var dash_from_ground = true
+#var trail_is_on_floor = true
 const TRAIL_SHADER = preload("res://Fighters/VFX/solid_color.gdshader")
-# Default Trail Colors, can change in Inheritors
-var TRAIL_GROUND_COLOR = Color(1.0,1.0,1.0,0.9)
-var TRAIL_AIR_COLOR = Color(1.0,1.0,1.0,0.9)
+# Default Trail Color, can change in Inheritors
+var TRAIL_COLOR = Color(1.0,1.0,1.0,0.9)
+#var TRAIL_GROUND_COLOR = Color(1.0,1.0,1.0,0.9)
+#var TRAIL_AIR_COLOR = Color(1.0,1.0,1.0,0.9)
 
 # Wall Sliding & Wall Jump
 var WALL_SLIDE_ACCEL = 75.0
@@ -293,17 +298,22 @@ func change_state(new_state):
 	# RPC used to transfer the action to the other computer
 	if is_local_authority():
 		var attack_id = ""
+		var dash_facing = 0.0
 		if new_state == State.ATTACK and current_damage != null:
 			attack_id = current_damage.attack_id
+		if new_state == State.DASH:
+			dash_facing = curr_facing_direction()
 		if multiplayer.multiplayer_peer != null and not multiplayer.multiplayer_peer is OfflineMultiplayerPeer:
-			rpc_sync_state.rpc(new_state, attack_id)
+			rpc_sync_state.rpc(new_state, attack_id, dash_facing)
 	_execute_state_change(new_state)
 
 # To receive the action transmitted
 @rpc("authority", "call_remote", "reliable")
-func rpc_sync_state(new_state: int, attack_id: String) -> void:
+func rpc_sync_state(new_state: int, attack_id: String, dash_facing: float) -> void:
 	if new_state == State.ATTACK and attack_id != "":
 		current_damage = attack_lookup[attack_id]
+	if new_state == State.DASH:
+		direction = dash_facing
 	_execute_state_change(new_state)
 
 func _execute_state_change(new_state: int) -> void:
@@ -325,7 +335,8 @@ func exit_state(state):
 			hurtbox.visible = true
 			dash_chain_ready = false
 			trail_timer = 0.0
-			trail_is_on_floor = true
+			dash_from_ground = true
+			#trail_is_on_floor = true
 			#sprite.modulate = Color(1,1,1)
 		State.ATTACK:
 			z_index = 0
@@ -361,6 +372,7 @@ func enter_state(state):
 			if previous_state != State.WALLSLIDE:
 				velocity.y = JUMP_VELOCITY
 				jumps_remain -= 1
+				spawn_jump_land_smoke()
 			animation_player.play("jump")
 		State.FALL:
 			animation_player.play("fall")
@@ -371,8 +383,11 @@ func enter_state(state):
 				hurtbox.set_deferred("monitorable", false)
 				hurtbox.visible = false
 				dashes_remain -= 1
-				trail_is_on_floor = false
+				dash_from_ground = false
+				#trail_is_on_floor = false
 				#sprite.modulate = Color(3.0,3.0,3.0)
+			else:
+				spawn_dash_smoke()
 			velocity.x = direction * SPEED * X_DASH_SPEED
 			velocity.y = vertical_direction * SPEED * Y_DASH_SPEED
 			dash_timer = DASH_TIME
@@ -549,6 +564,7 @@ func state_fall(delta):
 	# Landed
 	if is_on_floor():
 		landSfx.play()
+		spawn_jump_land_smoke()
 		if direction == 0:
 			change_state(State.IDLE)
 		else:
@@ -581,14 +597,17 @@ func state_dash(delta):
 		dash_chain_ready = true
 	
 	trail_timer += delta
-	if trail_is_on_floor:
-		if trail_timer >= TRAIL_GROUND_INTERVAL:
-			trail_timer = 0.0
-			spawn_trail()
-	else:
-		if trail_timer >= TRAIL_AIR_INTERVAL:
-			trail_timer = 0.0
-			spawn_trail()
+	if trail_timer >= TRAIL_INTERVAL and not dash_from_ground:
+		trail_timer = 0.0
+		spawn_trail()
+	#if trail_is_on_floor:
+		#if trail_timer >= TRAIL_GROUND_INTERVAL:
+			#trail_timer = 0.0
+			#spawn_trail()
+	#else:
+		#if trail_timer >= TRAIL_AIR_INTERVAL:
+			#trail_timer = 0.0
+			#spawn_trail()
 	
 	if dash_timer <= 0:
 		update_direction()
@@ -977,6 +996,18 @@ func is_facing_parry_position(pos_x: float) -> bool:
 		return true
 	return facing_dir == direction_to_pos
 
+func spawn_jump_land_smoke() -> void:
+	var smoke = JUMP_LAND_SMOKE_SCENE.instantiate()
+	smoke.global_position = global_position
+	smoke.scale.x = curr_facing_direction()
+	get_tree().current_scene.add_child(smoke)
+
+func spawn_dash_smoke() -> void:
+	var smoke = DASH_SMOKE_SCENE.instantiate()
+	smoke.global_position = global_position
+	smoke.scale.x = curr_facing_direction()
+	get_tree().current_scene.add_child(smoke)
+
 func spawn_trail():
 	var trail = Sprite2D.new()
 	trail.texture = sprite.texture
@@ -992,10 +1023,11 @@ func spawn_trail():
 	var trail_material = ShaderMaterial.new()
 	trail_material.shader = TRAIL_SHADER
 	
-	if trail_is_on_floor:
-		trail_material.set_shader_parameter("set_color", TRAIL_GROUND_COLOR)
-	else:
-		trail_material.set_shader_parameter("set_color", TRAIL_AIR_COLOR)
+	trail_material.set_shader_parameter("set_color", TRAIL_COLOR)
+	#if trail_is_on_floor:
+		#trail_material.set_shader_parameter("set_color", TRAIL_GROUND_COLOR)
+	#else:
+		#trail_material.set_shader_parameter("set_color", TRAIL_AIR_COLOR)
 	trail.material = trail_material
 
 	var offset = -velocity * TRAIL_OFFSET

@@ -160,7 +160,8 @@ func spawn_projectile(p_type: String):
 	if not is_local_authority():
 		return
 	
-	var spawn_id = "%d_%d" % [multiplayer.get_unique_id(),Time.get_ticks_msec()]
+	var peer_id = multiplayer.get_unique_id() if is_networked() else 1
+	var spawn_id = "%d_%d" % [peer_id, Time.get_ticks_msec()]
 	
 	var proj_dir = -1.0 if sprite.flip_h else 1.0
 	var spawn_pos = projectile_spawn.global_position

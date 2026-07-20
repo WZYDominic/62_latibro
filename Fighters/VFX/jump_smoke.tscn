@@ -100,8 +100,9 @@ script = ExtResource("1_rnlkr")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=985706842]
 z_index = -2
-position = Vector2(1.0000019, -25.000006)
+position = Vector2(1.0000019, -17.000004)
 rotation = 0.116937056
+scale = Vector2(0.7, 0.7)
 sprite_frames = SubResource("SpriteFrames_sjyem")
 autoplay = "default"
 frame = 11

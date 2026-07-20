@@ -379,26 +379,26 @@ script = ExtResource("1_r3u3q")
 z_index = -5
 script = ExtResource("2_58wij")
 
-[node name="ParallaxBack" type="Parallax2D" parent="Backgrounds" unique_id=1018829219]
+[node name="Parallax1" type="Parallax2D" parent="Backgrounds" unique_id=1018829219]
 scroll_scale = Vector2(0.01, 0.01)
 
-[node name="SpriteSpace" type="Sprite2D" parent="Backgrounds/ParallaxBack" unique_id=735317349]
+[node name="Sprite2D" type="Sprite2D" parent="Backgrounds/Parallax1" unique_id=735317349]
 position = Vector2(-150, -44)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("3_jkttk")
 
-[node name="ParallaxSpace" type="Parallax2D" parent="Backgrounds" unique_id=2025326473]
+[node name="Parallax2" type="Parallax2D" parent="Backgrounds" unique_id=2025326473]
 scroll_scale = Vector2(0.2, 0.2)
 
-[node name="SpriteSpace" type="Sprite2D" parent="Backgrounds/ParallaxSpace" unique_id=1695291744]
+[node name="Sprite2D" type="Sprite2D" parent="Backgrounds/Parallax2" unique_id=1695291744]
 position = Vector2(-150, -44)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("4_nhidu")
 
-[node name="ParallaxPlanet" type="Parallax2D" parent="Backgrounds" unique_id=159535540]
+[node name="Parallax3" type="Parallax2D" parent="Backgrounds" unique_id=159535540]
 scroll_scale = Vector2(0.5, 0.5)
 
-[node name="SpritePlanet" type="Sprite2D" parent="Backgrounds/ParallaxPlanet" unique_id=171330140]
+[node name="Sprite2D" type="Sprite2D" parent="Backgrounds/Parallax3" unique_id=171330140]
 position = Vector2(-150, -44)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("5_r3u3q")
@@ -453,6 +453,10 @@ rotation = 1.5707964
 [node name="Killzone3" parent="Killzones" unique_id=766110867 instance=ExtResource("5_jkttk")]
 position = Vector2(600, 0)
 rotation = -1.5707964
+
+[node name="Killzone4" parent="Killzones" unique_id=983397284 instance=ExtResource("5_jkttk")]
+position = Vector2(0, -559)
+rotation = 3.1415927
 
 [node name="Respawns" type="Node2D" parent="." unique_id=779055181]
 unique_name_in_owner = true

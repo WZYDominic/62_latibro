@@ -1,0 +1,122 @@
+[gd_scene format=3 uid="uid://d3o77x7bmstld"]
+
+[ext_resource type="Script" uid="uid://du12lhjrxcng2" path="res://Fighters/Scripts/land_smoke.gd" id="1_4w6q2"]
+[ext_resource type="Texture2D" uid="uid://cuohqs1jffmpa" path="res://Assets/VFX/Free Smoke Fx  Pixel 07.png" id="2_4w6q2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kvix7"]
+atlas = ExtResource("2_4w6q2")
+region = Rect2(0, 1024, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ihhut"]
+atlas = ExtResource("2_4w6q2")
+region = Rect2(64, 1024, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ooxxt"]
+atlas = ExtResource("2_4w6q2")
+region = Rect2(128, 1024, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ir1wt"]
+atlas = ExtResource("2_4w6q2")
+region = Rect2(192, 1024, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f2ktd"]
+atlas = ExtResource("2_4w6q2")
+region = Rect2(256, 1024, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y40h5"]
+atlas = ExtResource("2_4w6q2")
+region = Rect2(320, 1024, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_syfiu"]
+atlas = ExtResource("2_4w6q2")
+region = Rect2(384, 1024, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ucfl"]
+atlas = ExtResource("2_4w6q2")
+region = Rect2(448, 1024, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_13p8i"]
+atlas = ExtResource("2_4w6q2")
+region = Rect2(512, 1024, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5skkx"]
+atlas = ExtResource("2_4w6q2")
+region = Rect2(576, 1024, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2fijk"]
+atlas = ExtResource("2_4w6q2")
+region = Rect2(640, 1024, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nmioj"]
+atlas = ExtResource("2_4w6q2")
+region = Rect2(704, 1024, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_modtw"]
+atlas = ExtResource("2_4w6q2")
+region = Rect2(768, 1024, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4uxru"]
+atlas = ExtResource("2_4w6q2")
+region = Rect2(832, 1024, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_13p8i"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kvix7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ihhut")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ooxxt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ir1wt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f2ktd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y40h5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_syfiu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2ucfl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_13p8i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5skkx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2fijk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nmioj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_modtw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4uxru")
+}],
+"loop": false,
+"name": &"default",
+"speed": 19.0
+}]
+
+[node name="LandSmoke" type="Node2D" unique_id=1005396289]
+script = ExtResource("1_4w6q2")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=795477186]
+z_index = -2
+position = Vector2(0, -15.999998)
+scale = Vector2(0.6, 0.6)
+sprite_frames = SubResource("SpriteFrames_13p8i")
+autoplay = "default"
+frame = 13
+frame_progress = 1.0

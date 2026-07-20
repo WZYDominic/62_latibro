@@ -13,7 +13,8 @@ const AIR_RESISTANCE: float = 3.0
 const JUMP_VELOCITY: float = -350.0
 const ATTACK_MOVEMENT_MULTIPLIER: float = 300.0
 var curr_max_fall_speed: float = MAX_NORMAL_FALL_SPEED
-const JUMP_LAND_SMOKE_SCENE = preload("res://Fighters/VFX/jump_land_smoke.tscn")
+const JUMP_SMOKE_SCENE = preload("res://Fighters/VFX/jump_smoke.tscn")
+const LAND_SMOKE_SCENE = preload("res://Fighters/VFX/land_smoke.tscn")
 
 # enum STATE MACHINE
 enum State {
@@ -372,7 +373,7 @@ func enter_state(state):
 			if previous_state != State.WALLSLIDE:
 				velocity.y = JUMP_VELOCITY
 				jumps_remain -= 1
-				spawn_jump_land_smoke()
+				spawn_smoke(JUMP_SMOKE_SCENE)
 			animation_player.play("jump")
 		State.FALL:
 			animation_player.play("fall")
@@ -387,7 +388,7 @@ func enter_state(state):
 				#trail_is_on_floor = false
 				#sprite.modulate = Color(3.0,3.0,3.0)
 			else:
-				spawn_dash_smoke()
+				spawn_smoke(DASH_SMOKE_SCENE)
 			velocity.x = direction * SPEED * X_DASH_SPEED
 			velocity.y = vertical_direction * SPEED * Y_DASH_SPEED
 			dash_timer = DASH_TIME
@@ -564,7 +565,7 @@ func state_fall(delta):
 	# Landed
 	if is_on_floor():
 		landSfx.play()
-		spawn_jump_land_smoke()
+		spawn_smoke(LAND_SMOKE_SCENE)
 		if direction == 0:
 			change_state(State.IDLE)
 		else:
@@ -996,14 +997,8 @@ func is_facing_parry_position(pos_x: float) -> bool:
 		return true
 	return facing_dir == direction_to_pos
 
-func spawn_jump_land_smoke() -> void:
-	var smoke = JUMP_LAND_SMOKE_SCENE.instantiate()
-	smoke.global_position = global_position
-	smoke.scale.x = curr_facing_direction()
-	get_tree().current_scene.add_child(smoke)
-
-func spawn_dash_smoke() -> void:
-	var smoke = DASH_SMOKE_SCENE.instantiate()
+func spawn_smoke(scene: PackedScene) -> void:
+	var smoke = scene.instantiate()
 	smoke.global_position = global_position
 	smoke.scale.x = curr_facing_direction()
 	get_tree().current_scene.add_child(smoke)

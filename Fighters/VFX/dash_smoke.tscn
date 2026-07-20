@@ -1,50 +1,71 @@
 [gd_scene format=3 uid="uid://vj8av3rme00r"]
 
-[ext_resource type="Texture2D" uid="uid://bilhvlngddwh3" path="res://Assets/Character Sprites/Smoke VFX 1.png" id="1_7fihn"]
 [ext_resource type="Script" uid="uid://du2pkscqjdoo8" path="res://Fighters/Scripts/dash_smoke.gd" id="1_rbxfp"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_rbxfp"]
-atlas = ExtResource("1_7fihn")
-region = Rect2(0, 0, 48, 32)
+[ext_resource type="Texture2D" uid="uid://cuohqs1jffmpa" path="res://Assets/VFX/Free Smoke Fx  Pixel 07.png" id="2_rbxfp"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8wlgy"]
-atlas = ExtResource("1_7fihn")
-region = Rect2(48, 0, 48, 32)
+atlas = ExtResource("2_rbxfp")
+region = Rect2(0, 640, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hg1xd"]
-atlas = ExtResource("1_7fihn")
-region = Rect2(96, 0, 48, 32)
+atlas = ExtResource("2_rbxfp")
+region = Rect2(64, 640, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8gxea"]
-atlas = ExtResource("1_7fihn")
-region = Rect2(144, 0, 48, 32)
+atlas = ExtResource("2_rbxfp")
+region = Rect2(128, 640, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ebaxu"]
-atlas = ExtResource("1_7fihn")
-region = Rect2(192, 0, 48, 32)
+atlas = ExtResource("2_rbxfp")
+region = Rect2(192, 640, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_niqx6"]
-atlas = ExtResource("1_7fihn")
-region = Rect2(240, 0, 48, 32)
+atlas = ExtResource("2_rbxfp")
+region = Rect2(256, 640, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ygprr"]
-atlas = ExtResource("1_7fihn")
-region = Rect2(288, 0, 48, 32)
+atlas = ExtResource("2_rbxfp")
+region = Rect2(320, 640, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lmndu"]
-atlas = ExtResource("1_7fihn")
-region = Rect2(336, 0, 48, 32)
+atlas = ExtResource("2_rbxfp")
+region = Rect2(384, 640, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dr6el"]
-atlas = ExtResource("1_7fihn")
-region = Rect2(384, 0, 48, 32)
+atlas = ExtResource("2_rbxfp")
+region = Rect2(448, 640, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sagp4"]
+atlas = ExtResource("2_rbxfp")
+region = Rect2(512, 640, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x25ng"]
+atlas = ExtResource("2_rbxfp")
+region = Rect2(576, 640, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qy5ax"]
+atlas = ExtResource("2_rbxfp")
+region = Rect2(640, 640, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_es8tx"]
+atlas = ExtResource("2_rbxfp")
+region = Rect2(704, 640, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n7glq"]
+atlas = ExtResource("2_rbxfp")
+region = Rect2(768, 640, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uc368"]
+atlas = ExtResource("2_rbxfp")
+region = Rect2(832, 640, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i26b2"]
+atlas = ExtResource("2_rbxfp")
+region = Rect2(896, 640, 64, 64)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_sagp4"]
 animations = [{
 "frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_rbxfp")
-}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_8wlgy")
 }, {
@@ -68,10 +89,31 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_dr6el")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sagp4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x25ng")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qy5ax")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_es8tx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n7glq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uc368")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i26b2")
 }],
 "loop": false,
 "name": &"default",
-"speed": 12.0
+"speed": 17.0
 }]
 
 [node name="DashSmoke" type="Node2D" unique_id=2117645465]
@@ -79,6 +121,8 @@ script = ExtResource("1_rbxfp")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=112146996]
 z_index = -2
-position = Vector2(-21, -16)
+position = Vector2(-17, -18)
 sprite_frames = SubResource("SpriteFrames_sagp4")
 autoplay = "default"
+frame = 14
+frame_progress = 1.0

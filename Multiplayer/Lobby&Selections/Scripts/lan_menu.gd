@@ -30,6 +30,9 @@ var btn_font = preload("res://UI/Fonts/normal_text.tres")
 
 var has_hosting_error: bool = false
 
+var is_hosting_active: bool = false
+var is_joining_active: bool = false
+
 @export var notification_node : PackedScene = preload("res://UI/notification.tscn")
 
 func _ready() -> void:
@@ -65,6 +68,10 @@ func _ready() -> void:
 		#host_button.disabled = false
 
 func _on_host_pressed() -> void:
+	if is_hosting_active:
+		_cancel_hosting()
+		return
+	
 	has_hosting_error = false
 	if match_name.text == "":
 		show_notification("Enter a valid name")
@@ -72,7 +79,9 @@ func _on_host_pressed() -> void:
 	NetworkManager.host_match(match_name.text)
 	if has_hosting_error:
 		return
-	host_button.disabled = true
+	
+	is_hosting_active = true
+	host_button.text = "Cancel"
 	match_name.editable = false
 	status_label_host.text = "Hosting... Waiting for player...\nYour Available IP Addresses: "
 	_display_local_ips()
@@ -80,6 +89,19 @@ func _on_host_pressed() -> void:
 	# hide server list since hosting
 	# server_list.hide() 
 	tab_container.set_tab_disabled(JOIN_TAB, true)
+
+func _cancel_hosting() -> void:
+	is_hosting_active = false
+	NetworkManager.reset_network_state()
+	
+	host_button.text = "Host Match"
+	match_name.editable = true
+	status_label_host.text = "Click on Host Match to Start Hosting"
+	
+	for child in ip_address_list.get_children():
+		child.queue_free()
+	
+	tab_container.set_tab_disabled(JOIN_TAB, false)
 
 func _display_local_ips() -> void:
 	for child in ip_address_list.get_children():
@@ -130,12 +152,29 @@ func _is_tailscale_range(addr: String) -> bool:
 	return second_octet >= 64 and second_octet <= 127
 
 func _on_join_ip_pressed() -> void:
+	if is_joining_active:
+		_cancel_joining()
+		return
+	
 	var ip_text := ip_input.text.strip_edges()
 	if not _is_valid_ip(ip_text):
 		show_notification("Enter a valid IP address")
 		return
 	_on_join_pressed(ip_text)
+
+func _cancel_joining() -> void:
+	is_joining_active = false
+	NetworkManager.reset_network_state()
 	
+	join_ip_button.text = "Connect"
+	ip_input.editable = true
+	status_label_join.text = "Scanning for LAN matches..."
+	
+	for child in server_list.get_children():
+		if child is Button:
+			child.disabled = false
+	
+	tab_container.set_tab_disabled(HOST_TAB, false)
 
 func _is_valid_ip(ip: String) -> bool:
 	var regex := RegEx.new()
@@ -169,7 +208,9 @@ func _on_server_found(ip_address: String, room_name: String) -> void:
 
 func _on_join_pressed(ip_address: String) -> void:
 	NetworkManager.join_match(ip_address)
-	join_ip_button.disabled = true
+	
+	is_joining_active = true
+	join_ip_button.text = "Cancel"
 	ip_input.editable = false
 	status_label_join.text = "Connecting..."
 	
@@ -217,8 +258,9 @@ func _on_back_pressed() -> void:
 	get_tree().change_scene_to_file(main_menu_scene)
 
 func _on_connection_failed() -> void:
+	is_joining_active = false
+	join_ip_button.text = "Connect"
 	status_label_join.text = "Connection failed. Please try again."
-	join_ip_button.disabled = false
 	ip_input.editable = true
 	
 	for child in ip_address_list.get_children():
@@ -232,8 +274,9 @@ func _on_connection_failed() -> void:
 	tab_container.set_tab_disabled(HOST_TAB, false)
 
 func _on_server_disconnected() -> void:
+	is_joining_active = false
+	join_ip_button.text = "Connect"
 	status_label_join.text = "Lost connection to host. Please try again."
-	join_ip_button.disabled = false
 	ip_input.editable = true
 	
 	for child in server_list.get_children():

@@ -15,6 +15,8 @@ var tasks: Array = []
 var prev_state: int = -1
 var prev_fast_fall: bool = false
 
+var prev_jumps: int = 0
+
 func _ready() -> void:
 	TransitionManager.can_pause = true
 	
@@ -42,8 +44,9 @@ func spawn_fighters() -> void:
 	
 	dummy.player_id = 2
 	
-	if "local_input_id" in dummy:
-		dummy.local_input_id = "2"
+	#dummy.set_physics_process(false)
+	#if "local_input_id" in dummy:
+		#dummy.local_input_id = "99"
 	
 	dummy.global_position = _2_respawn.global_position
 	dummy.spawn_location = _2_respawn.global_position
@@ -120,8 +123,8 @@ func _process(_delta: float) -> void:
 				if state == p1.State.RUN: progress_made = true
 			"jump":
 				if state == p1.State.JUMP and p1.jumps_remain == p1.MAX_JUMPS - 1: progress_made = true
-			"double_jump":
-				if state == p1.State.JUMP and p1.jumps_remain < p1.MAX_JUMPS - 1: progress_made = true
+			#"double_jump":
+				#if state == p1.State.JUMP and p1.jumps_remain < p1.MAX_JUMPS - 1: progress_made = true
 			"dash":
 				if state == p1.State.DASH: progress_made = true
 			"parry":
@@ -131,11 +134,15 @@ func _process(_delta: float) -> void:
 					if p1.current_damage.attack_id == task["type"]:
 						progress_made = true
 	
+	if task["type"] == "double_jump" and p1.jumps_remain < prev_jumps and p1.jumps_remain < p1.MAX_JUMPS -1:
+		progress_made = true
+	
 	if p1.is_fast_falling and not prev_fast_fall and task["type"] == "fast_fall":
 		progress_made = true
 	
 	prev_state = state
 	prev_fast_fall = p1.is_fast_falling
+	prev_jumps = p1.jumps_remain
 	
 	if progress_made:
 		task["progress"] += 1
@@ -149,7 +156,7 @@ func update_ui() -> void:
 		return
 	
 	var t = tasks[current_task_index]
-	var text = "== TRAINING TUTORIAL ==\n"
+	var text = "== TRAINING TASKS ==\n"
 	
 	text += "Task %d / %d\n\n" % [current_task_index + 1, tasks.size()]
 	

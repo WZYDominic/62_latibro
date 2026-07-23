@@ -54,11 +54,11 @@ func _ready() -> void:
 	status_label_join.text = "Scanning for LAN matches..."
 	
 	# for local testing
-	var local_test_btn = Button.new()
-	local_test_btn.text = "Join Localhost (127.0.0.1) - Solo Test"
-	local_test_btn.theme = btn_font
-	local_test_btn.pressed.connect(func(): _on_join_pressed("127.0.0.1"))
-	server_list.add_child(local_test_btn)
+	#var local_test_btn = Button.new()
+	#local_test_btn.text = "Join Localhost (127.0.0.1) - Solo Test"
+	#local_test_btn.theme = btn_font
+	#local_test_btn.pressed.connect(func(): _on_join_pressed("127.0.0.1"))
+	#server_list.add_child(local_test_btn)
 
 #func _process(delta: float) -> void:
 	## handle th ehos tbutton if no match name 

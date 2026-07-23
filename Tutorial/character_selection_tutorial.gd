@@ -17,6 +17,8 @@ var CGScene: String = "res://Fighters/CrystalGuy/crystal_guy.tscn"
 @onready var hover: AudioStreamPlayer2D = %Hover
 
 func _ready() -> void:
+	MusicManager.stop_track()
+	
 	MGhighlight.hide()
 	CGhighlight.hide()
 	fight_button.hide()

@@ -42,7 +42,9 @@ func spawn_fighters() -> void:
 	var dummy = dummy_scene.instantiate()
 	dummy.name = "Dummy"
 	
-	dummy.player_id = 2
+	dummy.player_id = 99
+	
+	
 	
 	#dummy.set_physics_process(false)
 	#if "local_input_id" in dummy:

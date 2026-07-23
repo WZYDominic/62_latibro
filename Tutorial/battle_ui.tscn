@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://bosidi4nota22"]
+
+[ext_resource type="Script" uid="uid://cm8lpv06jhjoa" path="res://Tutorial/battle_ui.gd" id="1_1x110"]
+[ext_resource type="Theme" uid="uid://dnx5imm1q5fdt" path="res://UI/Fonts/button1.tres" id="3_1x110"]
+[ext_resource type="PackedScene" uid="uid://dyxdb6bxohdoe" path="res://UI/pause_menu.tscn" id="3_seci4"]
+[ext_resource type="FontFile" uid="uid://drlwx6tttn50y" path="res://UI/Fonts/PixelOperator8-Bold.ttf" id="5_eluqg"]
+[ext_resource type="PackedScene" uid="uid://deqa53g55oq6e" path="res://UI/end_game_screen.tscn" id="6_ptpe3"]
+[ext_resource type="StyleBox" uid="uid://d2o4grngvmxei" path="res://UI/Buttons/Blue/blue_idle.tres" id="7_j53jw"]
+[ext_resource type="StyleBox" uid="uid://brv4v2loqjukr" path="res://UI/Buttons/Blue/blue_pressed.tres" id="8_w32p8"]
+[ext_resource type="StyleBox" uid="uid://bxth6w0pcsab2" path="res://UI/Buttons/Blue/blue_hover.tres" id="9_afen8"]
+[ext_resource type="AudioStream" uid="uid://diete66ojjw62" path="res://Assets/Sounds/sfx/button/button_fx_verse_006_cc0_avr.wav" id="10_7h8ma"]
+[ext_resource type="AudioStream" uid="uid://bt467h62o36r1" path="res://Assets/Sounds/sfx/button/button_fx_verse_011_cc0_avr.wav" id="11_46t1s"]
+
+[node name="GUI" type="CanvasLayer" unique_id=824994884]
+process_mode = 3
+script = ExtResource("1_1x110")
+
+[node name="PauseMenu" parent="." unique_id=1468959148 instance=ExtResource("3_seci4")]
+unique_name_in_owner = true
+visible = false
+
+[node name="TutorialUI" type="Label" parent="." unique_id=536087757]
+unique_name_in_owner = true
+offset_top = 30.0
+offset_right = 78.0
+offset_bottom = 53.0
+theme = ExtResource("3_1x110")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+text = "Test"
+
+[node name="EndGameScreen" parent="." unique_id=1335531439 instance=ExtResource("6_ptpe3")]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PauseButton" type="Button" parent="." unique_id=522698949]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -28.0
+offset_right = 28.0
+offset_bottom = 40.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("5_eluqg")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = ExtResource("7_j53jw")
+theme_override_styles/pressed = ExtResource("8_w32p8")
+theme_override_styles/hover = ExtResource("9_afen8")
+text = "II"
+
+[node name="Sounds" type="Node2D" parent="." unique_id=1840300480]
+
+[node name="Click" type="AudioStreamPlayer2D" parent="Sounds" unique_id=1128552475]
+unique_name_in_owner = true
+stream = ExtResource("10_7h8ma")
+bus = &"SFX"
+
+[node name="Hover" type="AudioStreamPlayer2D" parent="Sounds" unique_id=1643501405]
+unique_name_in_owner = true
+stream = ExtResource("11_46t1s")
+bus = &"SFX"
+
+[connection signal="pressed" from="PauseButton" to="." method="_on_pause_button_pressed"]

@@ -44,11 +44,11 @@ func spawn_fighters() -> void:
 	
 	dummy.player_id = 99
 	
+	#for child in dummy.get_children():
+		#if child is Label:
+			#child.hide()
 	
-	
-	#dummy.set_physics_process(false)
-	#if "local_input_id" in dummy:
-		#dummy.local_input_id = "99"
+	dummy.get_node("DamageLabel").hide()
 	
 	dummy.global_position = _2_respawn.global_position
 	dummy.spawn_location = _2_respawn.global_position

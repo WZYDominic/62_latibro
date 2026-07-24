@@ -86,13 +86,15 @@ func _on_left_button_pressed() -> void:
 		rpc_rotate_left.rpc()
 	else:
 		carousel._left()
-		current_map_index = max(0, current_map_index - 1)
+		current_map_index = (current_map_index - 1 + map_names.size()) % map_names.size()
+		#current_map_index = max(0, current_map_index - 1)
 		update_map_label()
 
 @rpc("call_local", "reliable")
 func rpc_rotate_left() -> void:
 	carousel._left()
-	current_map_index = max(0, current_map_index - 1)
+	current_map_index = (current_map_index - 1 + map_names.size()) % map_names.size()
+	#current_map_index = max(0, current_map_index - 1)
 	update_map_label()
 
 func _on_right_button_pressed() -> void:
@@ -100,13 +102,15 @@ func _on_right_button_pressed() -> void:
 		rpc_rotate_right.rpc()
 	else:
 		carousel._right()
-		current_map_index = min(map_names.size() - 1, current_map_index + 1)
+		current_map_index = (current_map_index + 1) % map_names.size()
+		#current_map_index = min(map_names.size() - 1, current_map_index + 1)
 		update_map_label()
 
 @rpc("call_local", "reliable")
 func rpc_rotate_right() -> void:
 	carousel._right()
-	current_map_index = min(map_names.size() - 1, current_map_index + 1)
+	current_map_index = (current_map_index + 1) % map_names.size()
+	#current_map_index = min(map_names.size() - 1, current_map_index + 1)
 	update_map_label()
 
 func _on_space_map_pressed() -> void:

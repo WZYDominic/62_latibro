@@ -159,6 +159,14 @@ func _sync_parry(target_path: NodePath) -> void:
 			effect.global_position = target.global_position - Vector2(0, 31.5)
 			if effect.has_method("burst"): effect.burst()
 		
+		if damage_resource != null:
+			damage_resource = damage_resource.duplicate()
+			var unique_parry_id = "parry_reflected_" + str(get_instance_id())
+			damage_resource.attack_id = unique_parry_id
+			
+			if "attack_lookup" in target:
+				target.attack_lookup[unique_parry_id] = damage_resource
+		
 		spawner = target
 		set_multiplayer_authority(target.get_multiplayer_authority())
 	

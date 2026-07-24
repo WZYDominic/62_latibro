@@ -71,25 +71,17 @@ func _process(delta: float) -> void:
 		position_offset_node.position.x = lerp(position_offset_node.position.x, -(position_offset_node.get_child(selected_index).position.x + position_offset_node.get_child(selected_index).size.x/2.0), smoothing_speed * delta)
 
 func _left():
-	if !position_offset_node or position_offset_node.get_child_count() == 0:
+	if !position_offset_node:
 		return
-	#if !position_offset_node:
-		#return
 	
-	var count = position_offset_node.get_child_count()
-	selected_index = (selected_index - 1 + count) % count
-	#selected_index -= 1
-	#if selected_index < 0:
-		#selected_index += 1
+	selected_index -= 1
+	if selected_index < 0:
+		selected_index += 1
 
 func _right():
-	if !position_offset_node or position_offset_node.get_child_count() == 0:
+	if !position_offset_node:
 		return
-	#if !position_offset_node:
-		#return
 		
-	var count = position_offset_node.get_child_count()
-	selected_index = (selected_index + 1) % count
-	#selected_index += 1
-	#if selected_index > position_offset_node.get_child_count() - 1:
-		#selected_index -= 1
+	selected_index += 1
+	if selected_index > position_offset_node.get_child_count() - 1:
+		selected_index -= 1

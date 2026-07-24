@@ -7,7 +7,7 @@ var is_stopping := false
 # Music Fades In From Initial to Final, Fades Out From Final to Initial
 const INITIAL_VOLUME = -30
 const FINAL_VOLUME = -10
-const FADE_TIME = 0.5
+const FADE_TIME = 0.8
 
 func _ready() -> void:
 	music_player = AudioStreamPlayer.new()

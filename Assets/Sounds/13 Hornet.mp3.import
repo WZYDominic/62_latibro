@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bjoic1dswin7q"
+path="res://.godot/imported/13 Hornet.mp3-dde4eb63c3884223576e97a35a7ea6b2.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sounds/13 Hornet.mp3"
+dest_files=["res://.godot/imported/13 Hornet.mp3-dde4eb63c3884223576e97a35a7ea6b2.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

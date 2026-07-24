@@ -18,6 +18,8 @@ var prev_fast_fall: bool = false
 var prev_jumps: int = 0
 
 func _ready() -> void:
+	MusicManager.play_track(preload("res://Assets/Sounds/21 Crystal Peak (Action).mp3"))
+	
 	TransitionManager.can_pause = true
 	
 	spawn_fighters()

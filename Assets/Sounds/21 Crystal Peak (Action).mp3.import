@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dogalmisoi6jy"
+path="res://.godot/imported/21 Crystal Peak (Action).mp3-81149571ab5ba61f6db316a20211e35b.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sounds/21 Crystal Peak (Action).mp3"
+dest_files=["res://.godot/imported/21 Crystal Peak (Action).mp3-81149571ab5ba61f6db316a20211e35b.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

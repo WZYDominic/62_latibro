@@ -15,6 +15,8 @@ var p2_incoming_fighter: PackedScene
 var players_ready_count: int = 0
 
 func _ready() -> void:
+	MusicManager.play_track(preload("res://Assets/Sounds/08 Decisive Battle.mp3"))
+	
 	TransitionManager.can_pause = false
 	count_down.hide()
 	

@@ -24,7 +24,7 @@ var current_map_index: int = 0
 @onready var map_name: Label = $MapName
 
 func _ready() -> void:
-	MusicManager.stop_track()
+	MusicManager.play_track(preload("res://Assets/Sounds/notsmashbrosmelee.mp3"))
 	
 	connect_all_buttons(self)
 	update_map_label()

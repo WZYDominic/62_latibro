@@ -627,6 +627,7 @@ func state_attack(delta):
 		return
 	
 	# Cancel out of Attacks if Attacks Hit
+	#TBD other inputs that attacks can cancel into
 	if can_cancel and cancel_frames:
 		if input_attack(): return true
 		if is_on_floor() or jumps_remain > 0:

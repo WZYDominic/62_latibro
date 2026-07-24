@@ -13,8 +13,14 @@ const AIR_RESISTANCE: float = 3.0
 const JUMP_VELOCITY: float = -350.0
 const ATTACK_MOVEMENT_MULTIPLIER: float = 300.0
 var curr_max_fall_speed: float = MAX_NORMAL_FALL_SPEED
+
+# VFX Scenes
 const JUMP_SMOKE_SCENE = preload("res://Fighters/VFX/jump_smoke.tscn")
 const LAND_SMOKE_SCENE = preload("res://Fighters/VFX/land_smoke.tscn")
+const DASH_SMOKE_SCENE = preload("res://Fighters/VFX/dash_smoke.tscn")
+const PARRY_PARTICLE_EFFECT = preload("res://Fighters/VFX/ParrySuccess.tscn")
+const HIT_VFX_SCENE = preload("res://Fighters/VFX/hit_particles.tscn")
+const HIT_VFX_ANIMATIONS := ["hit_1", "hit_2", "hit_3", "hit_4"]
 
 # enum STATE MACHINE
 enum State {
@@ -69,7 +75,6 @@ var X_DASH_DECELERATION = 0.96
 var Y_DASH_DECELERATION = 0.96
 const MAX_DASHES = 2
 var dashes_remain = MAX_DASHES
-const DASH_SMOKE_SCENE = preload("res://Fighters/VFX/dash_smoke.tscn")
 
 # Ghost Trail Effect
 var trail_timer = 0.0
@@ -112,7 +117,6 @@ const PARRY_KNOCK_Y = -300.0
 const PARRY_HITLAG_TIME = 0.15
 var pending_parry = false
 var pending_parrier_x = 0.0
-const PARRY_PARTICLE_EFFECT = preload("res://Fighters/VFX/ParrySuccess.tscn")
 
 # PLATFORM DROP
 const PLATFORM_LAYER = 2
@@ -848,6 +852,7 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 			return
 
 	# Apply Hit if Unsuccessful Parry or Didnt Parry
+	spawn_hit_vfx(target.global_position, attack_facing)
 	_apply_hitlag(hitlag_multiplier * current_damage.amount, target)
 	target.sprite.material.set_shader_parameter("modulate_tint", Color(15,15,15))
 	target.pending_damage = current_damage
@@ -996,6 +1001,17 @@ func is_facing_parry_position(pos_x: float) -> bool:
 	if direction_to_pos == 0:
 		return true
 	return facing_dir == direction_to_pos
+
+func spawn_hit_vfx(pos: Vector2, facing: float = 1.0) -> void:
+	var vfx = HIT_VFX_SCENE.instantiate()
+	vfx.global_position = pos
+	vfx.scale.x = facing
+	get_tree().current_scene.add_child(vfx)
+	vfx.play(HIT_VFX_ANIMATIONS[randi() % HIT_VFX_ANIMATIONS.size()])
+
+@rpc("any_peer", "call_local", "reliable")
+func trigger_hit_vfx(pos: Vector2, facing: float = 1.0) -> void:
+	spawn_hit_vfx(pos, facing)
 
 func spawn_smoke(scene: PackedScene) -> void:
 	var smoke = scene.instantiate()

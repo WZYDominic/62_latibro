@@ -154,15 +154,13 @@ func _process(_delta: float) -> void:
 
 func update_ui() -> void:
 	if current_task_index >= tasks.size():
-		tutorial_ui.text = "== TUTORIAL COMPLETE! ==\n\nPress Pause to exit."
+		tutorial_ui.text = "TASKS COMPLETE!\n\nPress Pause to exit."
 		return
 	
 	var t = tasks[current_task_index]
-	var text = "== TRAINING TASKS ==\n"
+	var text = "TASKS (%d / %d)\n\n" % [current_task_index + 1, tasks.size()]
 	
-	text += "Task %d / %d\n\n" % [current_task_index + 1, tasks.size()]
-	
-	text += "[ %d/%d ] -> %s <-\n" % [t["progress"], t["target"], t["name"]]
+	text += "[ %d/%d ] - %s\n" % [t["progress"], t["target"], t["name"]]
 	
 	tutorial_ui.text = text
 

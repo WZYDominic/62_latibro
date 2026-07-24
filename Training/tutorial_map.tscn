@@ -1,0 +1,120 @@
+[gd_scene format=3 uid="uid://dfeo5uc2x5rbh"]
+
+[ext_resource type="Script" uid="uid://bundadhsih47j" path="res://Training/tutorial_map.gd" id="1_6ncr2"]
+[ext_resource type="PackedScene" uid="uid://dg4s5tyx78p14" path="res://Training/battle_ui.tscn" id="2_m7xyj"]
+[ext_resource type="Shader" uid="uid://cionwtpg52w0v" path="res://Maps/practiceMap/gridShader.gdshader" id="3_rmh5d"]
+[ext_resource type="PackedScene" uid="uid://b0jmivvpwqn23" path="res://Maps/Elements/killzone.tscn" id="4_ef8v7"]
+[ext_resource type="Script" uid="uid://kn2t428u0g86" path="res://UI/Scripts/camera_2d.gd" id="5_ejaow"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3w3lf"]
+shader = ExtResource("3_rmh5d")
+shader_parameter/background_color = Color(0.78775924, 0.78775924, 0.78775924, 1)
+shader_parameter/grid_color = Color(0, 0, 0, 1)
+shader_parameter/grid_size = 20.0
+shader_parameter/line_thickness = 2.5
+shader_parameter/rect_size = Vector2(1920, 1080)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_psuxi"]
+size = Vector2(827, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u6nl2"]
+size = Vector2(827, 20)
+
+[node name="TutorialMap" type="Node2D" unique_id=39955334]
+script = ExtResource("1_6ncr2")
+
+[node name="GUI" parent="." unique_id=824994884 instance=ExtResource("2_m7xyj")]
+
+[node name="Control" type="Control" parent="." unique_id=1404243615]
+z_index = -10
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ColorRect4" type="ColorRect" parent="Control" unique_id=988640622]
+material = SubResource("ShaderMaterial_3w3lf")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -919.0
+offset_top = -611.0
+offset_right = 944.0
+offset_bottom = 435.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=1843220972]
+layout_mode = 0
+offset_left = -678.0
+offset_top = 36.0
+offset_right = 786.0
+offset_bottom = 333.0
+
+[node name="ColorRect2" type="ColorRect" parent="Control" unique_id=88526029]
+visible = false
+layout_mode = 0
+offset_left = -561.0
+offset_top = -365.0
+offset_right = -389.0
+offset_bottom = 36.0
+color = Color(1, 0.09019608, 0.05490196, 0.48235294)
+
+[node name="ColorRect3" type="ColorRect" parent="Control" unique_id=1687491579]
+visible = false
+layout_mode = 0
+offset_left = 405.0
+offset_top = -381.0
+offset_right = 577.0
+offset_bottom = 36.0
+color = Color(1, 0.09019608, 0.05490196, 0.48235294)
+
+[node name="Walls" type="Node2D" parent="." unique_id=1617615342]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Walls" unique_id=599249102]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/StaticBody2D" unique_id=421916244]
+position = Vector2(0, -311)
+shape = SubResource("RectangleShape2D_psuxi")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="Walls" unique_id=2100050736]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/StaticBody2D2" unique_id=467812381]
+position = Vector2(2, 46)
+shape = SubResource("RectangleShape2D_u6nl2")
+
+[node name="Respawns" type="Node2D" parent="." unique_id=250726357]
+unique_name_in_owner = true
+
+[node name="1Respawn" type="Marker2D" parent="Respawns" unique_id=1286892448]
+position = Vector2(-139, -79)
+
+[node name="2Respawn" type="Marker2D" parent="Respawns" unique_id=1010704321]
+position = Vector2(137, -79)
+
+[node name="Killzones" type="Node2D" parent="." unique_id=1340593814]
+
+[node name="Killzone2" parent="Killzones" unique_id=1095052439 instance=ExtResource("4_ef8v7")]
+position = Vector2(-389, -113)
+rotation = 1.5707964
+
+[node name="Killzone" parent="Killzones" unique_id=1426382852 instance=ExtResource("4_ef8v7")]
+position = Vector2(405, -106)
+rotation = -1.5707964
+
+[node name="Players" type="Node2D" parent="." unique_id=929323899]
+unique_name_in_owner = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=49035708]
+zoom = Vector2(2, 2)
+limit_left = -500
+limit_top = -300
+limit_right = 500
+limit_bottom = 300
+position_smoothing_enabled = true
+script = ExtResource("5_ejaow")
+maxZoom = 3.0
+minZoom = 1.5

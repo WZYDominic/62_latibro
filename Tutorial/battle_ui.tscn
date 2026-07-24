@@ -11,6 +11,12 @@
 [ext_resource type="AudioStream" uid="uid://diete66ojjw62" path="res://Assets/Sounds/sfx/button/button_fx_verse_006_cc0_avr.wav" id="10_7h8ma"]
 [ext_resource type="AudioStream" uid="uid://bt467h62o36r1" path="res://Assets/Sounds/sfx/button/button_fx_verse_011_cc0_avr.wav" id="11_46t1s"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1x110"]
+bg_color = Color(0.4198129, 0.41981322, 0.41981304, 0.5529412)
+border_width_right = 5
+border_color = Color(0.8, 0, 0, 1)
+expand_margin_top = 10.0
+
 [node name="GUI" type="CanvasLayer" unique_id=824994884]
 process_mode = 3
 script = ExtResource("1_1x110")
@@ -22,13 +28,17 @@ visible = false
 [node name="TutorialUI" type="Label" parent="." unique_id=536087757]
 unique_name_in_owner = true
 offset_top = 30.0
-offset_right = 78.0
-offset_bottom = 53.0
+offset_right = 504.0
+offset_bottom = 78.0
+size_flags_horizontal = 0
 theme = ExtResource("3_1x110")
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_1x110")
 text = "Test"
+autowrap_mode = 2
 
 [node name="EndGameScreen" parent="." unique_id=1335531439 instance=ExtResource("6_ptpe3")]
 visible = false
@@ -70,5 +80,54 @@ bus = &"SFX"
 unique_name_in_owner = true
 stream = ExtResource("11_46t1s")
 bus = &"SFX"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=360562796]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -60.0
+offset_right = 440.0
+grow_vertical = 0
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Player1Damage" type="RichTextLabel" parent="VBoxContainer" unique_id=285682936]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/line_separation = 0
+theme_override_constants/paragraph_separation = 0
+theme_override_constants/outline_size = 8
+theme_override_fonts/normal_font = ExtResource("5_eluqg")
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "test"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="." unique_id=250080222]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -440.0
+offset_top = -60.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/separation = 7
+alignment = 1
+
+[node name="Player2Damage" type="RichTextLabel" parent="VBoxContainer2" unique_id=1305592127]
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/normal_font = ExtResource("5_eluqg")
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "test"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="pressed" from="PauseButton" to="." method="_on_pause_button_pressed"]

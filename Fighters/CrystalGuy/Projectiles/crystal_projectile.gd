@@ -69,10 +69,10 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 	
 	if owner_character.is_networked():
 		target.rpc_id(target.get_multiplayer_authority(), "request_take_damage", owner_character.get_path(), damage.attack_id, global_position.x)
-		target.rpc("trigger_hit_vfx", target.global_position, facing)
+		owner_character.rpc("trigger_hit_vfx", target.global_position, facing)
 	else:
 		target.request_take_damage(owner_character.get_path(), damage.attack_id, global_position.x)
-		target.spawn_hit_vfx(target.global_position, facing)
+		owner_character.spawn_hit_vfx(target.global_position, facing)
 	#target.take_damage(damage, global_position.x)
 	_despawn()
 	#queue_free()

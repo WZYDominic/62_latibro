@@ -1,9 +1,9 @@
-[gd_scene format=3 uid="uid://qpksuij80met"]
+[gd_scene format=3 uid="uid://h2l5smgkxjcb"]
 
-[ext_resource type="Script" uid="uid://mrj2beeoni57" path="res://addons/BurstParticles2D/BurstParticleGroup2D.gd" id="1_8enf7"]
-[ext_resource type="Script" uid="uid://dq1lle1h2lomd" path="res://addons/BurstParticles2D/BurstParticles2D.gd" id="2_70r48"]
-[ext_resource type="Texture2D" uid="uid://d2lceccxwhwet" path="res://addons/BurstParticles2D/BurstParticles2D-demo/ring.png" id="3_y57qn"]
-[ext_resource type="Texture2D" uid="uid://ovw18l4dc1fv" path="res://addons/BurstParticles2D/BurstParticles2D-demo/orb.png" id="4_5yiuy"]
+[ext_resource type="Script" uid="uid://mrj2beeoni57" path="res://addons/BurstParticles2D/BurstParticleGroup2D.gd" id="1_do4i6"]
+[ext_resource type="Script" uid="uid://dq1lle1h2lomd" path="res://addons/BurstParticles2D/BurstParticles2D.gd" id="2_fcy4a"]
+[ext_resource type="Texture2D" uid="uid://d2lceccxwhwet" path="res://addons/BurstParticles2D/BurstParticles2D-demo/ring.png" id="3_xpwe4"]
+[ext_resource type="Texture2D" uid="uid://ovw18l4dc1fv" path="res://addons/BurstParticles2D/BurstParticles2D-demo/orb.png" id="4_ntonv"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ej7wq"]
 
@@ -117,22 +117,24 @@ _limits = [0.0, 2.82, 0.0, 1.0]
 _data = [Vector2(0, 2.38418), 0.0, 0.0, 0, 0, Vector2(0.35958, 0.743454), 0.0, 0.0, 0, 0, Vector2(1, 0.589636), 0.0, 0.0, 0, 0]
 point_count = 3
 
-[node name="MultiParticleExample1" type="Node2D"]
+[node name="MultiParticleExample1" type="Node2D" unique_id=1876629177]
 rotation = 0.385718
-scale = Vector2(0.5, 0.5)
-script = ExtResource("1_8enf7")
+scale = Vector2(0.02, 0.02)
+script = ExtResource("1_do4i6")
+repeat = false
+autostart = false
 metadata/_edit_group_ = true
 
-[node name="Ring" type="Node2D" parent="."]
+[node name="Ring" type="Node2D" parent="." unique_id=470382571]
 modulate = Color(1, 1, 1, 0.12549)
 show_behind_parent = true
 material = SubResource("CanvasItemMaterial_ej7wq")
 position = Vector2(0.000976563, 0)
-script = ExtResource("2_70r48")
+script = ExtResource("2_fcy4a")
 num_particles = 1
 lifetime = 0.75
-repeat = true
-texture = ExtResource("3_y57qn")
+autostart = false
+texture = ExtResource("3_xpwe4")
 image_scale = 0.667
 gradient = SubResource("GradientTexture1D_rfxqi")
 angle_degrees = 360.0
@@ -145,17 +147,17 @@ scale_curve = SubResource("Curve_0jfcr")
 y_scale_curve = SubResource("Curve_u2ur6")
 color_offset_curve = SubResource("Curve_jjlod")
 
-[node name="Orbs" type="Node2D" parent="."]
+[node name="Orbs" type="Node2D" parent="." unique_id=309593459]
 show_behind_parent = true
 material = SubResource("CanvasItemMaterial_ej7wq")
 position = Vector2(0.000976563, 0)
-script = ExtResource("2_70r48")
+script = ExtResource("2_fcy4a")
 num_particles = 32
 lifetime = 0.75
 lifetime_randomness = 0.745
 preprocess_amount = 0.023
-repeat = true
-texture = ExtResource("4_5yiuy")
+autostart = false
+texture = ExtResource("4_ntonv")
 image_scale = 0.173
 image_scale_randomness = 0.7
 gradient = SubResource("GradientTexture1D_dvjid")
@@ -172,15 +174,15 @@ x_scale_curve = SubResource("Curve_5vfn0")
 y_scale_curve = SubResource("Curve_k6dkk")
 color_offset_curve = SubResource("Curve_8y1cm")
 
-[node name="Cross" type="Node2D" parent="."]
+[node name="Cross" type="Node2D" parent="." unique_id=1662720779]
 show_behind_parent = true
 material = SubResource("CanvasItemMaterial_ej7wq")
 position = Vector2(0.000976563, -0.00012207)
-script = ExtResource("2_70r48")
+script = ExtResource("2_fcy4a")
 num_particles = 1
 lifetime = 0.75
-repeat = true
-texture = ExtResource("4_5yiuy")
+autostart = false
+texture = ExtResource("4_ntonv")
 image_scale = 11.455
 gradient = SubResource("GradientTexture1D_mth2w")
 blend_mode = 1
@@ -195,15 +197,15 @@ x_scale_curve = SubResource("Curve_rvec0")
 y_scale_curve = SubResource("Curve_m8v4h")
 color_offset_curve = SubResource("Curve_8kxii")
 
-[node name="Ring2" type="Node2D" parent="."]
+[node name="Ring2" type="Node2D" parent="." unique_id=414909477]
 show_behind_parent = true
 material = SubResource("CanvasItemMaterial_ej7wq")
 position = Vector2(0.000976563, 0.00012207)
-script = ExtResource("2_70r48")
+script = ExtResource("2_fcy4a")
 num_particles = 1
 lifetime = 0.75
-repeat = true
-texture = ExtResource("3_y57qn")
+autostart = false
+texture = ExtResource("3_xpwe4")
 image_scale = 0.399
 gradient = SubResource("GradientTexture1D_rfxqi")
 angle_degrees = -360.0
@@ -216,15 +218,15 @@ scale_curve = SubResource("Curve_0jfcr")
 y_scale_curve = SubResource("Curve_u2ur6")
 color_offset_curve = SubResource("Curve_jjlod")
 
-[node name="Cross2" type="Node2D" parent="."]
+[node name="Cross2" type="Node2D" parent="." unique_id=402661565]
 show_behind_parent = true
 material = SubResource("CanvasItemMaterial_ej7wq")
 position = Vector2(0.000976563, -0.00012207)
-script = ExtResource("2_70r48")
+script = ExtResource("2_fcy4a")
 num_particles = 1
 lifetime = 0.75
-repeat = true
-texture = ExtResource("4_5yiuy")
+autostart = false
+texture = ExtResource("4_ntonv")
 image_scale = 15.283
 gradient = SubResource("GradientTexture1D_mth2w")
 blend_mode = 1
@@ -237,16 +239,16 @@ x_scale_curve = SubResource("Curve_pferf")
 y_scale_curve = SubResource("Curve_m8v4h")
 color_offset_curve = SubResource("Curve_8kxii")
 
-[node name="Orbs2" type="Node2D" parent="."]
+[node name="Orbs2" type="Node2D" parent="." unique_id=1187990646]
 show_behind_parent = true
 material = SubResource("CanvasItemMaterial_ej7wq")
 position = Vector2(0.000488281, 0)
-script = ExtResource("2_70r48")
+script = ExtResource("2_fcy4a")
 num_particles = 24
 lifetime = 0.75
 lifetime_randomness = 0.789
-repeat = true
-texture = ExtResource("4_5yiuy")
+autostart = false
+texture = ExtResource("4_ntonv")
 image_scale = 0.435
 image_scale_randomness = 0.666
 gradient = SubResource("GradientTexture1D_i0g4n")
@@ -263,16 +265,16 @@ x_scale_curve = SubResource("Curve_tw41q")
 y_scale_curve = SubResource("Curve_k6dkk")
 color_offset_curve = SubResource("Curve_8y1cm")
 
-[node name="Orbs3" type="Node2D" parent="."]
+[node name="Orbs3" type="Node2D" parent="." unique_id=1190162557]
 show_behind_parent = true
 material = SubResource("CanvasItemMaterial_ej7wq")
 position = Vector2(0.000488281, 0)
-script = ExtResource("2_70r48")
+script = ExtResource("2_fcy4a")
 num_particles = 24
 lifetime = 0.75
 lifetime_randomness = 0.789
-repeat = true
-texture = ExtResource("4_5yiuy")
+autostart = false
+texture = ExtResource("4_ntonv")
 image_scale = 0.435
 image_scale_randomness = 0.666
 gradient = SubResource("GradientTexture1D_i0g4n")
@@ -291,7 +293,7 @@ x_scale_curve = SubResource("Curve_tw41q")
 y_scale_curve = SubResource("Curve_k6dkk")
 color_offset_curve = SubResource("Curve_8y1cm")
 
-[node name="EmptyParticle" type="Node2D" parent="."]
-script = ExtResource("2_70r48")
-repeat = true
+[node name="EmptyParticle" type="Node2D" parent="." unique_id=2078466300]
+script = ExtResource("2_fcy4a")
+autostart = false
 texture = null

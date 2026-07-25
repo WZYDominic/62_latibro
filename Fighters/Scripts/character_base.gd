@@ -19,8 +19,8 @@ const JUMP_SMOKE_SCENE = preload("res://Fighters/VFX/jump_smoke.tscn")
 const LAND_SMOKE_SCENE = preload("res://Fighters/VFX/land_smoke.tscn")
 const DASH_SMOKE_SCENE = preload("res://Fighters/VFX/dash_smoke.tscn")
 const PARRY_PARTICLE_EFFECT = preload("res://Fighters/VFX/ParrySuccess.tscn")
-const HIT_VFX_SCENE = preload("res://Fighters/VFX/hit_particles.tscn")
-const HIT_VFX_ANIMATIONS := ["hit_1", "hit_2", "hit_3", "hit_4"]
+# HIT VFX is overwritten in inheritors
+var HIT_VFX_SCENE = preload("res://Fighters/VFX/HitParticle.tscn")
 
 # enum STATE MACHINE
 enum State {
@@ -1004,11 +1004,11 @@ func is_facing_parry_position(pos_x: float) -> bool:
 	return facing_dir == direction_to_pos
 
 func spawn_hit_vfx(pos: Vector2, facing: float = 1.0) -> void:
-	var vfx = HIT_VFX_SCENE.instantiate()
-	vfx.global_position = pos
-	vfx.scale.x = facing
-	get_tree().current_scene.add_child(vfx)
-	vfx.play(HIT_VFX_ANIMATIONS[randi() % HIT_VFX_ANIMATIONS.size()])
+	var effect = HIT_VFX_SCENE.instantiate()
+	get_tree().current_scene.add_child(effect)
+	effect.global_position = pos - Vector2(0, 19.0)
+	effect.rotation = PI - effect.rotation if facing == 1.0 else effect.rotation
+	effect.burst()
 
 @rpc("any_peer", "call_local", "reliable")
 func trigger_hit_vfx(pos: Vector2, facing: float = 1.0) -> void:

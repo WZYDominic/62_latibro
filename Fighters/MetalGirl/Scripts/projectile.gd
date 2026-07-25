@@ -131,10 +131,10 @@ func _on_hit_box_area_entered(area: Area2D) -> void:
 			if target.has_method("request_take_damage"):
 				if is_networked():
 					target.rpc_id(target.get_multiplayer_authority(), "request_take_damage", spawner.get_path(), damage_resource.attack_id, global_position.x)
-					target.rpc("trigger_hit_vfx", target.global_position, direction)
+					spawner.rpc("trigger_hit_vfx", target.global_position, direction)
 				else:
 					target.request_take_damage(spawner.get_path(), damage_resource.attack_id, global_position.x)
-					target.spawn_hit_vfx(target.global_position, direction)
+					spawner.spawn_hit_vfx(target.global_position, direction)
 			else:
 				target.take_damage(damage_resource, global_position.x)
 		

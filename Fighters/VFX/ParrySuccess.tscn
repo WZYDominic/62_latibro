@@ -133,7 +133,7 @@ _limits = [0.0, 5.89, 0.0, 1.0]
 _data = [Vector2(0, 0), 0.0, -1.37475, 0, 0, Vector2(0.127717, 0.749636), 5.86949, 0.0, 1, 0, Vector2(0.201087, 4.39073), 6.56824, 6.56824, 0, 0, Vector2(1, 5.89), 0.0, 0.0, 0, 0]
 point_count = 4
 
-[node name="MultiParticleExample2" type="Node2D" unique_id=982458262]
+[node name="ParrySuccess" type="Node2D" unique_id=982458262]
 scale = Vector2(0.005, 0.005)
 script = ExtResource("1_i3n7f")
 repeat = false

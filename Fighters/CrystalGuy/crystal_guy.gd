@@ -13,6 +13,7 @@ func _ready():
 	super._ready()
 	
 	TRAIL_COLOR = Color("#5CE1FFE6")
+	HIT_VFX_SCENE = preload("res://Fighters/CrystalGuy/CG_HitParticle.tscn")
 	
 	var poly_stream = AudioStreamPolyphonic.new()
 	poly_stream.polyphony = 8

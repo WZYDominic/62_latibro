@@ -13,6 +13,7 @@ var is_teleporting: bool = false
 func _ready():
 	super._ready()
 	TRAIL_COLOR = Color("#CB5CFFE6")
+	HIT_VFX_SCENE = preload("res://Fighters/MetalGirl/MG_HitParticle.tscn")
 
 # MAIN LOOP
 func _physics_process(delta: float) -> void:

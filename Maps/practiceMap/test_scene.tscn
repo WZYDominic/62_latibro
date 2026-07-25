@@ -6,6 +6,7 @@
 [ext_resource type="Theme" uid="uid://dnx5imm1q5fdt" path="res://UI/Fonts/button1.tres" id="5_k82u6"]
 [ext_resource type="Script" uid="uid://kn2t428u0g86" path="res://UI/Scripts/camera_2d.gd" id="5_w3p8a"]
 [ext_resource type="PackedScene" uid="uid://b0jmivvpwqn23" path="res://Maps/Elements/killzone.tscn" id="6_qf753"]
+[ext_resource type="AudioStream" uid="uid://cl2h5tdwk7ukj" path="res://Assets/Sounds/321Fight.mp3" id="7_3w3lf"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3w3lf"]
 shader = ExtResource("2_10ces")
@@ -136,3 +137,6 @@ theme = ExtResource("5_k82u6")
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 32
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=161898065]
+stream = ExtResource("7_3w3lf")

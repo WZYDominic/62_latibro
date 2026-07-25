@@ -12,6 +12,8 @@ var p2_incoming_fighter: PackedScene
 
 @onready var gui: CanvasLayer = $GUI
 
+@onready var countdown_sfx: AudioStreamPlayer = $AudioStreamPlayer
+
 var players_ready_count: int = 0
 
 func _ready() -> void:
@@ -120,6 +122,7 @@ func _run_countdown_clock():
 	await get_tree().create_timer(0.5).timeout
 	
 	if multiplayer.multiplayer_peer != null and not multiplayer.multiplayer_peer is OfflineMultiplayerPeer:
+		rpc_play_countdown_sfx.rpc()
 		rpc_update_countdown.rpc("3")
 		await get_tree().create_timer(1.0).timeout
 		rpc_update_countdown.rpc("2")
@@ -131,6 +134,7 @@ func _run_countdown_clock():
 		await get_tree().create_timer(1.0).timeout
 		rpc_hide_countdown.rpc()
 	else:
+		rpc_play_countdown_sfx()
 		rpc_update_countdown("3")
 		await get_tree().create_timer(1.0).timeout
 		rpc_update_countdown("2")
@@ -146,6 +150,10 @@ func _run_countdown_clock():
 func rpc_update_countdown(text: String) -> void:
 	count_down.show()
 	count_down.text = text
+
+@rpc("call_local", "reliable")
+func rpc_play_countdown_sfx() -> void:
+	countdown_sfx.play()
 
 @rpc("call_local", "reliable")
 func rpc_unlock_players() -> void:

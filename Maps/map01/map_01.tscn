@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://d1dmgnpm0ucku" path="res://Assets/World/Map1/planet2.png" id="6_qdkef"]
 [ext_resource type="Script" uid="uid://kn2t428u0g86" path="res://UI/Scripts/camera_2d.gd" id="8_w1ptq"]
 [ext_resource type="PackedScene" uid="uid://b0jmivvpwqn23" path="res://Maps/Elements/killzone.tscn" id="9_yfr00"]
+[ext_resource type="AudioStream" uid="uid://cl2h5tdwk7ukj" path="res://Assets/Sounds/321Fight.mp3" id="12_qdkef"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yr4q1"]
 atlas = ExtResource("5_w7xdf")
@@ -3087,3 +3088,7 @@ theme = ExtResource("2_w7xdf")
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 32
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=411793608]
+stream = ExtResource("12_qdkef")
+bus = &"SFX"

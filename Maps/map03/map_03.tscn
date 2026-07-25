@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://kn2t428u0g86" path="res://UI/Scripts/camera_2d.gd" id="6_sev1m"]
 [ext_resource type="Theme" uid="uid://dnx5imm1q5fdt" path="res://UI/Fonts/button1.tres" id="7_jkttk"]
 [ext_resource type="Texture2D" uid="uid://ceg8rs1f6aqcv" path="res://Assets/World/Map3/Terrain_and_Props.png" id="9_nhidu"]
+[ext_resource type="AudioStream" uid="uid://cl2h5tdwk7ukj" path="res://Assets/Sounds/321Fight.mp3" id="12_tt7br"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ekrv8"]
 size = Vector2(71, 8)
@@ -497,3 +498,6 @@ theme = ExtResource("7_jkttk")
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 32
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=700876338]
+stream = ExtResource("12_tt7br")

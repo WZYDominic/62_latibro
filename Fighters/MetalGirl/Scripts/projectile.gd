@@ -123,8 +123,10 @@ func _on_hit_box_area_entered(area: Area2D) -> void:
 		if target.get("can_parry") != null and target.can_parry and proj_type == "normal" and target.is_facing_parry_position(global_position.x):
 			if is_networked():
 				rpc("_sync_parry", target.get_path())
+				target.rpc_id(target.get_multiplayer_authority(), "grant_parry_cancel")
 			else:
 				_sync_parry(target.get_path())
+				target.grant_parry_cancel()
 			return
 		
 		if damage_resource != null:
@@ -161,7 +163,7 @@ func _sync_parry(target_path: NodePath) -> void:
 		
 		if damage_resource != null:
 			damage_resource = damage_resource.duplicate()
-			var unique_parry_id = "parry_reflected_" + str(get_instance_id())
+			var unique_parry_id = "parry_reflected_" + name #str(get_instance_id())
 			damage_resource.attack_id = unique_parry_id
 			
 			if "attack_lookup" in target:

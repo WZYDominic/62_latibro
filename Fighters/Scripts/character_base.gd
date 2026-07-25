@@ -898,6 +898,12 @@ func get_parried(parrier_x: float):
 	
 	change_state(State.STUN)
 
+@rpc("any_peer", "call_local", "reliable")
+func grant_parry_cancel() -> void:
+	if not is_local_authority():
+		return
+	can_cancel = true
+
 # Called by Projectiles to sync the Particle Effects
 @rpc("call_local", "reliable")
 func _spawn_parry_particles(pos: Vector2) -> void:

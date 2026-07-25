@@ -750,7 +750,7 @@ func input_dash_parry():
 	if is_buffered("dash_"):
 		update_direction()
 		update_vertical_direction()
-		if direction == 0 and vertical_direction == 0:
+		if direction == 0 and (vertical_direction == 0 or (vertical_direction > 0 and is_on_floor())):
 			consume_buffer("dash_")
 			change_state(State.PARRY)
 			return true

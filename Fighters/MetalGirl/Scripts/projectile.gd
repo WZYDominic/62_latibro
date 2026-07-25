@@ -160,6 +160,8 @@ func _sync_parry(target_path: NodePath) -> void:
 			get_tree().current_scene.add_child(effect)
 			effect.global_position = target.global_position - Vector2(0, 31.5)
 			if effect.has_method("burst"): effect.burst()
+		if target.has_method("play_parry_sfx"):
+			target.play_parry_sfx()
 		
 		if damage_resource != null:
 			damage_resource = damage_resource.duplicate()

@@ -25,6 +25,7 @@
 [ext_resource type="AudioStream" uid="uid://ct6vj310ktm11" path="res://Assets/Character Sprites/MetalGirl/SFX/Rock Wall 2.wav" id="23_47adg"]
 [ext_resource type="AudioStream" uid="uid://de02o6wtv46v7" path="res://Assets/Character Sprites/MetalGirl/SFX/Sword Impact Hit 3.wav" id="24_vh2lf"]
 [ext_resource type="AudioStream" uid="uid://bpk4m4oua7gql" path="res://Assets/Character Sprites/MetalGirl/SFX/yodguard-warp-magic-6-382387.wav" id="25_k8kld"]
+[ext_resource type="AudioStream" uid="uid://dnqp86tjr2ca" path="res://Assets/Sounds/sfx/Character/General/parry.wav" id="26_k8kld"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lv3fw"]
 resource_local_to_scene = true
@@ -1656,10 +1657,19 @@ bus = &"SFX"
 [node name="TPplace" type="AudioStreamPlayer2D" parent="Sfx" unique_id=123705726]
 stream = ExtResource("24_vh2lf")
 pitch_scale = 1.26
+bus = &"SFX"
 
 [node name="TP" type="AudioStreamPlayer2D" parent="Sfx" unique_id=767159683]
 stream = ExtResource("25_k8kld")
 pitch_scale = 0.89
+bus = &"SFX"
+
+[node name="parrySfx" type="AudioStreamPlayer2D" parent="Sfx" unique_id=69251398]
+unique_name_in_owner = true
+stream = ExtResource("26_k8kld")
+volume_db = -10.0
+pitch_scale = 0.75
+bus = &"SFX"
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=772920719]
 replication_config = SubResource("SceneReplicationConfig_q3xf0")

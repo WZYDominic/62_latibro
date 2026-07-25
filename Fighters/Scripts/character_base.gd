@@ -151,6 +151,7 @@ var local_input_id: String = "1"
 @onready var hitbox: Area2D = $HitBox
 @onready var landSfx: AudioStreamPlayer2D = %landSfx
 @onready var hurtSfx: AudioStreamPlayer2D = %hurtSfx
+@onready var parrySfx: AudioStreamPlayer2D = %parrySfx
 
 # ATTACKS & DAMAGE
 @export var attacks : Array[Damage]
@@ -843,6 +844,7 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 			get_tree().current_scene.add_child(effect)
 			effect.global_position = target.global_position - Vector2(0,31.5)
 			effect.burst()
+			target.play_parry_sfx()
 			# Apply Hitlag
 			_apply_hitlag(PARRY_HITLAG_TIME, target)
 			# Handle Successful Parry
@@ -873,6 +875,7 @@ func request_take_damage(attacker_path: NodePath, attack_id: String, attacker_x:
 		push_error("request_take_damage: unknown attack_id " + attack_id)
 		return
 	#print("[request_take_damage] APPLYING damage from", attacker.name)
+	print(attack_id)
 	take_damage(attacker.attack_lookup[attack_id], attacker_x)
 
 # Called in AnimationPlayer
@@ -1010,6 +1013,10 @@ func is_facing_parry_position(pos_x: float) -> bool:
 	if direction_to_pos == 0:
 		return true
 	return facing_dir == direction_to_pos
+
+@rpc("call_local", "reliable")
+func play_parry_sfx() -> void:
+	parrySfx.play()
 
 func spawn_hit_vfx(pos: Vector2, facing: float = 1.0) -> void:
 	var effect = HIT_VFX_SCENE.instantiate()

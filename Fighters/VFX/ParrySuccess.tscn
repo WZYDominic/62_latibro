@@ -139,9 +139,6 @@ script = ExtResource("1_i3n7f")
 repeat = false
 autostart = false
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=866282573]
-position = Vector2(6846.16, 557.691)
-
 [node name="Flash" type="Node2D" parent="." unique_id=2092277266]
 script = ExtResource("2_2557a")
 num_particles = 1

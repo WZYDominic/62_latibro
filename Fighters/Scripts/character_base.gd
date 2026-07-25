@@ -418,6 +418,7 @@ func enter_state(state):
 			animation_player.play("wallSlide")
 		State.PARRY:
 			velocity.x = 0
+			animation_player.stop()
 			animation_player.play("parry")
 		State.RESPAWN:
 			# Reset the physics of the character
@@ -509,7 +510,7 @@ func state_jump(delta):
 
 	# Dash / Parry Input
 	if input_dash_parry():
-			return
+		return
 
 	# Double Jump
 	if jumps_remain > 0:
@@ -541,7 +542,7 @@ func state_fall(delta):
 
 	# Dash / Parry Input
 	if input_dash_parry():
-			return
+		return
 
 	# Double Jump
 	if jumps_remain > 0:
@@ -627,9 +628,9 @@ func state_attack(delta):
 		return
 	
 	# Cancel out of Attacks if Attacks Hit
-	#TBD other inputs that attacks can cancel into
 	if can_cancel and cancel_frames:
 		if input_attack(): return true
+		if input_dash_parry(): return true
 		if is_on_floor() or jumps_remain > 0:
 			if input_jump(): return true
 	
@@ -701,8 +702,10 @@ func state_wallslide(delta):
 
 func state_parry(delta):
 	if can_cancel:
-		#TBD what inputs the parry can cancel into
 		if input_attack(): return
+		if input_dash_parry(): return
+		if is_on_floor() or jumps_remain > 0:
+			if input_jump(): return true
 
 func state_respawn(delta):
 	#print("1")
@@ -747,7 +750,6 @@ func input_dash_parry():
 		update_direction()
 		update_vertical_direction()
 		if direction == 0 and vertical_direction == 0:
-			#TBD parry limitation
 			consume_buffer("dash_")
 			change_state(State.PARRY)
 			return true

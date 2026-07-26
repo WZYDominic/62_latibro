@@ -86,8 +86,6 @@ func _on_host_pressed() -> void:
 	status_label_host.text = "Hosting... Waiting for player...\nYour Available IP Addresses: "
 	_display_local_ips()
 	
-	# hide server list since hosting
-	# server_list.hide() 
 	tab_container.set_tab_disabled(JOIN_TAB, true)
 
 func _cancel_hosting() -> void:

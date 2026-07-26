@@ -404,7 +404,7 @@ position = Vector2(-150, -44)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("5_r3u3q")
 
-[node name="ColorRect" type="ColorRect" parent="Backgrounds" unique_id=1914458207]
+[node name="ColorRect" type="ColorRect" parent="Backgrounds/Parallax3" unique_id=1914458207]
 offset_left = -1686.0
 offset_top = 256.0
 offset_right = 1386.0

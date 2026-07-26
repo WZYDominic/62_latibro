@@ -175,8 +175,9 @@ animations = [{
 script = ExtResource("1_rwubg")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1163047468]
-position = Vector2(0, -349)
-scale = Vector2(3, 3)
+z_index = -1
+position = Vector2(0, -317)
+scale = Vector2(2.75, 2.75)
 sprite_frames = SubResource("SpriteFrames_v87ft")
 animation = &"crystalguy"
 frame = 10

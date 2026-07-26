@@ -155,6 +155,7 @@ var local_input_id: String = "1"
 @onready var landSfx: AudioStreamPlayer2D = %landSfx
 @onready var hurtSfx: AudioStreamPlayer2D = %hurtSfx
 @onready var parrySfx: AudioStreamPlayer2D = %parrySfx
+@onready var killzoneSfx: AudioStreamPlayer2D = %killzoneSfx
 
 # ATTACKS & DAMAGE
 @export var attacks : Array[Damage]
@@ -1092,6 +1093,7 @@ func die(killzone_side: int = -1):
 	# Killzone VFX
 	if killzone_side != -1:
 		spawn_killzone_vfx(killzone_side)
+		killzoneSfx.play()
 	
 	# Handle Die
 	input_buffer.clear()

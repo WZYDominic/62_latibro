@@ -26,6 +26,7 @@
 [ext_resource type="AudioStream" uid="uid://de02o6wtv46v7" path="res://Assets/Character Sprites/MetalGirl/SFX/Sword Impact Hit 3.wav" id="24_vh2lf"]
 [ext_resource type="AudioStream" uid="uid://bpk4m4oua7gql" path="res://Assets/Character Sprites/MetalGirl/SFX/yodguard-warp-magic-6-382387.wav" id="25_k8kld"]
 [ext_resource type="AudioStream" uid="uid://dnqp86tjr2ca" path="res://Assets/Sounds/sfx/Character/General/parry.wav" id="26_k8kld"]
+[ext_resource type="AudioStream" uid="uid://c3iakalxrifqm" path="res://Assets/Sounds/sfx/Character/General/KO SFX.mp3" id="27_likfk"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lv3fw"]
 resource_local_to_scene = true
@@ -1669,6 +1670,11 @@ unique_name_in_owner = true
 stream = ExtResource("26_k8kld")
 volume_db = -10.0
 pitch_scale = 0.75
+bus = &"SFX"
+
+[node name="killzoneSfx" type="AudioStreamPlayer2D" parent="Sfx" unique_id=2041840680]
+unique_name_in_owner = true
+stream = ExtResource("27_likfk")
 bus = &"SFX"
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=772920719]

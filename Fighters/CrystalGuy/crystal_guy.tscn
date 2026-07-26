@@ -29,6 +29,7 @@
 [ext_resource type="AudioStream" uid="uid://bujasbj4uwvy8" path="res://Assets/Character Sprites/CrystalGuy/SFX/mace_air2.ogg" id="22_ty1dh"]
 [ext_resource type="AudioStream" uid="uid://dfll7lnra6gqn" path="res://Assets/Character Sprites/CrystalGuy/SFX/weapon_swing.wav" id="24_vx868"]
 [ext_resource type="AudioStream" uid="uid://dnqp86tjr2ca" path="res://Assets/Sounds/sfx/Character/General/parry.wav" id="29_ucav6"]
+[ext_resource type="AudioStream" uid="uid://c3iakalxrifqm" path="res://Assets/Sounds/sfx/Character/General/KO SFX.mp3" id="30_kqm8h"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_y0ai3"]
 radius = 9.0
@@ -1235,6 +1236,11 @@ unique_name_in_owner = true
 stream = ExtResource("29_ucav6")
 volume_db = -10.0
 pitch_scale = 0.75
+bus = &"SFX"
+
+[node name="killzoneSfx" type="AudioStreamPlayer2D" parent="Sfx" unique_id=2070536370]
+unique_name_in_owner = true
+stream = ExtResource("30_kqm8h")
 bus = &"SFX"
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=254398517]

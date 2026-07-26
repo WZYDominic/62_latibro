@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cqip6b2oipdpt"]
 
+[ext_resource type="Script" uid="uid://cyugdrhjm4mvc" path="res://Fighters/Scripts/kill_zone_vfx.gd" id="1_rwubg"]
 [ext_resource type="Texture2D" uid="uid://d0axq8lq68toe" path="res://Assets/VFX/CG_Killzone.png" id="1_uaj23"]
 [ext_resource type="Texture2D" uid="uid://b0grafiv500cu" path="res://Assets/VFX/MG_Killzone.png" id="2_rwubg"]
 
@@ -171,10 +172,12 @@ animations = [{
 }]
 
 [node name="KillZoneVfx" type="Node2D" unique_id=438359068]
+script = ExtResource("1_rwubg")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1163047468]
-position = Vector2(0, -118)
+position = Vector2(0, -349)
+scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_v87ft")
-animation = &"metalgirl"
+animation = &"crystalguy"
 frame = 10
 frame_progress = 1.0

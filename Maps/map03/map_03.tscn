@@ -450,14 +450,17 @@ position = Vector2(0, 400)
 [node name="Killzone2" parent="Killzones" unique_id=356602830 instance=ExtResource("5_jkttk")]
 position = Vector2(-600, 0)
 rotation = 1.5707964
+side = 2
 
 [node name="Killzone3" parent="Killzones" unique_id=766110867 instance=ExtResource("5_jkttk")]
 position = Vector2(600, 0)
 rotation = -1.5707964
+side = 3
 
 [node name="Killzone4" parent="Killzones" unique_id=983397284 instance=ExtResource("5_jkttk")]
 position = Vector2(0, -559)
 rotation = 3.1415927
+side = 0
 
 [node name="Respawns" type="Node2D" parent="." unique_id=779055181]
 unique_name_in_owner = true

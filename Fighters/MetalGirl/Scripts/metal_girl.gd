@@ -14,6 +14,7 @@ func _ready():
 	super._ready()
 	TRAIL_COLOR = Color("#CB5CFFE6")
 	HIT_VFX_SCENE = preload("res://Fighters/MetalGirl/MG_HitParticle.tscn")
+	killzone_vfx_anim = "metalgirl"
 
 # MAIN LOOP
 func _physics_process(delta: float) -> void:
@@ -94,9 +95,9 @@ func input_attack():
 
 	return false
 
-func die():
+func die(killzone_side: int = -1):
 	cleanup_projectiles()
-	super.die()
+	super.die(killzone_side)
 
 func state_attack(delta):
 	if current_damage != null and current_damage.attack_id == "heavyDownAir":

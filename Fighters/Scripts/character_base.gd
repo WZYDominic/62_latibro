@@ -21,6 +21,9 @@ const DASH_SMOKE_SCENE = preload("res://Fighters/VFX/dash_smoke.tscn")
 const PARRY_PARTICLE_EFFECT = preload("res://Fighters/VFX/ParrySuccess.tscn")
 # HIT VFX is overwritten in inheritors
 var HIT_VFX_SCENE = preload("res://Fighters/VFX/HitParticle.tscn")
+# Killzone Vfx is overwritten in inheritors
+const KILLZONE_VFX_SCENE = preload("res://Fighters/VFX/KillZoneVFX.tscn")
+var killzone_vfx_anim: String = ""
 
 # enum STATE MACHINE
 enum State {
@@ -1082,9 +1085,13 @@ func _trigger_camera_shake(strength: float, duration: float):
 	if camera:
 		camera.shake(strength, duration)
 
-func die():
+func die(killzone_side: int = -1):
 	# Camera Shake Effect
 	_trigger_camera_shake(4.5, 0.5)
+	
+	# Killzone VFX
+	if killzone_side != -1:
+		spawn_killzone_vfx(killzone_side)
 	
 	# Handle Die
 	input_buffer.clear()
@@ -1102,6 +1109,39 @@ func die():
 	
 	set_physics_process(true)
 	change_state(State.RESPAWN)
+
+func spawn_killzone_vfx(side: int) -> void:
+	var vfx = KILLZONE_VFX_SCENE.instantiate()
+	vfx.global_position = _get_screen_edge_position(side, global_position)
+	match side:
+		0: vfx.rotation = PI # TOP
+		1: vfx.rotation = 0.0 # BOTTOM
+		2: vfx.rotation = PI / 2 # LEFT
+		3: vfx.rotation = -PI / 2 # RIGHT
+	get_tree().current_scene.add_child(vfx)
+	vfx.play(killzone_vfx_anim)
+
+func _get_screen_edge_position(side: int, character_pos: Vector2) -> Vector2:
+	var camera = get_tree().current_scene.get_node_or_null("Camera2D")
+	if camera == null:
+		return character_pos
+	
+	var viewport_size = get_viewport().get_visible_rect().size
+	var cam_center = camera.get_screen_center_position()
+	var half_size = (viewport_size / camera.zoom) / 2.0
+	
+	var top = cam_center.y - half_size.y
+	var bottom = cam_center.y + half_size.y
+	var left = cam_center.x - half_size.x
+	var right = cam_center.x + half_size.x
+	
+	match side:
+		0: return Vector2(character_pos.x, top)     # TOP
+		1: return Vector2(character_pos.x, bottom)  # BOTTOM
+		2: return Vector2(left, character_pos.y)    # LEFT
+		3: return Vector2(right, character_pos.y)   # RIGHT
+	
+	return character_pos
 
 #func respawn():
 	## Handle Respawn

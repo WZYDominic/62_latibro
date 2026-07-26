@@ -100,10 +100,12 @@ position = Vector2(137, -79)
 [node name="Killzone2" parent="Killzones" unique_id=1095052439 instance=ExtResource("4_xfnbh")]
 position = Vector2(-389, -113)
 rotation = 1.5707964
+side = 2
 
 [node name="Killzone" parent="Killzones" unique_id=1426382852 instance=ExtResource("4_xfnbh")]
 position = Vector2(405, -106)
 rotation = -1.5707964
+side = 3
 
 [node name="Players" type="Node2D" parent="." unique_id=929323899]
 unique_name_in_owner = true

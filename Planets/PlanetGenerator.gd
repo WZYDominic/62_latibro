@@ -15,7 +15,7 @@ const PLANET_SCENES = {
 	#"Asteroid": preload("res://Planets/Asteroids/Asteroid.tscn"),
 	"Black Hole": preload("res://Planets/BlackHole/BlackHole.tscn"),
 	#"Galaxy": preload("res://Planets/Galaxy/Galaxy.tscn"),
-	"Star": preload("res://Planets/Star/Star.tscn")
+	#"Star": preload("res://Planets/Star/Star.tscn")
 }
 
 # Called when the node enters the scene tree for the first time.
